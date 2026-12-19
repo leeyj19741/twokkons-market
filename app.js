@@ -6,6 +6,8 @@ var CHEV = '<svg class="ico" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path><
 var FREQ = { D: '매일', M: '매월', E: '결정할 때 (연 8회)' };
 var FLAG = { kr: '🇰🇷', us: '🇺🇸', jp: '🇯🇵' };
 var ETF = 'https://twokkons.com/';
+/* 화면에 내보내지 않는 칸 (나중에 다시 넣을 때 여기서 빼면 됨). 실제 값(live)이 아닌 지표도 숨김 */
+var OFF_G = { cmd: 1 };
 
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function fmt(v, d) { return Number(v).toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d }); }
@@ -65,7 +67,7 @@ function chart(x, yrs) {
   var grid = '', k;
   for (k = 0; k <= 3; k++) { var gv = mn + (mx - mn) * k / 3, gy = Y(gv); grid += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + gy.toFixed(1) + '" y2="' + gy.toFixed(1) + '"></line><text x="' + (W - pr + 8) + '" y="' + (gy + 4).toFixed(1) + '">' + fmt(gv, mx > 1000 ? 0 : x.d > 1 ? 2 : x.d) + '</text>'; }
   var lx = X(s.length - 1), ly = Y(s[s.length - 1]), c = chg(x).cls;
-  return '<div class="chart ' + c + '" data-yrs="' + yrs + '"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(x.n) + ' ' + yrs + '년 추이' + (x.live ? '' : ' (예시)') + '"><g class="gr">' + grid + '</g>' +
+  return '<div class="chart ' + c + '" data-yrs="' + yrs + '"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(x.n) + ' ' + yrs + '년 추이"><g class="gr">' + grid + '</g>' +
     '<path class="ar" d="' + d + 'L' + X(s.length - 1).toFixed(1) + ' ' + (H - pb) + 'L' + pl + ' ' + (H - pb) + 'Z"></path><path class="ln" d="' + d + '"></path>' +
     '<circle cx="' + lx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="6"></circle><text class="xl" x="' + pl + '" y="' + (H - 8) + '">' + yrs + '년 전</text><text class="xl" x="' + (W - pr) + '" y="' + (H - 8) + '" text-anchor="end">최근</text>' +
     '<line class="hv" x1="0" x2="0" y1="' + pt + '" y2="' + (H - pb) + '" style="display:none"></line></svg><div class="tt" hidden></div></div>';
@@ -88,15 +90,8 @@ function bindChart(x) {
 
 /* ---------- 공통 ---------- */
 function setNav(t) { document.querySelectorAll('.tab button').forEach(function (b) { b.setAttribute('aria-current', b.dataset.t === t ? 'true' : 'false'); }); }
-var SAMPLE = '<div class="sbn"><b>예시 화면</b>지금 보이는 숫자와 일정은 화면 확인용 예시예요. 실제 값은 API를 연결하면 들어가요.</div>';
-function sampleBn(list, what) {
-  var n = list.filter(function (x) { return !x.live; }).length;
-  if (!n) return '';
-  if (n === list.length) return SAMPLE;
-  return '<div class="sbn"><b>일부 예시</b>' + (what || '아직 실제 값을 연결하지 않은 지표') + '는 아직 화면 확인용 예시 값이에요.</div>';
-}
-function render(html, v, tab, isHome, bn) {
-  V.dataset.v = v; V.innerHTML = (isHome ? '' : bn == null ? SAMPLE : bn) + html; setNav(tab);
+function render(html, v, tab, isHome) {
+  V.dataset.v = v; V.innerHTML = html; setNav(tab);
   BACK.hidden = !!isHome; TOP.classList.toggle('on-hero', !!isHome); TOP.classList.toggle('solid', !isHome);
   window.scrollTo(0, 0);
 }
@@ -124,7 +119,7 @@ function mcard(x) {
 }
 function mrow(x) {
   var c = chg(x);
-  return '<button class="mr" data-go="#/i?id=' + x.id + '"><span class="t"><b>' + esc(x.n) + (D.ind.some(function (y) { return y.live; }) && !x.live ? ' <em class="exm">예시</em>' : '') + '</b>' + (x.intro ? '<small>' + esc(x.intro) + '</small>' : '') + '</span>' + spark(x) + '<span class="r num"><b>' + (x.id === 'spread' ? (x.v > 0 ? '+' : x.v < 0 ? '−' : '') + fmt(Math.abs(x.v), 2) + '%p' : unitTxt(x, x.v)) + '</b><small class="' + c.cls + '">' + c.t + '</small></span></button>';
+  return '<button class="mr" data-go="#/i?id=' + x.id + '"><span class="t"><b>' + esc(x.n) + '</b>' + (x.intro ? '<small>' + esc(x.intro) + '</small>' : '') + '</span>' + spark(x) + '<span class="r num"><b>' + (x.id === 'spread' ? (x.v > 0 ? '+' : x.v < 0 ? '−' : '') + fmt(Math.abs(x.v), 2) + '%p' : unitTxt(x, x.v)) + '</b><small class="' + c.cls + '">' + c.t + '</small></span></button>';
 }
 var CATN = { rate: '금리 결정', eco: '경제 지표', earn: '기업 실적' };
 function calRow(e) { return '<li data-cat="' + e.k + '"' + (e.ymd < ymd(new Date()) ? ' class="past"' : '') + '><span class="cd num">' + esc(e.d) + '</span><span class="ct"><em class="ck ' + e.k + '">' + CATN[e.k] + '</em><span>' + (FLAG[e.c] || '') + ' ' + esc(e.t) + '</span></span><span class="imp" aria-label="중요도 ' + e.imp + '">' + '●●●'.slice(0, e.imp) + '<i>' + '●●●'.slice(e.imp) + '</i></span></li>'; }
@@ -156,22 +151,17 @@ function home() {
     return '<section class="blk"><div class="bh"><h2><img src="i/' + gr.ic + '.png" alt="">' + esc(gr.name) + '</h2><button class="more" data-go="#/g?id=' + gr.id + '">전체 보기 ' + (g(gr.id).length > 4 ? '<span class="num">' + g(gr.id).length + '</span> ' : '') + CHEV + '</button></div><div class="mgrid">' + g(gr.id).slice(0, 4).map(mcard).join('') + (extra || '') + '</div></section>';
   };
   render('<section class="hero"><div class="art" aria-hidden="true"><img class="a1" src="i/chart.png" alt=""><img class="a2" src="i/globe.png" alt=""><img class="a3" src="i/fx.png" alt=""><img class="a4" src="i/sparkles_big.png" alt=""></div>' +
-    '<h1>시장 한눈에 보기</h1><p class="s1">투자 전에 <span class="mt">꼭 확인하세요</span></p><p class="s2">주가·금리·환율·원자재와 주요 일정을 매일 정리해요</p></section>' +
-    sampleBn(D.ind).replace('class="sbn"', 'class="sbn sbh"') +
+    '<h1>시장 한눈에 보기</h1><p class="s1">투자 전에 <span class="mt">꼭 확인하세요</span></p><p class="s2">주가·금리·환율·물가와 주요 일정을 매일 정리해요</p></section>' +
     '<p class="asof">기준일 ' + esc(D.asof) + ' · 하루 두 번 업데이트</p>' +
     '<section class="blk wk"><div class="bh"><h2><img src="i/calendar.png" alt="">다가오는 주요 일정</h2><button class="more" data-go="#/cal">전체 보기 ' + CHEV + '</button></div><div id="wkv"></div></section>' +
-    sec(grp('mkt')) +
-    sec(grp('wld')) +
-    sec(grp('rate')) +
-    sec(grp('cmd')) +
-    sec(grp('eco')) +
+    D.groups.map(function (gr) { return sec(gr); }).join('') +
     footer(), 'home', 'home', true);
   week(0);
 }
 function group(id) {
   var gr = grp(id); if (!gr) return home();
   var list = D.ind.filter(function (x) { return x.g === id; });
-  render(head(gr.name) + '<div class="list">' + list.map(mrow).join('') + '</div>' + footer(), 'g', id, false, sampleBn(list, '이름 옆에 "예시"가 붙은 지표'));
+  render(head(gr.name) + '<div class="list">' + list.map(mrow).join('') + '</div>' + footer(), 'g', id);
 }
 function detail(id) {
   var x = ind(id); if (!x) return home();
@@ -183,7 +173,7 @@ function detail(id) {
     '<div class="big"><b class="num">' + val + '</b><span class="num ' + c.cls + '">' + prevLbl(x) + ' ' + c.t + '</span></div>' +
     '<div class="seg pseg">' + [1, 5, 10].map(function (y) { return '<button data-per="' + y + '" aria-pressed="' + (y === PER) + '">' + y + '년</button>'; }).join('') + '</div>' + chart(x, PER) + '</div>' +
     '<div class="card"><h3>기본 정보</h3><dl class="dl num"><dt>최근 값</dt><dd>' + val + '</dd><dt>이전 값</dt><dd>' + (id === 'spread' ? (x.p > 0 ? '+' : x.p < 0 ? '−' : '') + fmt(Math.abs(x.p), 2) + '%p' : unitTxt(x, x.p)) + '</dd><dt>기준일</dt><dd>' + esc(x.dt) + '</dd><dt>발표 주기</dt><dd>' + FREQ[x.f] + '</dd><dt>출처</dt><dd>' + esc(x.src) + '</dd></dl></div>' +
-    (rel ? '<div class="card"><h3>함께 보면 좋아요</h3><div class="rls">' + rel + '</div></div>' : '') + footer(), 'det', x.g, false, x.live ? '' : '<div class="sbn"><b>예시 값</b>이 지표는 아직 실제 값을 연결하지 않아 화면 확인용 예시 값이에요.</div>');
+    (rel ? '<div class="card"><h3>함께 보면 좋아요</h3><div class="rls">' + rel + '</div></div>' : '') + footer(), 'det', x.g);
   V.querySelectorAll('[data-per]').forEach(function (b) { b.onclick = function () { PER = +b.dataset.per; V.querySelector('.chart').outerHTML = chart(x, PER); V.querySelectorAll('[data-per]').forEach(function (z) { z.setAttribute('aria-pressed', z === b); }); bindChart(x); }; });
   bindChart(x);
   if (x.live && !HC[x.id]) loadHist(x).then(function () { var c = V.querySelector('.chart'); if (c && CUR === '#/i?id=' + x.id) { c.outerHTML = chart(x, PER); bindChart(x); } }, function () {});
@@ -192,7 +182,7 @@ function cal() {
   render(head('주요 일정', '금리 결정, 주요 경제 지표, 기업 실적 발표 일정이에요. ●이 많을수록 시장이 주목하는 발표예요.') +
     '<div class="seg cseg">' + [['all', '전체'], ['rate', '금리 결정'], ['eco', '경제 지표'], ['earn', '기업 실적']].map(function (o, i) { return '<button data-k="' + o[0] + '" aria-pressed="' + (i === 0) + '">' + o[1] + '</button>'; }).join('') + '</div>' +
     '<div class="card"><ul class="cal">' + D.cal.map(calRow).join('') + '</ul></div>' +
-    '<div class="card ex"><h3>일정은 이렇게 보세요</h3><p>●●● 발표는 결과가 예상과 다르면 주가·환율·금리가 크게 움직일 수 있어요. 날짜는 한국 시간 기준이며, 발표 기관 사정으로 바뀔 수 있어요.</p></div>' + footer(), 'cal', 'cal', false, D.calSample === false ? '' : '<div class="sbn"><b>예시 화면</b>지금 보이는 일정은 화면 확인용 예시예요.</div>');
+    '<div class="card ex"><h3>일정은 이렇게 보세요</h3><p>●●● 발표는 결과가 예상과 다르면 주가·환율·금리가 크게 움직일 수 있어요. 날짜는 한국 시간 기준이며, 발표 기관 사정으로 바뀔 수 있어요.</p></div>' + footer(), 'cal', 'cal');
   V.querySelectorAll('[data-k]').forEach(function (b) { b.onclick = function () { var k = b.dataset.k; V.querySelectorAll('[data-k]').forEach(function (z) { z.setAttribute('aria-pressed', z === b); }); V.querySelectorAll('.cal li').forEach(function (li) { li.hidden = k !== 'all' && li.dataset.cat !== k; }); }; });
 }
 function route() {
@@ -209,5 +199,8 @@ BACK.onclick = function () { if (depth() > 0) history.back(); else toHome(); };
 document.getElementById('ttl').onclick = function () { if (CUR !== '#/') nav('#/', 0); };
 window.addEventListener('popstate', function () { var h = fromUrl(); if (h !== CUR) { CUR = h; route(); } });
 window.addEventListener('hashchange', function () { var h = fromUrl(); if (h !== CUR) { CUR = h; history.replaceState({ d: depth() }, '', location.href); route(); } });
-fetch('data.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) { D = d; CUR = fromUrl(); if (!history.state) history.replaceState({ d: 0 }, '', location.href); route(); });
+fetch('data.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
+  d.ind = d.ind.filter(function (x) { return x.live && !OFF_G[x.g]; });
+  d.groups = d.groups.filter(function (g) { return !OFF_G[g.id] && d.ind.some(function (x) { return x.g === g.id; }); });
+  D = d; CUR = fromUrl(); if (!history.state) history.replaceState({ d: 0 }, '', location.href); route(); });
 })();
