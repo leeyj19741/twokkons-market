@@ -1,0 +1,8 @@
+# 인증키·개인 설정은 올리지 않음
+*.env
+keys.*
+.claude/
+.DS_Store
+__pycache__/
+dist/
+HANDOFF.md

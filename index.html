@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>시장 한눈에 보기 · 투꼰</title>
+<meta name="description" content="금리·환율·주가지수·물가를 쉽게 풀어 보여주는 투꼰의 시장 지표 페이지">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="app.css">
+<style>
+@media(max-width:959px){.hero h1{font-size:clamp(28px,8.4vw,34px);white-space:nowrap}}
+.hero .art .a2{width:96px}
+.sbn{margin:12px 16px 0;padding:11px 14px;border-radius:12px;background:color-mix(in srgb,#ffb020 14%,transparent);color:var(--sub);font-size:12.5px;line-height:1.55;word-break:keep-all}
+.sbn b{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:6px;background:#ffb020;color:#1a1a1a;font-size:11.5px}
+.exm{font-style:normal;margin-left:4px;padding:1px 6px;border-radius:6px;background:color-mix(in srgb,#ffb020 22%,transparent);color:#ffb020;font-size:11px;font-weight:700;vertical-align:2px}
+.cload{margin:0;padding:110px 0;text-align:center;color:var(--mut);font-size:13px}
+.sbh{margin-top:-52px;position:relative;z-index:2;background:color-mix(in srgb,#ffb020 22%,var(--card))}
+.asof{margin:12px 20px 0;font-size:12px;color:var(--mut)}
+.bh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.blk .bh h2{display:flex;align-items:center;gap:8px;margin:0}.blk .bh h2 img{width:26px;height:26px}
+.blk .lead{margin-top:6px;word-break:keep-all}
+.blk .bh+*{margin-top:14px}
+.more{display:inline-flex;align-items:center;font-size:13px;font-weight:700;color:var(--mut)}.more .ico{width:16px;height:16px}.more .num{margin-left:4px;color:var(--tkd)}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mc{display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:var(--bg);border-radius:14px;padding:13px 14px 10px;text-align:left;min-width:0}
+.mc .mn{font-size:13px;font-weight:700;color:var(--sub)}
+.mc .mv{font-size:clamp(17px,5vw,20px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.mc .mch{font-size:12px;font-weight:700;color:var(--mut);white-space:nowrap}
+.mc.sp{justify-content:center;background:color-mix(in srgb,var(--mint) 10%,var(--bg))}.mc.sp .mch{white-space:normal;word-break:keep-all}
+.up{color:#f04452!important}.dn{color:#3182f6!important}.eq{color:var(--mut)!important}
+.spk{width:100%;height:30px;margin-top:6px;overflow:visible}.spk polyline{fill:none;stroke-width:1.8;vector-effect:non-scaling-stroke;stroke:var(--mut)}.spk.up polyline{stroke:#f04452}.spk.dn polyline{stroke:#3182f6}
+.mr{display:flex;align-items:center;gap:12px;width:100%;background:var(--card);border-radius:16px;padding:14px 16px;text-align:left}
+.mr .t{flex:1;min-width:0}.mr .t b{display:block;font-size:15.5px;font-weight:750}.mr .t small{display:block;font-size:12px;color:var(--mut);margin-top:2px;word-break:keep-all}
+.mr .spk{width:64px;flex:none;margin:0}
+.mr .r{text-align:right;flex:none}.mr .r b{display:block;font-size:16px;font-weight:800}.mr .r small{display:block;font-size:12px;font-weight:700;margin-top:2px}
+.list{display:flex;flex-direction:column;gap:8px;margin:12px 16px 0}
+.wnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.wnav span{font-size:14px;color:var(--sub)}.wnav b{color:var(--ink);margin-right:4px}
+.wnav button{width:34px;height:34px;border-radius:50%;background:var(--bg);display:grid;place-items:center}.wnav button[disabled]{opacity:.3}.wnav .ico{width:18px;height:18px}
+.wstrip{display:grid;grid-template-columns:repeat(5,minmax(124px,1fr));gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none}.wstrip::-webkit-scrollbar{display:none}
+.wday{scroll-snap-align:start;background:var(--bg);border-radius:14px;padding:10px 10px 12px;min-height:150px;display:flex;flex-direction:column;gap:8px}
+.wday.on{box-shadow:inset 0 0 0 2px var(--mint)}
+.wday.past,.cal li.past{opacity:.4}
+.wh{display:flex;align-items:baseline;gap:6px;padding-bottom:6px;border-bottom:1px solid var(--line)}.wh b{font-size:14px}.wh span{font-size:12px;color:var(--mut)}
+.we{display:flex;flex-direction:column;gap:3px}.we p{margin:0;font-size:13px;font-weight:650;line-height:1.4;word-break:keep-all}.we .imp{font-size:9px;letter-spacing:1px;color:var(--tkd)}.we .imp i{font-style:normal;color:var(--line)}
+.we .ck,.cal .ck{display:inline-block;align-self:flex-start;padding:1px 6px;border-radius:6px;font-size:11px;font-style:normal;font-weight:750;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
+.wn{margin:0;font-size:12.5px;color:var(--mut)}
+.cal{list-style:none;margin:0;padding:0}.cal li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.cal li:first-child{border-top:0;padding-top:4px}
+.cal .cd{flex:none;width:70px;font-size:13px;font-weight:700;color:var(--sub)}.cal .ct{flex:1;font-size:14.5px;font-weight:650;word-break:keep-all}
+.cal .ct>span{display:block;margin-top:3px}.cal .ck{display:inline-block;padding:1px 6px;border-radius:6px;font-size:11px;font-style:normal;font-weight:750;vertical-align:1px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}.ck.rate{--c:#7c5cff}.ck.eco{--c:var(--tkd)}.ck.earn{--c:#f08c00}.cal li[hidden]{display:none}.cseg{margin:12px 16px 0}
+.cal .imp{flex:none;font-size:10px;letter-spacing:1px;color:var(--tkd)}.cal .imp i{font-style:normal;color:var(--line)}
+.dhero .big{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-top:14px}.dhero .big b{font-size:34px;font-weight:850;letter-spacing:-.03em}.dhero .big span{font-size:14px;font-weight:700}
+.pseg{margin:16px 0 0}
+.chart{position:relative;margin-top:10px}.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.chart .gr line{stroke:var(--line);stroke-width:1}.chart .gr text,.chart .xl{fill:var(--mut);font-size:21px;font-weight:600;font-family:inherit}
+.chart .ln{fill:none;stroke-width:3.2;stroke:var(--mut);stroke-linejoin:round}.chart .ar{fill:var(--mut);opacity:.08}.chart circle{fill:var(--mut)}
+.chart.up .ln{stroke:#f04452}.chart.up .ar,.chart.up circle{fill:#f04452}.chart.dn .ln{stroke:#3182f6}.chart.dn .ar,.chart.dn circle{fill:#3182f6}
+.chart .hv{stroke:var(--sub);stroke-width:1;stroke-dasharray:3 3}
+.chart .tt{position:absolute;top:-6px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:8px;padding:5px 9px;font-size:12px;white-space:nowrap;pointer-events:none}.chart .tt b{margin-right:6px}.chart .tt small{opacity:.75}
+.ex p{margin:0 0 16px;font-size:14.5px;line-height:1.7;color:var(--sub);word-break:keep-all}.ex p:last-child{margin-bottom:0}
+.rls{display:flex;flex-direction:column;gap:8px}
+.rl{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:14px;padding:12px 14px;color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:700}
+.rl img{width:30px;height:30px;flex:none}.rl>span{flex:1;min-width:0}.rl b{display:block;font-size:14.5px;word-break:keep-all}.rl small{display:block;font-size:12px;color:var(--mut);font-weight:600;margin-top:1px}.rl .ico{width:16px;height:16px;color:var(--mut)}.rl.off{opacity:.55}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:12px 16px;margin:0;font-size:14.5px}.dl dt{color:var(--mut)}.dl dd{margin:0;text-align:right;font-weight:700;word-break:keep-all}
+@media(min-width:960px){.mgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.sbh{margin:16px 0 0}#view[data-v=home]>.blk{margin-left:0;margin-right:0}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top on-hero" id="top">
+  <button class="ib" id="back" aria-label="뒤로" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg></button>
+  <div class="logo" id="ttl"><img src="i/logo.png" alt="투꼰"><span class="tx">시장 한눈에 보기</span></div>
+</header>
+<main id="view" aria-live="polite"></main>
+<nav class="tab" aria-label="주요 메뉴">
+  <button data-t="home"><svg class="ico" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"></path></svg>홈</button>
+  <button data-t="mkt"><svg class="ico" viewBox="0 0 24 24"><path d="M4 17l5-5 4 3 7-8"></path><path d="M15 7h5v5"></path></svg>주가지수</button>
+  <button data-t="rate"><svg class="ico" viewBox="0 0 24 24"><path d="M19 5L5 19"></path><circle cx="7" cy="7" r="2.5"></circle><circle cx="17" cy="17" r="2.5"></circle></svg>금리·환율</button>
+  <button data-t="eco"><svg class="ico" viewBox="0 0 24 24"><path d="M3 5h2l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L20 8H6"></path><circle cx="9" cy="20" r="1.3"></circle><circle cx="17" cy="20" r="1.3"></circle></svg>물가·경기</button>
+  <button data-t="cal"><svg class="ico" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg>주요 일정</button>
+</nav>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
