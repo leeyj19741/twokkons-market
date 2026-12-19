@@ -105,8 +105,7 @@ function qs(h) { var o = {}; (h.split('?')[1] || '').split('&').forEach(function
 function ind(id) { return D.ind.filter(function (x) { return x.id === id; })[0]; }
 function grp(id) { return D.groups.filter(function (g) { return g.id === id; })[0]; }
 function footer() {
-  return '<p class="foot">출처: 한국은행 경제통계시스템(ECOS), 미국 세인트루이스 연준 경제데이터(FRED), 한국거래소</p>' +
-    '<div class="notice"><b>이용 유의사항</b><ul>' +
+  return '<div class="notice"><b>이용 유의사항</b><ul>' +
     '<li>본 서비스에서 제공하는 정보는 시장 상황을 이해하기 위한 참고 자료이며, 투자 권유나 시장 전망이 아닙니다.</li>' +
     '<li>지표는 발표 기관의 자료를 하루 두 번(아침·저녁) 반영하며, 실시간 시세와 다를 수 있습니다.</li>' +
     '<li>정보의 정확성이나 완전성을 보장하지 않으며, 투자에 대한 최종 판단과 책임은 투자자 본인에게 있습니다.</li></ul></div>' +
@@ -172,7 +171,7 @@ function detail(id) {
     '<div class="cd">' + esc(x.note ? x.note + ' · ' : '') + '기준일 ' + esc(x.dt) + '</div>' +
     '<div class="big"><b class="num">' + val + '</b><span class="num ' + c.cls + '">' + prevLbl(x) + ' ' + c.t + '</span></div>' +
     '<div class="seg pseg">' + [1, 5, 10].map(function (y) { return '<button data-per="' + y + '" aria-pressed="' + (y === PER) + '">' + y + '년</button>'; }).join('') + '</div>' + chart(x, PER) + '</div>' +
-    '<div class="card"><h3>기본 정보</h3><dl class="dl num"><dt>최근 값</dt><dd>' + val + '</dd><dt>이전 값</dt><dd>' + (id === 'spread' ? (x.p > 0 ? '+' : x.p < 0 ? '−' : '') + fmt(Math.abs(x.p), 2) + '%p' : unitTxt(x, x.p)) + '</dd><dt>기준일</dt><dd>' + esc(x.dt) + '</dd><dt>발표 주기</dt><dd>' + FREQ[x.f] + '</dd><dt>출처</dt><dd>' + esc(x.src) + '</dd></dl></div>' +
+    '<div class="card"><h3>기본 정보</h3><dl class="dl num"><dt>최근 값</dt><dd>' + val + '</dd><dt>이전 값</dt><dd>' + (id === 'spread' ? (x.p > 0 ? '+' : x.p < 0 ? '−' : '') + fmt(Math.abs(x.p), 2) + '%p' : unitTxt(x, x.p)) + '</dd><dt>기준일</dt><dd>' + esc(x.dt) + '</dd><dt>발표 주기</dt><dd>' + FREQ[x.f] + '</dd></dl></div>' +
     (rel ? '<div class="card"><h3>함께 보면 좋아요</h3><div class="rls">' + rel + '</div></div>' : '') + footer(), 'det', x.g);
   V.querySelectorAll('[data-per]').forEach(function (b) { b.onclick = function () { PER = +b.dataset.per; V.querySelector('.chart').outerHTML = chart(x, PER); V.querySelectorAll('[data-per]').forEach(function (z) { z.setAttribute('aria-pressed', z === b); }); bindChart(x); }; });
   bindChart(x);
