@@ -151,10 +151,10 @@ function ticker() {
   var it = xs.map(function (x) {
     var df = x.v - x.p, cls = df > 1e-9 ? 'up' : df < -1e-9 ? 'dn' : 'eq', ar = df > 1e-9 ? '▲ ' : df < -1e-9 ? '▼ ' : '';
     var t = Math.abs(df) < 1e-9 ? '변동 없음' : x.u === '%' ? ar + fmt(Math.abs(df), x.d) + '%p' : ar + fmt(Math.abs(df / x.p * 100), 2) + '%';
-    return '<button class="ti" data-go="#/i?id=' + x.id + '"><span class="tn">' + esc(x.n) + '</span><span class="tvl num">' + unitTxt(x, x.v) + ' <em class="' + cls + '">' + t + '</em></span></button>';
+    return '<button class="ti" data-go="#/i?id=' + x.id + '"><span class="tn">' + esc(x.n) + (/\d{2}\.\d{2}$/.test(x.dt || '') ? ' <small>' + x.dt.slice(-5) + '</small>' : '') + '</span><span class="tvl num">' + unitTxt(x, x.v) + ' <em class="' + cls + '">' + t + '</em></span></button>';
   }).join('');
-  var m = /(\d{2})\.(\d{2})$/.exec(D.asof || '');
-  return '<div class="tick" role="region" aria-label="주요 지표"><div class="tl"><i aria-hidden="true"></i>' + (m ? m[1] + '.' + m[2] + ' 기준' : '최근 값') + '</div>' +
+  /* 지표마다 기준일이 달라서(미국은 하루 늦음, 기준금리는 바뀐 날) 날짜는 칸마다 따로 표시 */
+  return '<div class="tick" role="region" aria-label="주요 지표"><div class="tl"><i aria-hidden="true"></i>주요 지표</div>' +
     '<div class="tw"><div class="tt" style="--n:' + xs.length + '">' + it + '<span class="dup" aria-hidden="true">' + it.replace(/<button /g, '<button tabindex="-1" ') + '</span></div></div></div>';
 }
 function home() {
