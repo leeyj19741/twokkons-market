@@ -3,7 +3,7 @@
    PICTURE: 청록 배너와 유형 타일, 아이콘 카드, 비교 막대가 화면을 채운다.
    COLOUR/TYPE: 책 청록 #00abbf 기본, 책 그룹색(파랑·초록·주황·핑크), 형광 노랑은 사실 강조. Pretendard, tabular 숫자.
    LAYOUT: 모바일 앱 한 칼럼(최대 520px), 상단 바 + 하단 탭바. */
-:root{color-scheme:light dark;--bg:light-dark(#f2f4f6,#0c0f11);--card:light-dark(#fff,#171b1e);--ink:light-dark(#191f28,#eef1f4);--sub:light-dark(#4e5968,#b6bfc8);--mut:light-dark(#8b95a1,#7d8792);--line:light-dark(#eceef1,#262b30);--tk:#2fd8de;--mint:#5ce1e6;--ch:#18191b;--tkd:light-dark(#00939a,#5ce1e6);--tks:light-dark(#dff9fa,rgba(92,225,230,.14));--hl:light-dark(#fff27a,#5a5212);--up:light-dark(#f04452,#ff6b75);--dn:light-dark(#3182f6,#6aa6ff);--c1:#009ad7;--c2:#1ab07b;--c3:#da1d98;--c4:#f47216;--c5:#b0302a}
+:root{color-scheme:light;--bg:light-dark(#e8ebef,#0c0f11);--card:light-dark(#fff,#171b1e);--ink:light-dark(#191f28,#eef1f4);--sub:light-dark(#4e5968,#b6bfc8);--mut:light-dark(#6b7684,#7d8792);--line:light-dark(#eceef1,#262b30);--tk:#2fd8de;--mint:#5ce1e6;--ch:#18191b;--tkd:light-dark(#00939a,#5ce1e6);--tks:light-dark(#dff9fa,rgba(92,225,230,.14));--hl:light-dark(#fff27a,#5a5212);--up:light-dark(#f04452,#ff6b75);--dn:light-dark(#3182f6,#6aa6ff);--c1:#009ad7;--c2:#1ab07b;--c3:#da1d98;--c4:#f47216;--c5:#b0302a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
