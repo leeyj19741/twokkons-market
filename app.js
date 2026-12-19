@@ -143,6 +143,20 @@ function week(delta) {
     }).join('') + '</div>';
   box.querySelectorAll('[data-wk]').forEach(function (b) { b.onclick = function () { week(+b.dataset.wk); }; });
 }
+/* 흐르는 주요 지표 띠 (홈 맨 위, 증권사 화면처럼) */
+var TICK = ['kospi', 'kosdaq', 'usdkrw', 'sp500', 'nasdaq', 'dow', 'n225', 'us10y', 'kr10y', 'bok', 'fed'];
+function ticker() {
+  var xs = TICK.map(ind).filter(Boolean);
+  if (!xs.length) return '';
+  var it = xs.map(function (x) {
+    var df = x.v - x.p, cls = df > 1e-9 ? 'up' : df < -1e-9 ? 'dn' : 'eq', ar = df > 1e-9 ? '▲ ' : df < -1e-9 ? '▼ ' : '';
+    var t = Math.abs(df) < 1e-9 ? '변동 없음' : x.u === '%' ? ar + fmt(Math.abs(df), x.d) + '%p' : ar + fmt(Math.abs(df / x.p * 100), 2) + '%';
+    return '<button class="ti" data-go="#/i?id=' + x.id + '"><span class="tn">' + esc(x.n) + '</span><span class="tvl num">' + unitTxt(x, x.v) + ' <em class="' + cls + '">' + t + '</em></span></button>';
+  }).join('');
+  var m = /(\d{2})\.(\d{2})$/.exec(D.asof || '');
+  return '<div class="tick" role="region" aria-label="주요 지표"><div class="tl"><i aria-hidden="true"></i>' + (m ? m[1] + '.' + m[2] + ' 기준' : '최근 값') + '</div>' +
+    '<div class="tw"><div class="tt" style="--n:' + xs.length + '">' + it + '<span class="dup" aria-hidden="true">' + it.replace(/<button /g, '<button tabindex="-1" ') + '</span></div></div></div>';
+}
 function home() {
   WK = 0;
   var g = function (id) { return D.ind.filter(function (x) { return x.g === id; }); };
@@ -151,6 +165,7 @@ function home() {
   };
   render('<section class="hero"><div class="art" aria-hidden="true"><img class="a1" src="i/chart.png" alt=""><img class="a2" src="i/globe.png" alt=""><img class="a3" src="i/fx.png" alt=""><img class="a4" src="i/sparkles_big.png" alt=""></div>' +
     '<h1>시장 한눈에 보기</h1><p class="s1">투자 전에 <span class="mt">꼭 확인하세요</span></p><p class="s2">주가·금리·환율과 주요 일정을 매일 정리해요</p></section>' +
+    ticker() +
     '<p class="asof">기준일 ' + esc(D.asof) + ' · 하루 두 번 업데이트</p>' +
     '<section class="blk wk"><div class="bh"><h2><img src="i/calendar.png" alt="">다가오는 주요 일정</h2><button class="more" data-go="#/cal">전체 보기 ' + CHEV + '</button></div><div id="wkv"></div></section>' +
     D.groups.map(function (gr) { return sec(gr); }).join('') +

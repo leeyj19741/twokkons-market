@@ -353,3 +353,20 @@ button.img{display:block;width:100%;margin-top:12px;padding:13px;border-radius:1
 .sw a[aria-current=page]{background:var(--mint);color:#0d1f1e}
 @media (min-width:960px){.top .logo{flex:none}.top .sw{margin-left:16px}}
 @media(max-width:640px){.top .logo .tx{display:none}}
+
+/* 흐르는 주요 지표 띠 (홈 맨 위) */
+.tick{position:relative;z-index:2;display:flex;align-items:stretch;margin:-52px 16px 0;height:60px;border-radius:16px;overflow:hidden;background:linear-gradient(90deg,#1e2f4f,#24406b 40%,#1a2a49);box-shadow:0 10px 30px rgba(0,30,60,.22);color:#fff}
+.tick .tl{flex:none;display:flex;align-items:center;gap:7px;padding:0 14px;background:rgba(0,0,0,.22);font-size:13px;font-weight:700;white-space:nowrap}
+.tick .tl i{width:8px;height:8px;border-radius:50%;background:#ff5a6e;box-shadow:0 0 0 3px rgba(255,90,110,.25)}
+.tick .tw{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent)}
+.tick .tt{display:flex;width:max-content;height:100%;animation:tk calc(var(--n) * 3.2s) linear infinite}
+.tick .tt .dup{display:flex}
+.tick:hover .tt,.tick:focus-within .tt{animation-play-state:paused}
+@keyframes tk{to{transform:translateX(-50%)}}
+.tick .ti{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:0 18px;border-left:1px solid rgba(255,255,255,.12);color:#fff;text-align:left;white-space:nowrap}
+.tick .tn{font-size:12.5px;font-weight:600;opacity:.85}
+.tick .tvl{font-size:14.5px;font-weight:800}
+.tick .tvl em{font-style:normal;font-weight:700;font-size:13px;margin-left:4px}
+.tick .tvl em.up{color:#ff5a6e}.tick .tvl em.dn{color:#5aa9ff}.tick .tvl em.eq{color:rgba(255,255,255,.6)}
+@media (prefers-reduced-motion:reduce){.tick .tw{overflow-x:auto}.tick .tt .dup{display:none}}
+@media (min-width:960px){.tick{margin:-60px 48px 0;height:66px}.tick .tl{padding:0 20px;font-size:14px}.tick .ti{padding:0 24px}.tick .tvl{font-size:15.5px}}
