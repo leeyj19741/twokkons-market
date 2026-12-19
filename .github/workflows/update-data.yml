@@ -71,6 +71,10 @@ jobs:
         run: |
           mkdir _site
           cp -R index.html app.css app.js data.json hist i _site/
+          # 배포마다 app.js·app.css 주소에 버전을 붙여, 예전 파일이 캐시에 남아 새 화면과 섞이지 않게 함
+          V=$(git rev-parse --short HEAD)
+          sed -i "s#src=\"app.js\"#src=\"app.js?v=$V\"#; s#href=\"app.css\"#href=\"app.css?v=$V\"#" _site/index.html
+          grep -c "?v=$V" _site/index.html
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
