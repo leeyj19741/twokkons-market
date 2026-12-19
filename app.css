@@ -346,3 +346,10 @@ button.img{display:block;width:100%;margin-top:12px;padding:13px;border-radius:1
 .imgm .imb{display:flex;gap:8px;width:100%;max-width:360px}
 .imgm .imb button{flex:1;text-align:center;min-height:48px;border-radius:12px;font-weight:800;font-size:15px}
 .imgm .sv{background:var(--tk);color:#0b2a2c}.imgm .cl{background:rgba(255,255,255,.14);color:#fff}
+
+/* 사이트 전환 버튼 [ETF | 예적금·대출 | 시장] — 투꼰 사이트 app.css와 같게 */
+.sw{flex:none;display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(255,255,255,.12)}
+.sw a{padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;color:rgba(255,255,255,.75);text-decoration:none;white-space:nowrap}
+.sw a[aria-current=page]{background:var(--mint);color:#0d1f1e}
+@media (min-width:960px){.top .logo{flex:none}.top .sw{margin-left:16px}}
+@media(max-width:640px){.top .logo .tx{display:none}}
