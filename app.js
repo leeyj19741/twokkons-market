@@ -94,6 +94,24 @@ function render(html, v, tab, isHome) {
   V.dataset.v = v; V.innerHTML = html; setNav(tab);
   BACK.hidden = !!isHome; TOP.classList.toggle('on-hero', !!isHome); TOP.classList.toggle('solid', !isHome);
   window.scrollTo(0, 0);
+  spkWatch();
+}
+/* 그래프선이 화면에 들어오면 왼쪽부터 그려지기 (2026-12-21, 운영자 요청). '동작 줄이기'를 켠 사람은 그대로 보여 줌 */
+function spkWatch() {
+  if (!('IntersectionObserver' in window) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  var els = V.querySelectorAll('.spk'); if (!els.length) return;
+  /* 선을 감춘 상태에서는 화면에 들어온 것을 알 수 없어서, 선이 든 상자를 지켜본다 */
+  var io = new IntersectionObserver(function (es) {
+    var n = 0;
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var box = e.target; io.unobserve(box);
+      var sp = box.querySelectorAll('.spk.draw:not(.go)'), d = n++ * 120;
+      setTimeout(function () { [].forEach.call(sp, function (el) { el.classList.add('go'); }); }, 30 + d);
+    });
+  }, { threshold: .3 });
+  var boxes = [];
+  els.forEach(function (el) { el.classList.add('draw'); var b = el.parentNode; if (boxes.indexOf(b) < 0) { boxes.push(b); io.observe(b); } });
 }
 function head(t, s) { return '<div class="phead"><h2>' + esc(t) + '</h2>' + (s ? '<p>' + esc(s) + '</p>' : '') + '</div>'; }
 /* 주소(해시)와 브라우저 기록을 함께 씀: 휴대폰 뒤로가기·주소 공유가 사이트 안에서 동작 */

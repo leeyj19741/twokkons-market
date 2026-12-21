@@ -104,6 +104,10 @@
 .wday.emp.on .wh b{color:var(--tkd)}
 .wday.emp.on .wh::after{margin:0 0 0 4px;align-self:center}
 }
+/* 그래프선 왼쪽부터 그려지기 (2026-12-21) */
+.spk.draw{clip-path:inset(-4px 100% -4px -4px)}
+.spk.draw.go{clip-path:inset(-4px -4px -4px -4px);transition:clip-path 1.2s cubic-bezier(.4,0,.2,1)}
+@media (prefers-reduced-motion:reduce){.spk.draw{clip-path:none}}
 </style>
 </head>
 <body>
