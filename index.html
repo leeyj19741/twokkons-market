@@ -93,6 +93,16 @@
 .wday.on .wh::after{margin:4px 0 0}
 .wday .wn{font-size:13px}
 .wday.past{opacity:.4}
+/* 일정 없는 날은 상자 없이 얇은 한 줄 (2026-12-21) */
+.wstrip{gap:8px}
+.wday.emp{background:none;box-shadow:none;padding:4px 12px}
+.wday.emp .wh{flex-direction:row;align-items:baseline;gap:4px;width:auto}
+.wday.emp .wh b{font-size:13px;color:var(--mut)}
+.wday.emp .wh span{font-size:12px}
+.wday.emp .wn{font-size:12px}
+.wday.emp.on{box-shadow:none}
+.wday.emp.on .wh b{color:var(--tkd)}
+.wday.emp.on .wh::after{margin:0 0 0 4px;align-self:center}
 }
 </style>
 </head>

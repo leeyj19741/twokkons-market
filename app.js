@@ -140,7 +140,7 @@ function week(delta) {
   box.innerHTML = '<div class="wnav"><button data-wk="-1" aria-label="이전 주"' + (WK ? '' : ' disabled') + '><svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg></button><span><b>' + lbl + '</b> ' + md(days[0]) + ' ~ ' + md(days[4]) + '</span><button data-wk="1" aria-label="다음 주"' + (WK < 5 ? '' : ' disabled') + '>' + CHEV + '</button></div>' +
     '<div class="wstrip">' + days.map(function (dt) {
       var k = ymd(dt), ev = D.cal.filter(function (e) { return e.ymd === k; });
-      return '<div class="wday' + (k === today ? ' on' : k < today ? ' past' : '') + '"><div class="wh"><b>' + DOW[dt.getDay()] + '</b><span class="num">' + md(dt) + '</span></div><div class="wev">' +
+      return '<div class="wday' + (ev.length ? '' : ' emp') + (k === today ? ' on' : k < today ? ' past' : '') + '"><div class="wh"><b>' + DOW[dt.getDay()] + '</b><span class="num">' + md(dt) + '</span></div><div class="wev">' +
         (ev.length ? ev.map(function (e) { return '<div class="we"><em class="ck ' + e.k + '">' + CATN[e.k] + '</em><p>' + (FLAG[e.c] || '') + ' ' + esc(e.t) + '</p><span class="imp">' + '●●●'.slice(0, e.imp) + '<i>' + '●●●'.slice(e.imp) + '</i></span></div>'; }).join('') : '<p class="wn">일정 없음</p>') + '</div></div>';
     }).join('') + '</div>';
   box.querySelectorAll('[data-wk]').forEach(function (b) { b.onclick = function () { week(+b.dataset.wk); }; });
