@@ -72,8 +72,16 @@ function chart(x, yrs) {
     '<circle cx="' + lx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="6"></circle><text class="xl" x="' + pl + '" y="' + (H - 8) + '">' + yrs + '년 전</text><text class="xl" x="' + (W - pr) + '" y="' + (H - 8) + '" text-anchor="end">최근</text>' +
     '<line class="hv" x1="0" x2="0" y1="' + pt + '" y2="' + (H - pb) + '" style="display:none"></line></svg><div class="tt" hidden></div></div>';
 }
-function bindChart(x) {
+/* 큰 그래프 선·면이 왼쪽부터 그려지기 (2026-12-21, 운영자 요청). hold면 10년치 자료를 받는 중이라 그리지 않고 기다림 */
+function drawChart(box, hold) {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els = box.querySelectorAll('.ln,.ar,circle');
+  [].forEach.call(els, function (el) { el.classList.add('draw'); });
+  if (!hold) setTimeout(function () { [].forEach.call(els, function (el) { el.classList.add('go'); }); }, 30);
+}
+function bindChart(x, hold) {
   var box = V.querySelector('.chart'); if (!box || !box.querySelector('svg')) return;
+  drawChart(box, hold);
   var yrs = +box.dataset.yrs, s = series(x, yrs), dts = x.live && HC[x.id] ? histSlice(x, yrs).d : null, svg = box.querySelector('svg'), hv = box.querySelector('.hv'), tt = box.querySelector('.tt');
   var W = 640, pl = 8, pr = 96;
   var move = function (e) {
@@ -209,8 +217,9 @@ function detail(id) {
     '<div class="card"><h3>기본 정보</h3><dl class="dl num"><dt>최근 값</dt><dd>' + val + '</dd><dt>이전 값</dt><dd>' + (id === 'spread' ? (x.p > 0 ? '+' : x.p < 0 ? '−' : '') + fmt(Math.abs(x.p), 2) + '%p' : unitTxt(x, x.p)) + '</dd><dt>기준일</dt><dd>' + esc(x.dt) + '</dd><dt>발표 주기</dt><dd>' + FREQ[x.f] + '</dd></dl></div>' +
     (rel ? '<div class="card"><h3>함께 보면 좋아요</h3><div class="rls">' + rel + '</div></div>' : '') + footer(), 'det', x.g);
   V.querySelectorAll('[data-per]').forEach(function (b) { b.onclick = function () { PER = +b.dataset.per; V.querySelector('.chart').outerHTML = chart(x, PER); V.querySelectorAll('[data-per]').forEach(function (z) { z.setAttribute('aria-pressed', z === b); }); bindChart(x); }; });
-  bindChart(x);
-  if (x.live && !HC[x.id]) loadHist(x).then(function () { var c = V.querySelector('.chart'); if (c && CUR === '#/i?id=' + x.id) { c.outerHTML = chart(x, PER); bindChart(x); } }, function () {});
+  var wait = x.live && !HC[x.id];
+  bindChart(x, wait);
+  if (wait) loadHist(x).then(function () { var c = V.querySelector('.chart'); if (c && CUR === '#/i?id=' + x.id) { c.outerHTML = chart(x, PER); bindChart(x); } }, function () { var c = V.querySelector('.chart'); if (c) drawChart(c); });
 }
 function cal() {
   render(head('주요 일정', '금리 결정, 주요 경제 지표, 기업 실적 발표 일정이에요. ●이 많을수록 시장이 주목하는 발표예요.') +

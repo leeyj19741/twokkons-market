@@ -107,7 +107,10 @@
 /* 그래프선 왼쪽부터 그려지기 (2026-12-21) */
 .spk.draw{clip-path:inset(-4px 100% -4px -4px)}
 .spk.draw.go{clip-path:inset(-4px -4px -4px -4px);transition:clip-path 1.2s cubic-bezier(.4,0,.2,1)}
-@media (prefers-reduced-motion:reduce){.spk.draw{clip-path:none}}
+.chart .draw.ln,.chart .draw.ar{clip-path:inset(-8px 100% -8px -8px)}
+.chart .draw.go.ln,.chart .draw.go.ar{clip-path:inset(-8px);transition:clip-path 1.4s cubic-bezier(.4,0,.2,1)}
+.chart circle.draw{opacity:0}.chart circle.draw.go{opacity:1;transition:opacity .3s 1.2s}
+@media (prefers-reduced-motion:reduce){.spk.draw,.chart .draw.ln,.chart .draw.ar{clip-path:none}.chart circle.draw{opacity:1}}
 </style>
 </head>
 <body>
