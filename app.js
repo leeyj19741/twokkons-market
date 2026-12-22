@@ -106,8 +106,17 @@ function render(html, v, tab, isHome) {
   BACK.hidden = !!isHome; TOP.classList.toggle('on-hero', !!isHome); TOP.classList.toggle('solid', !isHome);
   window.scrollTo(0, 0);
   spkWatch();
+  rowAlign(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(rowAlign);
 }
 /* 그래프선이 화면에 들어오면 왼쪽부터 그려지기 (2026-12-21, 운영자 요청). '동작 줄이기'를 켠 사람은 그대로 보여 줌 */
+/* 목록의 그래프를 한 줄로: 오른쪽 숫자 칸을 그 목록에서 가장 긴 것에 맞춤 (운영자 요청 2026-12-22) */
+function rowAlign() {
+  V.querySelectorAll('.list').forEach(function (l) {
+    l.style.removeProperty('--rw'); var w = 0;
+    l.querySelectorAll('.mr .r').forEach(function (r) { w = Math.max(w, r.getBoundingClientRect().width); });
+    if (w) l.style.setProperty('--rw', Math.ceil(w) + 'px');
+  });
+}
 function spkWatch() {
   if (!('IntersectionObserver' in window) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
   var els = V.querySelectorAll('.spk'); if (!els.length) return;
