@@ -18,7 +18,7 @@ function updn(x) { var df = x.v - x.p; return Math.abs(df) < 1e-9 ? 'eq' : !isPx
 function chg(x) {
   var df = x.v - x.p, cls = updn(x), ar = df > 1e-9 ? '▲' : df < -1e-9 ? '▼' : '';
   var t = x.u === '%' ? (Math.abs(df) < 1e-9 ? '변동 없음' : ar + ' ' + fmt(Math.abs(df), x.d) + '%p')
-    : ar + ' ' + fmt(Math.abs(df), x.d) + (x.u === 'pt' ? '' : x.u) + ' (' + (df >= 0 ? '+' : '−') + fmt(Math.abs(df / x.p * 100), 2) + '%)';
+    : ar + ' ' + fmt(Math.abs(df), x.d) + (x.u === 'pt' ? '' : x.u) + ' (' + (df >= 0 ? '+' : '-') + fmt(Math.abs(df / x.p * 100), 2) + '%)';
   if (x.u !== '%' && Math.abs(df) < 1e-9) t = '변동 없음';
   return { cls: cls, t: t };
 }
@@ -147,7 +147,7 @@ function mcard(x) {
 }
 function mrow(x) {
   var c = chg(x);
-  return '<button class="mr" data-go="#/i?id=' + x.id + '"><span class="t"><b>' + esc(x.n) + '</b>' + (x.intro ? '<small>' + esc(x.intro) + '</small>' : '') + '</span>' + spark(x) + '<span class="r num"><b>' + (x.id === 'spread' ? (x.v > 0 ? '+' : x.v < 0 ? '−' : '') + fmt(Math.abs(x.v), 2) + '%p' : unitTxt(x, x.v)) + '</b><small class="' + c.cls + '">' + c.t + '</small></span></button>';
+  return '<button class="mr" data-go="#/i?id=' + x.id + '"><span class="t"><b>' + esc(x.n) + '</b>' + (x.intro ? '<small>' + esc(x.intro) + '</small>' : '') + '</span>' + spark(x) + '<span class="r num"><b>' + (x.id === 'spread' ? (x.v > 0 ? '+' : x.v < 0 ? '-' : '') + fmt(Math.abs(x.v), 2) + '%p' : unitTxt(x, x.v)) + '</b><small class="' + c.cls + '">' + c.t + '</small></span></button>';
 }
 var CATN = { rate: '금리 결정', eco: '경제 지표', earn: '기업 실적' };
 /* 일정과 관련된 지표 화면이 있으면 '지표 보기' (data.json cal의 id) */
@@ -214,12 +214,12 @@ function detail(id) {
   var x = ind(id); if (!x) return home();
   var c = chg(x), gr = grp(x.g);
   var rel = (x.rel || []).map(function (r) { return r[1] === 'etf' ? '<a class="rl" href="' + ETF + '" target="_blank" rel="noopener"><img src="i/chart.png" alt=""><span><b>' + esc(r[0]) + '</b><small>ETF 쉽게 고르기</small></span>' + CHEV + '</a>' : '<span class="rl off"><img src="i/bank_won.png" alt=""><span><b>' + esc(r[0]) + '</b><small>은행 상품 쉽게 고르기 · 준비 중</small></span></span>'; }).join('');
-  var val = id === 'spread' ? (x.v > 0 ? '+' : x.v < 0 ? '−' : '') + fmt(Math.abs(x.v), 2) + '%p' : unitTxt(x, x.v);
+  var val = id === 'spread' ? (x.v > 0 ? '+' : x.v < 0 ? '-' : '') + fmt(Math.abs(x.v), 2) + '%p' : unitTxt(x, x.v);
   render('<div class="dhero"><div class="tags"><span class="tg" style="--c:var(--tkd)">' + esc(gr.name) + '</span><span class="tg">' + FREQ[x.f] + ' 발표</span></div><h2>' + esc(x.n) + '</h2>' +
     '<div class="cd">' + esc(x.note ? x.note + ' · ' : '') + '기준일 ' + esc(x.dt) + '</div>' +
     '<div class="big"><b class="num">' + val + '</b><span class="num ' + c.cls + '">' + prevLbl(x) + ' ' + c.t + '</span></div>' +
     '<div class="seg pseg">' + [1, 5, 10].map(function (y) { return '<button data-per="' + y + '" aria-pressed="' + (y === PER) + '">' + y + '년</button>'; }).join('') + '</div>' + chart(x, PER) + '</div>' +
-    '<div class="card"><h3>기본 정보</h3><dl class="dl num"><dt>최근 값</dt><dd>' + val + '</dd><dt>이전 값</dt><dd>' + (id === 'spread' ? (x.p > 0 ? '+' : x.p < 0 ? '−' : '') + fmt(Math.abs(x.p), 2) + '%p' : unitTxt(x, x.p)) + '</dd><dt>기준일</dt><dd>' + esc(x.dt) + '</dd><dt>발표 주기</dt><dd>' + FREQ[x.f] + '</dd></dl></div>' +
+    '<div class="card"><h3>기본 정보</h3><dl class="dl num"><dt>최근 값</dt><dd>' + val + '</dd><dt>이전 값</dt><dd>' + (id === 'spread' ? (x.p > 0 ? '+' : x.p < 0 ? '-' : '') + fmt(Math.abs(x.p), 2) + '%p' : unitTxt(x, x.p)) + '</dd><dt>기준일</dt><dd>' + esc(x.dt) + '</dd><dt>발표 주기</dt><dd>' + FREQ[x.f] + '</dd></dl></div>' +
     (rel ? '<div class="card"><h3>함께 보면 좋아요</h3><div class="rls">' + rel + '</div></div>' : '') + footer(), 'det', x.g);
   V.querySelectorAll('[data-per]').forEach(function (b) { b.onclick = function () { PER = +b.dataset.per; V.querySelector('.chart').outerHTML = chart(x, PER); V.querySelectorAll('[data-per]').forEach(function (z) { z.setAttribute('aria-pressed', z === b); }); bindChart(x); }; });
   var wait = x.live && !HC[x.id];
@@ -250,5 +250,7 @@ window.addEventListener('hashchange', function () { var h = fromUrl(); if (h !==
 fetch('data.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
   d.ind = d.ind.filter(function (x) { return x.live && !OFF_G[x.g]; });
   d.groups = d.groups.filter(function (g) { return !OFF_G[g.id] && d.ind.some(function (x) { return x.g === g.id; }); });
+  /* 금리는 모두 소수점 2자리 (국채 3자리 자료도 화면에서는 2자리, 2026-12-22) */
+  d.ind.forEach(function (x) { if (x.u === '%' && x.d > 2) { x.d = 2; ['v', 'p'].forEach(function (k) { if (typeof x[k] === 'number') x[k] = +x[k].toFixed(2); }); } });
   D = d; CUR = fromUrl(); if (!history.state) history.replaceState({ d: 0 }, '', location.href); route(); });
 })();
