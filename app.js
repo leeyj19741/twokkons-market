@@ -12,7 +12,7 @@ var OFF_G = { cmd: 1 };
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function fmt(v, d) { return Number(v).toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d }); }
 function unitTxt(x, v) { return x.u === '%' ? fmt(v, x.d) + '%' : x.u === 'pt' ? fmt(v, x.d) : fmt(v, x.d) + x.u; }
-/* 오름·내림 색(빨강·파랑)은 주가지수에만. 금리·환율·VIX·물가 등은 진한 회색 + ▲▼ (운영자 결정 2026-12-22: 오른다고 좋은 지표가 아님) */
+/* 오름·내림 색(빨강·파랑)은 주가지수에만. 금리·환율·VIX·물가 등은 그래프 선은 청록, 변화 숫자는 진한 회색 + ▲▼ (운영자 결정 2026-12-22: 오른다고 좋은 지표가 아님) */
 function isPx(x) { return x.g === 'mkt' || x.id === 'sox' || x.id === 'krsemi'; }
 function updn(x) { var df = x.v - x.p; return Math.abs(df) < 1e-9 ? 'eq' : !isPx(x) ? 'nt' : df > 0 ? 'up' : 'dn'; }
 function chg(x) {
