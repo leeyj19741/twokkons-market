@@ -45,13 +45,8 @@
 .list{display:flex;flex-direction:column;gap:8px;margin:12px 16px 0}
 .wnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.wnav span{font-size:15px;color:var(--sub)}.wnav b{color:var(--ink);margin-right:4px}
 .wnav button{width:34px;height:34px;border-radius:50%;background:var(--bg);display:grid;place-items:center}.wnav button[disabled]{opacity:.3}.wnav .ico{width:18px;height:18px}
-.wstrip{display:grid;grid-template-columns:repeat(5,minmax(124px,1fr));gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none}.wstrip::-webkit-scrollbar{display:none}
-.wday{scroll-snap-align:start;background:var(--bg);border-radius:12px;padding:12px 12px 12px;min-height:150px;display:flex;flex-direction:column;gap:8px}
-.wday.on{box-shadow:inset 0 0 0 2px var(--mint)}
-.wday.past,.cal li.past{opacity:.4}
-.wh{display:flex;align-items:baseline;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}.wh b{font-size:15px}.wh span{font-size:12px;color:var(--mut)}
-.we{display:flex;flex-direction:column;gap:4px}.we p{margin:0;font-size:13px;font-weight:650;line-height:1.4;word-break:keep-all}.we .imp{font-size:12px;letter-spacing:1px;color:var(--tkd)}.we .imp i{font-style:normal;color:var(--line)}
-.we .ck,.cal .ck{display:inline-block;align-self:flex-start;padding:1px 8px;border-radius:8px;font-size:12px;font-style:normal;font-weight:750;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
+.cal li.past{opacity:.4}
+.wl .ck,.cal .ck{display:inline-block;align-self:flex-start;padding:1px 8px;border-radius:8px;font-size:12px;font-style:normal;font-weight:750;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
 .wn{margin:0;font-size:12px;color:var(--mut)}
 .cal{list-style:none;margin:0;padding:0}.cal li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.cal li:first-child{border-top:0;padding-top:4px}
 .cal .cd{flex:none;width:70px;font-size:13px;font-weight:700;color:var(--sub)}.cal .ct{flex:1;font-size:15px;font-weight:650;word-break:keep-all}
@@ -80,32 +75,20 @@
 .mc{background:var(--card);border-radius:12px;padding:12px 12px 8px;gap:4px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
 .mc:active{transform:scale(.97)}
 .mr{box-shadow:0 4px 16px rgba(0,0,0,.08)}
-/* 주요 일정: 흰 상자, 오늘 강조, 휴대폰은 날짜별 세로 목록 */
-.wday{background:var(--card);border-radius:12px;padding:12px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
-.wday.on{box-shadow:inset 0 0 0 2px var(--mint),0 2px 12px rgba(0,0,0,.08)}
-.wday.on .wh b{color:var(--tkd)}
-.wday.on .wh::after{content:"오늘";font-size:12px;font-weight:700;color:#fff;background:var(--tkd);border-radius:999px;padding:0 8px;margin-left:auto}
-.we p{font-size:15px}
-.wev{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
-@media(max-width:959px){
-.wstrip{display:flex;flex-direction:column;gap:12px;overflow:visible;margin:0;padding:0}
-.wday{flex-direction:row;align-items:center;gap:12px;min-height:0}
-.wh{flex:none;width:48px;flex-direction:column;align-items:center;gap:0;border:0;padding:0}
-.wh b{font-size:17px}.wh span{font-size:12px}
-.wday.on .wh::after{margin:4px 0 0}
-.wday .wn{font-size:13px}
-.wday.past{opacity:.4}
-/* 일정 없는 날은 상자 없이 얇은 한 줄 (2026-12-21) */
-.wstrip{gap:8px}
-.wday.emp{background:none;box-shadow:none;padding:4px 12px}
-.wday.emp .wh{flex-direction:row;align-items:baseline;gap:4px;width:auto}
-.wday.emp .wh b{font-size:13px;color:var(--mut)}
-.wday.emp .wh span{font-size:12px}
-.wday.emp .wn{font-size:12px}
-.wday.emp.on{box-shadow:none}
-.wday.emp.on .wh b{color:var(--tkd)}
-.wday.emp.on .wh::after{margin:0 0 0 4px;align-self:center}
-}
+/* 홈 일정: 한 줄씩 (2026-12-22) */
+.wl{display:flex;align-items:center;gap:8px;width:100%;height:40px;font-size:15px;text-align:left;color:var(--ink)}
+.wl.f{border-top:1px solid var(--line)}.wl:first-child{border-top:0}
+.wl.past{opacity:.4}
+.ld{flex:none;width:56px;font-size:13px;color:var(--sub);white-space:nowrap}.ld b{color:var(--ink);font-weight:800}
+.wl.on .ld,.wl.on .ld b{color:var(--tkd)}
+.lt{flex:none;width:36px;font-size:12px;color:var(--mut)}
+.ln{flex:1;min-width:0;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wl .imp{flex:none;font-size:12px;letter-spacing:1px;color:var(--tkd)}.wl .imp i{font-style:normal;color:var(--line)}
+.lc{flex:none;width:12px;display:grid;place-items:center;color:var(--mut)}.lc svg{width:12px;height:12px}
+.wlist .wn{padding:12px 0;font-size:13px}
+.wl .lf,.wl .ck{display:none}
+@media(min-width:960px){.wl{gap:16px}.wl .ls{display:none}.wl .lf{display:inline;margin-left:4px}.wl .ck{display:inline-block;align-self:center}.ld{width:72px;font-size:15px}.lt{width:44px;font-size:13px}.ln{flex:0 0 340px}button.wl:hover .ln{color:var(--tkd)}}
+@media(max-width:400px){.wl{gap:4px}.ld{width:54px}.lt{width:34px}.wl .imp{letter-spacing:0}}
 /* 그래프선 왼쪽부터 그려지기 (2026-12-21) */
 .spk.draw{clip-path:inset(-4px 100% -4px -4px)}
 .spk.draw.go{clip-path:inset(-4px -4px -4px -4px);transition:clip-path 1.2s cubic-bezier(.4,0,.2,1)}

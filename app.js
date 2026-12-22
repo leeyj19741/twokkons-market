@@ -169,6 +169,14 @@ function ymd(dt) { return dt.getFullYear() + '-' + ('0' + (dt.getMonth() + 1)).s
 function md(dt) { return (dt.getMonth() + 1) + '.' + dt.getDate(); }
 /* 홈에서 아래로 내리면 위쪽 메뉴에 바탕색 (ETF·예적금과 같게, 2026-12-21) */
 window.addEventListener('scroll', function () { if (TOP.classList.contains('on-hero')) TOP.classList.toggle('solid', window.scrollY > 40); }, { passive: true });
+/* 홈 일정: 하나를 한 줄로 (2026-12-22). 휴대폰은 국기+짧은 이름, PC는 전체 이름과 분류까지 */
+function calShort(t) {
+  return t.replace(/^(미국|한국) /, '').replace('개인소비지출 물가(PCE)', 'PCE 물가').replace('연준(FOMC)', 'FOMC').replace('유럽중앙은행(ECB)', 'ECB').replace('한국은행 금융통화위원회', '한국은행').replace(/\([^)]*\)/g, '').replace('12월·연간', '12월').replace('의사록 공개', '의사록').replace(/(제조업|서비스업)지수/, '$1').replace(' 발표', '');
+}
+function calLine(e, i, k, today) {
+  var x = e.id && ind(e.id), on = x && x.live, tag = on ? 'button' : 'div';
+  return '<' + tag + ' class="wl' + (i ? '' : ' f') + (k < today ? ' past' : '') + (k === today ? ' on' : '') + '"' + (on ? ' data-go="#/i?id=' + x.id + '"' : '') + '><span class="ld num">' + (i ? '' : '<b>' + DOW[new Date(k + 'T00:00').getDay()] + '</b> ' + md(new Date(k + 'T00:00'))) + '</span><span class="lt num">' + esc(e.tm || '') + '</span><span class="ln">' + (FLAG[e.c] || '') + ' <span class="ls">' + esc(calShort(e.t)) + '</span><span class="lf">' + esc(e.t) + '</span></span><em class="ck ' + e.k + '">' + CATN[e.k] + '</em><span class="imp" aria-label="중요도 ' + e.imp + '">' + '●●●'.slice(0, e.imp) + '<i>' + '●●●'.slice(e.imp) + '</i></span><span class="lc">' + (on ? CHEV : '') + '</span></' + tag + '>';
+}
 function week(delta) {
   var box = document.getElementById('wkv'); if (!box) return;
   var now = new Date(), base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -178,11 +186,7 @@ function week(delta) {
   var days = [0, 1, 2, 3, 4].map(function (k) { var x = new Date(mon); x.setDate(mon.getDate() + k); return x; });
   var today = ymd(now), n = WK + (now.getDay() === 6 || now.getDay() === 0 ? 1 : 0), lbl = n === 0 ? '이번 주' : n === 1 ? '다음 주' : n + '주 뒤';
   box.innerHTML = '<div class="wnav"><button data-wk="-1" aria-label="이전 주"' + (WK ? '' : ' disabled') + '><svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg></button><span><b>' + lbl + '</b> ' + md(days[0]) + ' ~ ' + md(days[4]) + '</span><button data-wk="1" aria-label="다음 주"' + (WK < 5 ? '' : ' disabled') + '>' + CHEV + '</button></div>' +
-    '<div class="wstrip">' + days.map(function (dt) {
-      var k = ymd(dt), ev = D.cal.filter(function (e) { return e.ymd === k; });
-      return '<div class="wday' + (ev.length ? '' : ' emp') + (k === today ? ' on' : k < today ? ' past' : '') + '"><div class="wh"><b>' + DOW[dt.getDay()] + '</b><span class="num">' + md(dt) + '</span></div><div class="wev">' +
-        (ev.length ? ev.map(function (e) { return '<div class="we"><em class="ck ' + e.k + '">' + CATN[e.k] + '</em>' + (e.tm ? '<small class="ctm num">' + esc(e.tm) + '</small>' : '') + '<p>' + (FLAG[e.c] || '') + ' ' + esc(e.t) + '</p><span class="imp">' + '●●●'.slice(0, e.imp) + '<i>' + '●●●'.slice(e.imp) + '</i></span>' + calGo(e) + '</div>'; }).join('') : '<p class="wn">일정 없음</p>') + '</div></div>';
-    }).join('') + '</div>';
+    '<div class="wlist">' + (days.map(function (dt) { var k = ymd(dt); return D.cal.filter(function (e) { return e.ymd === k; }).map(function (e, i) { return calLine(e, i, k, today); }).join(''); }).join('') || '<p class="wn">이 주에는 주요 일정이 없어요</p>') + '</div>';
   box.querySelectorAll('[data-wk]').forEach(function (b) { b.onclick = function () { week(+b.dataset.wk); }; });
 }
 /* 흐르는 주요 지표 띠 (홈 맨 위, 증권사 화면처럼) */
