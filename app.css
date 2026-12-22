@@ -461,7 +461,7 @@ button.img{display:block;width:100%;margin-top:12px;padding:12px;border-radius:1
 .dtabs{position:sticky;top:56px;z-index:15;display:flex;background:var(--card);margin:0 0 4px;padding:0 8px;border-radius:0 0 24px 24px}
 .dtabs[hidden]{display:none}
 .dhero:has(+.dtabs:not([hidden])){border-radius:0;padding-bottom:12px}
-.dtabs.stuck{border-radius:0;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.dtabs.stuck{box-shadow:0 4px 16px rgba(0,0,0,.08)}
 .dtabs button{flex:1;text-align:center;height:48px;padding:0 4px;font-size:15px;font-weight:700;color:var(--mut);white-space:nowrap;display:grid;justify-content:center;align-content:center;gap:4px}
 .dtabs button::after{content:'';height:2px;border-radius:999px;background:transparent}
 .dtabs button[aria-current]{color:var(--ink)}.dtabs button[aria-current]::after{background:var(--ink)}
