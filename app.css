@@ -367,7 +367,7 @@ button.img{display:block;width:100%;margin-top:12px;padding:13px;border-radius:1
 .tick .tn{font-size:12.5px;font-weight:600;opacity:.85}
 .tick .tvl{font-size:14.5px;font-weight:800}
 .tick .tvl em{font-style:normal;font-weight:700;font-size:13px;margin-left:4px}
-.tick .tvl em.up{color:#ff5a6e}.tick .tvl em.dn{color:#5aa9ff}.tick .tvl em.eq{color:rgba(255,255,255,.6)}
+.tick .tvl em.up{color:#ff5a6e}.tick .tvl em.dn{color:#5aa9ff}.tick .tvl em.nt{color:rgba(255,255,255,.85)!important}.tick .tvl em.eq{color:rgba(255,255,255,.6)}
 @media (prefers-reduced-motion:reduce){.tick .tw{overflow-x:auto}.tick .tt .dup{display:none}}
 @media (min-width:960px){.tick{margin:-60px 48px 0;height:66px}.tick .tl{padding:0 20px;font-size:14px}.tick .ti{padding:0 24px}.tick .tvl{font-size:15.5px}}
 .tick .tn small{font-size:11px;font-weight:600;opacity:.6;margin-left:3px}

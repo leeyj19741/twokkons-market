@@ -12,8 +12,11 @@ var OFF_G = { cmd: 1 };
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function fmt(v, d) { return Number(v).toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d }); }
 function unitTxt(x, v) { return x.u === '%' ? fmt(v, x.d) + '%' : x.u === 'pt' ? fmt(v, x.d) : fmt(v, x.d) + x.u; }
+/* 오름·내림 색(빨강·파랑)은 주가지수에만. 금리·환율·VIX·물가 등은 진한 회색 + ▲▼ (운영자 결정 2026-12-22: 오른다고 좋은 지표가 아님) */
+function isPx(x) { return x.g === 'mkt' || x.id === 'sox' || x.id === 'krsemi'; }
+function updn(x) { var df = x.v - x.p; return Math.abs(df) < 1e-9 ? 'eq' : !isPx(x) ? 'nt' : df > 0 ? 'up' : 'dn'; }
 function chg(x) {
-  var df = x.v - x.p, cls = df > 1e-9 ? 'up' : df < -1e-9 ? 'dn' : 'eq', ar = df > 1e-9 ? '▲' : df < -1e-9 ? '▼' : '';
+  var df = x.v - x.p, cls = updn(x), ar = df > 1e-9 ? '▲' : df < -1e-9 ? '▼' : '';
   var t = x.u === '%' ? (Math.abs(df) < 1e-9 ? '변동 없음' : ar + ' ' + fmt(Math.abs(df), x.d) + '%p')
     : ar + ' ' + fmt(Math.abs(df), x.d) + (x.u === 'pt' ? '' : x.u) + ' (' + (df >= 0 ? '+' : '−') + fmt(Math.abs(df / x.p * 100), 2) + '%)';
   if (x.u !== '%' && Math.abs(df) < 1e-9) t = '변동 없음';
@@ -136,7 +139,7 @@ function footer() {
     '<li>지표는 발표 기관의 자료를 하루 두 번(아침·저녁) 반영하며, 실시간 시세와 다를 수 있습니다.</li>' +
     '<li>정보의 정확성이나 완전성을 보장하지 않으며, 투자에 대한 최종 판단과 책임은 투자자 본인에게 있습니다.</li></ul></div>' +
     '<div class="contact"><b>문의</b><a href="mailto:twokkons@gmail.com">✉️ twokkons@gmail.com</a><a href="https://www.instagram.com/twokkons/" target="_blank" rel="noopener">📷 인스타그램 @twokkons</a></div>' +
-    '<p class="legal">문의 시 제공하신 개인정보(이메일 주소)는 문의 답변 목적으로만 이용됩니다.<br>© 2026 투꼰. All rights reserved.</p>';
+    '<p class="legal">문의 시 제공하신 개인정보(이메일 주소)는 문의 답변 목적으로만 이용됩니다.<br><a href="https://twokkons.com/privacy/" style="color:inherit;text-decoration:underline">개인정보처리방침</a><br>© 2026 투꼰. All rights reserved.</p>';
 }
 function mcard(x) {
   var c = chg(x);
@@ -147,7 +150,9 @@ function mrow(x) {
   return '<button class="mr" data-go="#/i?id=' + x.id + '"><span class="t"><b>' + esc(x.n) + '</b>' + (x.intro ? '<small>' + esc(x.intro) + '</small>' : '') + '</span>' + spark(x) + '<span class="r num"><b>' + (x.id === 'spread' ? (x.v > 0 ? '+' : x.v < 0 ? '−' : '') + fmt(Math.abs(x.v), 2) + '%p' : unitTxt(x, x.v)) + '</b><small class="' + c.cls + '">' + c.t + '</small></span></button>';
 }
 var CATN = { rate: '금리 결정', eco: '경제 지표', earn: '기업 실적' };
-function calRow(e) { return '<li data-cat="' + e.k + '"' + (e.ymd < ymd(new Date()) ? ' class="past"' : '') + '><span class="cd num">' + esc(e.d) + (e.tm ? '<small class="ctm">' + esc(e.tm) + '</small>' : '') + '</span><span class="ct"><em class="ck ' + e.k + '">' + CATN[e.k] + '</em><span>' + (FLAG[e.c] || '') + ' ' + esc(e.t) + '</span></span><span class="imp" aria-label="중요도 ' + e.imp + '">' + '●●●'.slice(0, e.imp) + '<i>' + '●●●'.slice(e.imp) + '</i></span></li>'; }
+/* 일정과 관련된 지표 화면이 있으면 '지표 보기' (data.json cal의 id) */
+function calGo(e) { var x = e.id && ind(e.id); return x && x.live ? '<button class="cgo" data-go="#/i?id=' + x.id + '" aria-label="' + esc(x.n) + ' 지표 보기">지표 보기 ' + CHEV + '</button>' : ''; }
+function calRow(e) { return '<li data-cat="' + e.k + '"' + (e.ymd < ymd(new Date()) ? ' class="past"' : '') + '><span class="cd num">' + esc(e.d) + (e.tm ? '<small class="ctm">' + esc(e.tm) + '</small>' : '') + '</span><span class="ct"><em class="ck ' + e.k + '">' + CATN[e.k] + '</em><span>' + (FLAG[e.c] || '') + ' ' + esc(e.t) + '</span>' + calGo(e) + '</span><span class="imp" aria-label="중요도 ' + e.imp + '">' + '●●●'.slice(0, e.imp) + '<i>' + '●●●'.slice(e.imp) + '</i></span></li>'; }
 
 /* ---------- 화면 ---------- */
 var WK = 0, DOW = ['일', '월', '화', '수', '목', '금', '토'];
@@ -167,7 +172,7 @@ function week(delta) {
     '<div class="wstrip">' + days.map(function (dt) {
       var k = ymd(dt), ev = D.cal.filter(function (e) { return e.ymd === k; });
       return '<div class="wday' + (ev.length ? '' : ' emp') + (k === today ? ' on' : k < today ? ' past' : '') + '"><div class="wh"><b>' + DOW[dt.getDay()] + '</b><span class="num">' + md(dt) + '</span></div><div class="wev">' +
-        (ev.length ? ev.map(function (e) { return '<div class="we"><em class="ck ' + e.k + '">' + CATN[e.k] + '</em>' + (e.tm ? '<small class="ctm num">' + esc(e.tm) + '</small>' : '') + '<p>' + (FLAG[e.c] || '') + ' ' + esc(e.t) + '</p><span class="imp">' + '●●●'.slice(0, e.imp) + '<i>' + '●●●'.slice(e.imp) + '</i></span></div>'; }).join('') : '<p class="wn">일정 없음</p>') + '</div></div>';
+        (ev.length ? ev.map(function (e) { return '<div class="we"><em class="ck ' + e.k + '">' + CATN[e.k] + '</em>' + (e.tm ? '<small class="ctm num">' + esc(e.tm) + '</small>' : '') + '<p>' + (FLAG[e.c] || '') + ' ' + esc(e.t) + '</p><span class="imp">' + '●●●'.slice(0, e.imp) + '<i>' + '●●●'.slice(e.imp) + '</i></span>' + calGo(e) + '</div>'; }).join('') : '<p class="wn">일정 없음</p>') + '</div></div>';
     }).join('') + '</div>';
   box.querySelectorAll('[data-wk]').forEach(function (b) { b.onclick = function () { week(+b.dataset.wk); }; });
 }
@@ -177,7 +182,7 @@ function ticker() {
   var xs = TICK.map(ind).filter(Boolean);
   if (!xs.length) return '';
   var it = xs.map(function (x) {
-    var df = x.v - x.p, cls = df > 1e-9 ? 'up' : df < -1e-9 ? 'dn' : 'eq', ar = df > 1e-9 ? '▲ ' : df < -1e-9 ? '▼ ' : '';
+    var df = x.v - x.p, cls = updn(x), ar = df > 1e-9 ? '▲ ' : df < -1e-9 ? '▼ ' : '';
     var t = Math.abs(df) < 1e-9 ? '변동 없음' : x.u === '%' ? ar + fmt(Math.abs(df), x.d) + '%p' : ar + fmt(Math.abs(df / x.p * 100), 2) + '%';
     return '<button class="ti" data-go="#/i?id=' + x.id + '"><span class="tn">' + esc(x.n) + (/\d{2}\.\d{2}$/.test(x.dt || '') ? ' <small>' + x.dt.slice(-5) + '</small>' : '') + '</span><span class="tvl num">' + unitTxt(x, x.v) + ' <em class="' + cls + '">' + t + '</em></span></button>';
   }).join('');
