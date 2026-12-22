@@ -147,7 +147,7 @@ function mrow(x) {
   return '<button class="mr" data-go="#/i?id=' + x.id + '"><span class="t"><b>' + esc(x.n) + '</b>' + (x.intro ? '<small>' + esc(x.intro) + '</small>' : '') + '</span>' + spark(x) + '<span class="r num"><b>' + (x.id === 'spread' ? (x.v > 0 ? '+' : x.v < 0 ? '−' : '') + fmt(Math.abs(x.v), 2) + '%p' : unitTxt(x, x.v)) + '</b><small class="' + c.cls + '">' + c.t + '</small></span></button>';
 }
 var CATN = { rate: '금리 결정', eco: '경제 지표', earn: '기업 실적' };
-function calRow(e) { return '<li data-cat="' + e.k + '"' + (e.ymd < ymd(new Date()) ? ' class="past"' : '') + '><span class="cd num">' + esc(e.d) + '</span><span class="ct"><em class="ck ' + e.k + '">' + CATN[e.k] + '</em><span>' + (FLAG[e.c] || '') + ' ' + esc(e.t) + '</span></span><span class="imp" aria-label="중요도 ' + e.imp + '">' + '●●●'.slice(0, e.imp) + '<i>' + '●●●'.slice(e.imp) + '</i></span></li>'; }
+function calRow(e) { return '<li data-cat="' + e.k + '"' + (e.ymd < ymd(new Date()) ? ' class="past"' : '') + '><span class="cd num">' + esc(e.d) + (e.tm ? '<small class="ctm">' + esc(e.tm) + '</small>' : '') + '</span><span class="ct"><em class="ck ' + e.k + '">' + CATN[e.k] + '</em><span>' + (FLAG[e.c] || '') + ' ' + esc(e.t) + '</span></span><span class="imp" aria-label="중요도 ' + e.imp + '">' + '●●●'.slice(0, e.imp) + '<i>' + '●●●'.slice(e.imp) + '</i></span></li>'; }
 
 /* ---------- 화면 ---------- */
 var WK = 0, DOW = ['일', '월', '화', '수', '목', '금', '토'];
@@ -167,7 +167,7 @@ function week(delta) {
     '<div class="wstrip">' + days.map(function (dt) {
       var k = ymd(dt), ev = D.cal.filter(function (e) { return e.ymd === k; });
       return '<div class="wday' + (ev.length ? '' : ' emp') + (k === today ? ' on' : k < today ? ' past' : '') + '"><div class="wh"><b>' + DOW[dt.getDay()] + '</b><span class="num">' + md(dt) + '</span></div><div class="wev">' +
-        (ev.length ? ev.map(function (e) { return '<div class="we"><em class="ck ' + e.k + '">' + CATN[e.k] + '</em><p>' + (FLAG[e.c] || '') + ' ' + esc(e.t) + '</p><span class="imp">' + '●●●'.slice(0, e.imp) + '<i>' + '●●●'.slice(e.imp) + '</i></span></div>'; }).join('') : '<p class="wn">일정 없음</p>') + '</div></div>';
+        (ev.length ? ev.map(function (e) { return '<div class="we"><em class="ck ' + e.k + '">' + CATN[e.k] + '</em>' + (e.tm ? '<small class="ctm num">' + esc(e.tm) + '</small>' : '') + '<p>' + (FLAG[e.c] || '') + ' ' + esc(e.t) + '</p><span class="imp">' + '●●●'.slice(0, e.imp) + '<i>' + '●●●'.slice(e.imp) + '</i></span></div>'; }).join('') : '<p class="wn">일정 없음</p>') + '</div></div>';
     }).join('') + '</div>';
   box.querySelectorAll('[data-wk]').forEach(function (b) { b.onclick = function () { week(+b.dataset.wk); }; });
 }
