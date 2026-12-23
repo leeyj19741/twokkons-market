@@ -223,6 +223,7 @@ function group(id) {
   var list = D.ind.filter(function (x) { return x.g === id; });
   render(head(gr.name) + '<div class="list">' + list.map(mrow).join('') + '</div>' + footer(), 'g', id);
 }
+var BACKNAV = false; // 뒤로 온 화면에서는 숫자를 다시 움직이지 않는다
 function detail(id) {
   var x = ind(id); if (!x) return home();
   var c = chg(x), gr = grp(x.g);
@@ -234,6 +235,7 @@ function detail(id) {
     '<div class="seg pseg">' + [1, 5, 10].map(function (y) { return '<button data-per="' + y + '" aria-pressed="' + (y === PER) + '">' + y + '년</button>'; }).join('') + '</div>' + chart(x, PER) + '</div>' +
     '<div class="card"><h3>기본 정보</h3><dl class="dl num"><dt>최근 값</dt><dd>' + val + '</dd><dt>이전 값</dt><dd>' + (id === 'spread' ? (x.p > 0 ? '+' : x.p < 0 ? '-' : '') + fmt(Math.abs(x.p), 2) + '%p' : unitTxt(x, x.p)) + '</dd><dt>기준일</dt><dd>' + esc(x.dt) + '</dd><dt>발표 주기</dt><dd>' + FREQ[x.f] + '</dd></dl></div>' +
     (rel ? '<div class="card"><h3>함께 보면 좋아요</h3><div class="rls">' + rel + '</div></div>' : '') + footer(), 'det', x.g);
+  if (window.FX && !BACKNAV) FX.count(V.querySelector('.dhero .big b'));
   V.querySelectorAll('[data-per]').forEach(function (b) { b.onclick = function () { PER = +b.dataset.per; V.querySelector('.chart').outerHTML = chart(x, PER); V.querySelectorAll('[data-per]').forEach(function (z) { z.setAttribute('aria-pressed', z === b); }); bindChart(x); }; });
   var wait = x.live && !HC[x.id];
   bindChart(x, wait);
@@ -258,7 +260,7 @@ document.addEventListener('click', function (e) {
 function toHome() { CUR = '#/'; history.replaceState({ d: 0 }, '', location.pathname + location.search); route(); }
 BACK.onclick = function () { if (depth() > 0) history.back(); else toHome(); };
 document.getElementById('ttl').onclick = function () { if (CUR !== '#/') nav('#/', 0); };
-window.addEventListener('popstate', function () { var h = fromUrl(); if (h !== CUR) { CUR = h; route(); } });
+window.addEventListener('popstate', function () { var h = fromUrl(); if (h !== CUR) { CUR = h; BACKNAV = true; route(); BACKNAV = false; } });
 window.addEventListener('hashchange', function () { var h = fromUrl(); if (h !== CUR) { CUR = h; history.replaceState({ d: depth() }, '', location.href); route(); } });
 fetch('data.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
   d.ind = d.ind.filter(function (x) { return x.live && !OFF_G[x.g]; });

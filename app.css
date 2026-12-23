@@ -481,6 +481,19 @@ button.img{display:block;width:100%;margin-top:12px;padding:12px;border-radius:1
 @media(min-width:960px){.list>.srm,.list>.srmo{grid-column:1/-1}}
 @media(min-width:960px){.dtabs{top:64px}#view[data-v=det]>.dtabs{grid-column:1/-1;margin:0 -32px;padding:0 24px}#view[data-v=det]>#dt-ov{grid-column:1/-1}.dtabs button{flex:none;padding:0 24px}}
 
+/* 누르면 반응하는 효과 (2026-12-23) */
+.dtabs button::after{visibility:hidden}
+.dtabs .ul{position:absolute;left:0;top:0;height:2px;border-radius:999px;background:var(--ink);transition:transform .26s cubic-bezier(.2,.8,.2,1),width .26s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.tab button{position:relative}
+.bdg{position:absolute;top:-2px;left:calc(50% + 8px);min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--tkd);color:#fff;font-size:12px;font-weight:800;line-height:16px;text-align:center;box-shadow:0 0 0 2px var(--card)}
+.flyd{position:fixed;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--tkd);z-index:60;pointer-events:none}
+.fav{position:relative}
+.hring{position:absolute;width:28px;height:28px;box-sizing:border-box;border-radius:50%;border:2px solid #f0446a;opacity:0;pointer-events:none}
+.fxb i{clip-path:inset(0 100% 0 0)}.rb .fxb i[style*="right:50%"]{clip-path:inset(0 0 0 100%)}
+.rb .fxb.go i,.fxb.go i{clip-path:inset(0);transition:clip-path .7s cubic-bezier(.2,.8,.2,1)}
+@media(min-width:960px){.bdg{left:auto;right:0;top:0;box-shadow:none;background:var(--mint);color:#0d1f20}}
+#toast{width:max-content;max-width:calc(100vw - 32px)}
+
 /* 흐르는 지표 띠 (시장 전용) */
 .tick{position:relative;z-index:2;display:flex;align-items:stretch;margin:-52px 16px 0;height:60px;border-radius:16px;overflow:hidden;background:linear-gradient(90deg,#1e2f4f,#24406b 40%,#1a2a49);box-shadow:0 10px 30px rgba(0,30,60,.22);color:#fff}
 .tick .tl{flex:none;display:flex;align-items:center;gap:8px;padding:0 16px;background:rgba(0,0,0,.22);font-size:13px;font-weight:700;white-space:nowrap}
