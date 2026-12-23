@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """세 사이트 홈의 '소식' 띠에 나올 공식 발표를 골라 news.json에 적는다 (하루 두 번, GitHub Actions).
 - 출처: 금융위원회(보도자료 목록), 한국은행(보도자료 RSS), 미국 연준(RSS), 미국 상무부 BEA(RSS)
-- 제목·기관·날짜·주소만 쓴다. 본문은 받지도 저장하지도 않는다.
+- 발표 원문에서 숫자를 읽어 우리 말로 뉴스 같은 제목을 만든다(운영자 요청 2026-12-23: 발표 이름만 쓰면 일정 같다).
+  눈길은 끌되 숫자와 사실은 원문 그대로. 폭락·충격처럼 원문에 없는 말, 사라·팔라는 말은 쓰지 않는다.
+  숫자를 못 읽었거나 제목 규칙이 없는 발표는 싣지 않는다. 새 종류를 더하려면 아래 '제목 규칙'에 함수를 하나 더한다.
+- news.json 한 줄 = [제목, 기관, 날짜, 주소, 그림 이름]. 원문은 저장하지 않는다.
 - 언론사 기사는 넣지 않는다(기사 링크 모음은 이용규칙상 부담). 금융감독원도 뺀다(직접 링크하면 금감원에 알려야 한다는 정책).
 - 못 받은 곳이 있으면 그곳 소식은 예전 것을 그대로 둔다. 새로 고른 것이 3개보다 적으면 그 칸은 바꾸지 않는다.
 """
@@ -35,87 +38,131 @@ def rss(url):
 # ---------- 금융위원회 ----------
 def fsc():
     base, seen = 'https://www.fsc.go.kr/no010101', {}
-    qs = ['?curPage=1', '?curPage=2', '?curPage=3'] + ['?srchKey=sj&srchText=' + urllib.parse.quote(w) for w in ('ETF', '가계대출', '예금', '적금', '금리', '투자자')]
+    qs = ['?curPage=1'] + ['?srchKey=sj&srchText=' + urllib.parse.quote(w) for w in ('ETF', '가계대출', '적금')]
     for q in qs:
         for i, t, d in re.findall(r'<a href="/no010101/(\d+)[^"]*"\s+title="([^"]*)".*?<div class="day">\s*(\d{4}-\d\d-\d\d)', get(base + q), re.S):
             seen[i] = (clean(t), base + '/' + i, dt.date.fromisoformat(d))
     if not seen: raise ValueError('목록이 비어 있음')
     return list(seen.values())
 
-NO = re.compile(r'개최|간담회|MOU|업무협약|시상|캠페인|임명|인사|방문|참석|공모전|현장|모집|채용|설명자료|국민성장펀드|벤처|기업|보험|카드|자문단|협의체|릴레이|개소|바이오|부동산|PF|입법|규정|시행령|하위법규|구조적|논의|허위정보|코너스톤|지표금리|추진하고')
-FSC_ETF = re.compile(r'ETF|상장지수|공모펀드|레버리지|공매도|퇴직연금|연금저축|ISA|배당')
-FSC_BANK = re.compile(r'대출|예금|적금|금리|전세|보금자리|햇살론|서민|이자|청년미래|가계부채|상호금융|저축은행')
-def tidy(t):
-    t = re.sub(r'^\[[^\]]*\]\s*', '', t)
-    t = re.split(r'\s+[-–]\s+|\s및\s｢[^｣]*｣\s*개최', t)[0]          # 부제목, '… 및 ｢회의｣ 개최'
-    t = re.sub(r'^(20\d\d)년 (\d+월)', r'\2', t)
-    t = re.sub(r'\((ETF|ETN)[^)]*\)', '', t).replace('관계기관 합동, ', '').replace('투자시', '투자 시')
-    t = re.sub(r'\(잠정\)|[「」｢｣“”"]|\.+\s*금일 등록된 게시글|[➊-➓❶-❿]', '', t)
-    return re.sub(r'\s+', ' ', t).strip(' .')
-def pick_fsc(rows, ok):
-    out = []
-    for t, u, d in rows:
-        t = tidy(t)
-        if ok.search(t) and not NO.search(t) and 8 <= len(t) <= 40: out.append((t, '금융위원회', d, u))
-    return out
 
-# ---------- 한국은행 ----------
-def bok_name(t):
-    m = re.match(r'통화정책방향\((\d{4})\.(\d+)\.(\d+)\)', t)
-    if m: return '한국은행 기준금리 결정 (%s월 통화정책방향)' % int(m[2])
-    m = re.match(r'금융통화위원회 의사록.*\(\d{4}\.(\d+)\.(\d+)\)$', t)
-    if m: return '금융통화위원회 의사록 공개 (%s.%s 회의)' % (int(m[1]), int(m[2]))
-    m = re.match(r'「(금융안정보고서|금융안정 상황|통화신용정책보고서|경제전망보고서)」\s*\(\d{4}년 (\d+)월\)', t)
-    if m: return '한국은행 %s월 %s 공개' % (int(m[2]), m[1])
-    return None
+def page(url):
+    t = re.sub(r'<(script|style)\b.*?</\1>', ' ', get(url), flags=re.S)
+    t = html.unescape(html.unescape(re.sub(r'<[^>]+>', ' ', t)))
+    return re.sub(r'\s+', ' ', t)
 
-# ---------- 미국 ----------
-MON = {m: i + 1 for i, m in enumerate('January February March April May June July August September October November December'.split())}
-def fed_name(t):
-    if re.search(r'issues FOMC statement', t): return '미국 연준 기준금리 결정 (FOMC 성명)'
-    if re.search(r'^Minutes of the Federal Open Market Committee', t): return '미국 연준 FOMC 의사록 공개'
-    return None
-def bea_name(t):
-    m = re.match(r'Personal Income and Outlays, (\w+) \d{4}$', t)
-    if m and m[1] in MON: return '미국 %d월 PCE 물가·소비 발표' % MON[m[1]]
-    m = re.match(r'GDP.*?\((Advance|Second|Third|Updated)[^)]*\).*?(\d)(?:st|nd|rd|th) Quarter(?: and Year)?', t)
-    if m: return '미국 %s분기 GDP %s 발표' % (m[2], {'Advance': '속보치', 'Second': '잠정치', 'Third': '확정치', 'Updated': '수정치'}[m[1]])
-    m = re.match(r'U\.S\. International Trade in Goods and Services, (\w+) \d{4}$', t)
-    if m and m[1] in MON: return '미국 %d월 무역수지 발표' % MON[m[1]]
-    return None
-def named(rows, f, org): return [(f(t), org, d, u) for t, u, d in rows if f(t)]
+def flat(t): return re.sub(r'\s+', '', t)      # 금융위 원문은 낱말 사이가 제멋대로라 붙여서 읽는다
 
-def choose(new, old, days, orgs_ok):
-    """새로 받은 것 + 이번에 못 받은 곳의 예전 것. 같은 주소·제목은 한 번만, 최신순 6개"""
-    keep = [(a, b, dt.date.fromisoformat(c), u) for a, b, c, u in old if b not in orgs_ok]
-    seen, out = set(), []
-    for r in sorted(new + keep, key=lambda r: r[2], reverse=True):
-        if r[3] in seen or r[0] in seen or (TODAY - r[2]).days > days or r[2] > TODAY or not r[3].startswith('https://'): continue
-        seen |= {r[3], r[0]}; out.append([r[0], r[1], r[2].isoformat(), r[3]])
-    return out[:6] if len(out) >= 3 else old
+# ---------- 제목 규칙: (제목 낱말, 함수) → {칸: 제목} 과 그림 ----------
+MOVE = {}   # 한국은행 금리를 정한 날 → 인상·인하·동결 (의사록 제목에 씀)
+
+def h_bok_rate(t, u, d):
+    x = flat(page(u))
+    m = re.search(r'기준금리를현재의(\d\.\d\d)%수준에서(\d\.\d\d)%로(상향|하향)조정', x)
+    if m:
+        w = '인상' if m[3] == '상향' else '인하'
+        assert (float(m[2]) > float(m[1])) == (w == '인상')
+        n = '한은, 기준금리 %s%%로 %s' % (m[2], w); MOVE[d] = w
+        e = '예금 이자도 오를까?' if w == '인상' else '대출 이자도 내릴까?'
+    else:
+        m = re.search(r'기준금리를현재의?수준\((\d\.\d\d)%\)에서유지|기준금리를현수준\((\d\.\d\d)%\)에서유지', x)
+        n = '한은, 기준금리 %s%%로 동결' % (m[1] or m[2]); MOVE[d] = '동결'; e = '예금·대출 금리는?'
+    return {'market': n + '… 환율과 증시는?', 'bank': n + '… ' + e, 'etf': n + '… 채권 ETF는?'}, 'bank'
+
+def h_bok_min(t, u, d):
+    m = re.search(r'\((\d{4})\.(\d+)\.(\d+)\)$', t); w = MOVE.get(dt.date(*map(int, m.groups())))
+    if not w: return None
+    n = '금리 %s 날, 금통위원들은 무슨 말을 했을까?' % {'인상': '올린', '인하': '내린', '동결': '묶은'}[w]
+    return {'market': n}, 'page'
+
+def h_bok_fsr(t, u, d): return dict.fromkeys(('market', 'bank'), '한국은행이 꼽은 우리 금융의 위험 요인은?'), 'search'
+
+FR = {'1/4': .25, '1/2': .5, '3/4': .75}
+def pct(a): return sum(FR[x] if x in FR else float(x) for x in a.split('-'))
+def h_fed(t, u, d):
+    x = page(u)
+    m = re.search(r'(raise|lower|maintain) the target range for the federal funds rate (?:by [\d/]+ (?:of a )?percentage points? to|at) ([\d/-]+) to ([\d/-]+) percent', x)
+    hi = pct(m[3]); assert abs(hi - pct(m[2]) - .25) < 1e-9
+    n = '미국 기준금리 %.2f%%%s' % (hi, {'raise': '까지 올랐다', 'lower': '로 내렸다', 'maintain': '에서 멈췄다'}[m[1]])
+    return {'market': n + '… 환율과 증시는?', 'etf': n + '… 미국 ETF는?', 'bank': n + '… 우리 대출금리는?'}, 'liberty'
+
+def h_fed_min(t, u, d): return {'market': '미국 금리, 연준 위원들 속마음은? 회의록 공개', 'etf': '미국 금리, 연준 위원들 속마음은? 회의록 공개'}, 'page'
+
+def h_pce(t, u, d):
+    m = re.search(r'From the same month one year ago,? the PCE price index (?:for \w+ )?(increased|decreased) (\d+\.\d) percent', page(u))
+    v = float(m[2]); assert m[1] == 'increased'
+    r = v / 2
+    w = ('목표 2%의 두 배 넘어' if r > 2 else '목표 2%의 두 배' if r == 2 else '목표 2%의 두 배 가까이' if r >= 1.8 else '목표 2%보다 높아' if r > 1 else '목표 2%까지 내려와')
+    n = '미국 물가 1년 새 %s%% 올랐다, %s' % (m[2], w)
+    return {'market': n, 'etf': n}, 'chart'
+
+BEA = {}   # 주소 → 발표 요약(RSS)
+def h_gdp(t, u, d):
+    x = BEA[u]; q = dict(first='1', second='2', third='3', fourth='4')
+    m = re.search(r'\(GDP\) (increased|decreased) at an annual rate of (\d+\.\d) percent in the (\w+) quarter', x)
+    k = re.search(r'In the \w+ quarter, real GDP (increased|decreased) (\d+\.\d) percent', x)
+    a = float(m[2]) * (1 if m[1] == 'increased' else -1); b = float(k[2]) * (1 if k[1] == 'increased' else -1)
+    if a < 0: n = '미국 경제 %s분기 뒷걸음, 연율 %.1f%%' % (q[m[3]], a)
+    elif b > 0 and 1.9 <= a / b <= 2.1: n = '미국 경제 %.1f%% 성장, 직전 분기의 약 두 배' % a
+    else: n = '미국 경제 %.1f%% 성장, 직전 분기 %.1f%%보다 %s' % (a, b, '빨라졌다' if a > b else '느려졌다' if a < b else '제자리')
+    return {'market': n, 'etf': n}, 'bar'
+
+def h_debt(t, u, d):
+    x = flat(page(u)); m = re.search(r'(\d+)월중全금융권가계대출은([+△])(\d+\.\d)조원(증가|감소)', x)
+    assert (m[2] == '+') == (m[4] == '증가')
+    n = '%s월에만 가계대출 %s조 원 %s' % (m[1], m[3], '늘었다' if m[4] == '증가' else '줄었다')
+    return {'bank': n + ('… 내 대출 한도는?' if m[4] == '증가' else ''), 'market': n}, 'office'
+
+def h_young(t, u, d):
+    x = flat(page(u)); m = re.search(r'신청자([\d.]+)만명중([\d.]+)만명최종계좌개설', x)
+    return {'bank': '%s만 명 몰린 청년미래적금, %s만 명이 통장 열었다' % (m[1], m[2])}, 'purse'
+
+def h_lev(t, u, d):
+    x = flat(page(u)); m = re.search(r'기본예탁금을(\d천만원)으로상향', x); assert '현금만기본예탁금으로인정' in x
+    return {'etf': '단일종목 레버리지, 현금 %s 원 있어야 산다' % m[1].replace('원', '')}, 'coin'
+
+RULES = [(r'^통화정책방향\(', h_bok_rate), (r'^금융통화위원회 의사록', h_bok_min), (r'^「금융안정보고서」', h_bok_fsr),
+         (r'issues FOMC statement', h_fed), (r'^Minutes of the Federal Open Market', h_fed_min),
+         (r'^Personal Income and Outlays, \w+ \d{4}$', h_pce), (r'^GDP\b.*Estimate', h_gdp),
+         (r'\d+월 가계대출 동향', h_debt), (r'청년미래적금 .*가입기간 운영 결과', h_young), (r'단일종목 레버리지 상품.*기본예탁금 강화', h_lev)]
+DAYS = {h_lev: 240}   # 보통은 75일까지. 제도가 바뀐 소식은 더 오래 둔다
 
 def main():
     old = json.load(open(OUT, encoding='utf-8')) if os.path.exists(OUT) else {}
-    got, ok = {}, set()
+    rows, bad = [], set()
+    def bea():
+        s = get('https://apps.bea.gov/rss/rss.xml'); out = []
+        for x in re.findall(r'<item\b[^>]*>(.*?)</item>', s, re.S):
+            t, l, e = (re.search(r'<%s>(.*?)</%s>' % (k, k), x, re.S) for k in ('title', 'link', 'description'))
+            p = re.search(r'<pubDate>(.*?)</pubDate>', x, re.S)
+            if t and l and p:
+                BEA[clean(l[1])] = clean(e[1]) if e else ''
+                out.append((clean(t[1]), clean(l[1]), email.utils.parsedate_to_datetime(clean(p[1])).astimezone(KST).date()))
+        if not out: raise ValueError('목록이 비어 있음')
+        return out
     for org, f in (('금융위원회', fsc), ('한국은행', lambda: rss('https://www.bok.or.kr/portal/bbs/P0000559/news.rss?menuNo=200690')),
-                   ('미국 연준', lambda: rss('https://www.federalreserve.gov/feeds/press_monetary.xml')), ('미국 상무부', lambda: rss('https://apps.bea.gov/rss/rss.xml'))):
-        try: got[org] = f(); ok.add(org); print('받음', org, len(got[org]))
-        except Exception as e: got[org] = []; print('못 받음', org, e)
-    F = got['금융위원회']
-    bok = named(got['한국은행'], bok_name, '한국은행')
-    us = named(got['미국 연준'], fed_name, '미국 연준') + named(got['미국 상무부'], bea_name, '미국 상무부')
-    rate = [r for r in bok if '기준금리' in r[0]]
-    new = {'etf': choose(pick_fsc(F, FSC_ETF), old.get('etf', []), 300, ok),
-           'bank': choose(pick_fsc(F, FSC_BANK) + rate[:1], old.get('bank', []), 120, ok),
-           'market': choose(bok + us, old.get('market', []), 60, ok)}
-    # ETF만 다룬 공식 발표는 드물어서, 최근 것 2개에 시장 소식(금리·물가)을 더해 6개로 채운다
-    e = [r for r in new['etf'] if r[3] not in {m[3] for m in new['market']}][:2]
-    new['etf'] = sorted(e + new['market'][:6 - len(e)], key=lambda r: r[2], reverse=True)
-    for k, v in new.items():
-        print('\n[%s]' % k)
-        for r in v: print(' ', r[2], r[1], '|', r[0])
-    if new != {k: old.get(k) for k in new}:
+                   ('미국 연준', lambda: rss('https://www.federalreserve.gov/feeds/press_monetary.xml')), ('미국 상무부', bea)):
+        try: r = f(); rows += [(t, u, d, org) for t, u, d in r]; print('받음', org, len(r))
+        except Exception as e: bad.add(org); print('못 받음', org, e)
+    new = {'etf': [], 'bank': [], 'market': []}
+    rows.sort(key=lambda r: r[2], reverse=True)
+    for pat, f in RULES:                         # 종류마다 가장 최근 것 하나
+        r = next((r for r in rows if re.search(pat, r[0]) and r[1].startswith('https://') and 0 <= (TODAY - r[2]).days <= DAYS.get(f, 75)), None)
+        if not r: continue
+        t, u, d, org = r
+        try: got = f(t, u, d)
+        except Exception as e:
+            print('제목 못 만듦:', t, '|', type(e).__name__, e)
+            for k in new: new[k] += [x for x in old.get(k, []) if x[3] == u]
+            continue
+        for k, n in (got[0] if got else {}).items(): new[k].append([n, org, d.isoformat(), u, got[1]])
+    for k in new:                                # 못 받은 곳은 예전 소식 유지
+        new[k] += [x for x in old.get(k, []) if x[1] in bad and x[3] not in {y[3] for y in new[k]}]
+        new[k] = sorted(new[k], key=lambda r: r[2], reverse=True)[:6]
+        if len(new[k]) < 2 and old.get(k): new[k] = old[k]
+        print('\n[%s]' % k); [print(' ', r[2], r[1], '|', r[0]) for r in new[k]]
+    if new != old:
         json.dump(new, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); print('\nnews.json 저장')
     else: print('\n바뀐 소식 없음')
-    if not ok: sys.exit(1)
+    if len(bad) == 4: sys.exit(1)
 main()
