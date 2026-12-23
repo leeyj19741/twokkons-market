@@ -124,6 +124,15 @@
 @media(max-width:480px){.btg{letter-spacing:-.05em}.bnm b{gap:2px}}
 @media(max-width:959px){.btg{padding:1px 4px}.bnm small{font-size:12px}.brw{gap:4px}.brk{margin-right:4px}}
 @media(min-width:960px){a.brw:hover .bnm b{color:var(--tkd)}}
+/* PC 홈 두 칸 (2026-12-23): 1120px부터 일정|서학개미, 그보다 좁으면 위아래 */
+.wnx{display:none}
+@media(min-width:960px){.mgrid{gap:16px}}
+@media(min-width:960px) and (max-width:1119px){#view[data-v=home]>.wk.h2l.h2l,#view[data-v=home]>.bsec.h2r.h2r{grid-column:1/-1!important;margin-left:32px!important;margin-right:32px!important}}
+@media(min-width:1120px){
+.wnx{display:block}.wnx p{margin:16px 0 4px;font-size:13px;font-weight:700;color:var(--mut)}
+.h2l .wl{gap:8px;height:48px}.h2l .wl .ck,.h2l .wl .lf{display:none}.h2l .wl .ls{display:inline;margin-left:4px}.h2l .ln{flex:1 1 0}.h2l .ld{width:64px;font-size:13px}.h2l .lt{width:36px}
+.bsec .blist{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+}
 </style>
 </head>
 <body>

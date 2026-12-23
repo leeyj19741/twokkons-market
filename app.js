@@ -187,6 +187,13 @@ function calLine(e, i, k, today) {
   var x = e.id && ind(e.id), on = x && x.live, tag = on ? 'button' : 'div';
   return '<' + tag + ' class="wl' + (i ? '' : ' f') + (e.rs ? ' done' : k < today ? ' past' : '') + (k === today ? ' on' : '') + '"' + (on ? ' data-go="#/i?id=' + x.id + '"' : '') + '><span class="ld num">' + (i ? '' : '<b>' + DOW[new Date(k + 'T00:00').getDay()] + '</b> ' + md(new Date(k + 'T00:00'))) + '</span><span class="lt num">' + esc(e.tm || '') + '</span><span class="ln">' + (FLAG[e.c] || '') + ' <span class="ls">' + esc(calShort(e.t)) + '</span><span class="lf">' + esc(e.t) + '</span></span><em class="ck ' + e.k + '">' + CATN[e.k] + '</em><span class="lv">' + calVal(e) + '</span><span class="imp" aria-label="중요도 ' + e.imp + '">' + '●●●'.slice(0, e.imp) + '<i>' + '●●●'.slice(e.imp) + '</i></span><span class="lc">' + (on ? CHEV : '') + '</span></' + tag + '>';
 }
+/* PC 홈: 일정이 적은 주에는 그 뒤 일정을 이어서 모두 6줄까지 (화면 폭 1120px부터 보임, 2026-12-23) */
+function calNext(fri, today) {
+  var end = ymd(fri), mon = new Date(fri), prev = '', h = ''; mon.setDate(mon.getDate() - 4);
+  var n = D.cal.filter(function (e) { return e.ymd >= ymd(mon) && e.ymd <= end; }).length; if (n > 4) return '';
+  D.cal.filter(function (e) { return e.ymd > end; }).slice(0, 6 - n).forEach(function (e) { h += calLine(e, e.ymd === prev ? 1 : 0, e.ymd, today); prev = e.ymd; });
+  return h && '<div class="wnx"><p>이어지는 일정</p>' + h + '</div>';
+}
 function week(delta) {
   var box = document.getElementById('wkv'); if (!box) return;
   var now = new Date(), base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -196,7 +203,7 @@ function week(delta) {
   var days = [0, 1, 2, 3, 4].map(function (k) { var x = new Date(mon); x.setDate(mon.getDate() + k); return x; });
   var today = ymd(now), n = WK + (now.getDay() === 6 || now.getDay() === 0 ? 1 : 0), lbl = n < 0 ? '지난주' : n === 0 ? '이번 주' : n === 1 ? '다음 주' : n + '주 뒤';
   box.innerHTML = '<div class="wnav"><button data-wk="-1" aria-label="이전 주"' + (WK > -1 ? '' : ' disabled') + '><svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg></button><span><b>' + lbl + '</b> ' + md(days[0]) + ' ~ ' + md(days[4]) + '</span><button data-wk="1" aria-label="다음 주"' + (WK < 5 ? '' : ' disabled') + '>' + CHEV + '</button></div>' +
-    '<div class="wlist">' + (days.map(function (dt) { var k = ymd(dt); return D.cal.filter(function (e) { return e.ymd === k; }).map(function (e, i) { return calLine(e, i, k, today); }).join(''); }).join('') || '<p class="wn">이 주에는 주요 일정이 없어요</p>') + '</div>';
+    '<div class="wlist">' + (days.map(function (dt) { var k = ymd(dt); return D.cal.filter(function (e) { return e.ymd === k; }).map(function (e, i) { return calLine(e, i, k, today); }).join(''); }).join('') || '<p class="wn">이 주에는 주요 일정이 없어요</p>') + calNext(days[4], today) + '</div>';
   box.querySelectorAll('[data-wk]').forEach(function (b) { b.onclick = function () { week(+b.dataset.wk); }; });
 }
 /* 흐르는 주요 지표 띠 (홈 맨 위, 증권사 화면처럼) */
@@ -223,7 +230,7 @@ function home() {
     '<h1>시장 한눈에 보기</h1><p class="s1">투자 전에 <span class="mt">꼭 확인하세요</span></p><p class="s2">주가·금리·환율과 주요 일정을 매일 정리해요</p></section>' +
     ticker() +
     '<p class="asof">기준일 ' + esc(D.asof) + ' · 하루 두 번 업데이트</p>' +
-    '<section class="blk wk"><div class="bh"><h2><img src="i/calendar.png" alt="">다가오는 주요 일정</h2><button class="more" data-go="#/cal">전체 보기 ' + CHEV + '</button></div><div id="wkv"></div></section>' + buySec() +
+    '<section class="blk wk h2l"><div class="bh"><h2><img src="i/calendar.png" alt="">다가오는 주요 일정</h2><button class="more" data-go="#/cal">전체 보기 ' + CHEV + '</button></div><div id="wkv"></div></section>' + buySec() +
     D.groups.map(function (gr) { return sec(gr); }).join('') +
     footer(), 'home', 'home', true);
   week(0);
@@ -269,7 +276,7 @@ function brow(x) {
   var h = '<span class="brk num"><b>' + x.r + '</b>' + mv + '</span><span class="bnm"><b>' + esc(main) + tg + '</b><small>' + esc(sub) + '</small></span><span class="bam num"><b>' + usd(x.a) + '</b><small>' + krw(x.a) + '</small></span><span class="bgo">' + (x.on ? CHEV : '') + '</span>';
   return x.on ? '<a class="brw" href="/etf/' + x.t + '/">' + h + '</a>' : '<div class="brw">' + h + '</div>';
 }
-function buySec() { return !BUY ? '' : '<section class="blk bsec"><div class="bh"><h2><img src="/bank/i/moneybag.png" alt="">서학개미 미국 주식 순매수</h2><button class="more" data-go="#/buy">전체 보기 ' + CHEV + '</button></div><div class="blist"><p class="bwk num">' + BUY.week + '</p>' + BUY.rows.slice(0, 5).map(brow).join('') + '</div></section>'; }
+function buySec() { return !BUY ? '' : '<section class="blk bsec h2r"><div class="bh"><h2><img src="/bank/i/moneybag.png" alt="">서학개미 미국 주식 순매수</h2><button class="more" data-go="#/buy">전체 보기 ' + CHEV + '</button></div><div class="blist"><p class="bwk num">' + BUY.week + '</p>' + BUY.rows.slice(0, 5).map(brow).join('') + '</div></section>'; }
 function buy() {
   render(head('서학개미 미국 주식 순매수', '국내 투자자가 한 주 동안 많이 산 미국 주식과 ETF 순위예요.') +
     '<div class="seg cseg">' + [['all', '전체'], ['s', '주식'], ['e', 'ETF']].map(function (o) { return '<button data-b="' + o[0] + '" aria-pressed="' + (o[0] === BK) + '">' + o[1] + '</button>'; }).join('') + '</div>' +

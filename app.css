@@ -581,6 +581,36 @@ html{overflow-x:hidden}
 .gcards .gc span{margin-top:0}
 .gcards .gc>span:last-child{max-width:calc(100% - 116px);word-break:keep-all;line-height:1.5}
 @media(min-width:960px){.gcards .gc{min-height:136px}}
+
+/* PC 첫 화면: 두 칸 배치·마우스 반응·탭 미끄러짐 (2026-12-23 운영자 확정). 짝은 h2l(왼쪽)+h2r(오른쪽), 하나가 숨겨지면 넓게 */
+@media(min-width:960px){
+#view[data-v=home]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
+#view[data-v=home]>*{grid-column:1/-1;min-width:0}
+#view[data-v=home]>.blk{margin-top:16px;padding:24px}
+#view[data-v=home]>.h2l:not([hidden]):has(+.h2r:not([hidden])){grid-column:1;margin-right:8px}
+#view[data-v=home]>.h2l:not([hidden])+.h2r{grid-column:2;margin-left:8px}
+#view[data-v=home]>.h2l:not([hidden]),#view[data-v=home]>.h2r:not([hidden]){display:flex;flex-direction:column}
+#view[data-v=home] .rlist{flex:1;display:grid;grid-auto-rows:1fr;margin-bottom:12px}#view[data-v=home] .rmore{margin-top:auto}
+#view[data-v=home]>.blk:not(.h2r)>.plist{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+#view[data-v=home]>.blk:not(.h2r)>.plist button{padding:12px;gap:8px}
+}
+@media(hover:hover) and (min-width:960px){
+.tile,.gc,.plist button,.soon,.mc,.hjump button,.stats button,.mr,.op{transition:transform .2s cubic-bezier(.2,.8,.3,1),box-shadow .2s}
+.tile:hover,.gc:hover,.plist button:hover,.soon.on:hover,.mc:hover,.mr:hover,.op:hover{animation:none!important;transform:translateY(-4px);box-shadow:0 12px 24px rgba(0,0,0,.14)}
+.tile img,.plist .ti img,.gc>svg,.soon .ti img{transition:transform .25s cubic-bezier(.2,.8,.3,1.4)}
+.tile:hover img,.plist button:hover .ti img,.gc:hover>svg,.soon:hover .ti img{transform:scale(1.12)}
+.stats button:hover b{color:var(--tkd)}
+.rrow,.wl{transition:background .15s}
+#view .rlist>button.rrow:hover,button.wl:hover{background:var(--bg);border-radius:12px}
+button.rrow:hover .nm>b{text-decoration:none}
+.more:hover,.rmore:hover{color:var(--tkd)}.more .ico,.rmore .ico{transition:transform .2s}.more:hover .ico,.rmore:hover .ico{transform:translateX(4px)}
+.tile:active,.gc:active,.plist button:active,.mc:active,.soon.on:active{transform:scale(.98)}
+}
+.rtab,.seg{position:relative}.rtab>button,.seg>button{position:relative;z-index:1}
+.sld>button[aria-pressed=true]{background:none!important;box-shadow:none!important}
+.sld>.thb{position:absolute;z-index:0;background:var(--card);border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+@media(prefers-reduced-motion:reduce){.tile,.gc,.plist button,.soon,.mc,.mr,.op,.tile img,.plist .ti img,.gc>svg,.soon .ti img,.more .ico,.rmore .ico{transition:none!important}}
+
 /* 흐르는 지표 띠 (시장 전용) */
 .tick{position:relative;z-index:2;display:flex;align-items:stretch;margin:-52px 16px 0;height:60px;border-radius:16px;overflow:hidden;background:linear-gradient(90deg,#1e2f4f,#24406b 40%,#1a2a49);box-shadow:0 10px 30px rgba(0,30,60,.22);color:#fff}
 .tick .tl{flex:none;display:flex;align-items:center;gap:8px;padding:0 16px;background:rgba(0,0,0,.22);font-size:13px;font-weight:700;white-space:nowrap}
