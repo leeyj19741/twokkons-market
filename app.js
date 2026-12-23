@@ -67,12 +67,16 @@ function chart(x, yrs) {
   var st = Math.max(1, Math.floor(s.length / 320)), d = '';
   for (var i = 0; i < s.length; i += st) d += (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(s[i]).toFixed(1);
   d += 'L' + X(s.length - 1).toFixed(1) + ' ' + Y(s[s.length - 1]).toFixed(1);
-  var grid = '', k;
-  for (k = 0; k <= 3; k++) { var gv = mn + (mx - mn) * k / 3, gy = Y(gv); grid += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + gy.toFixed(1) + '" y2="' + gy.toFixed(1) + '"></line><text x="' + (W - pr + 8) + '" y="' + (gy + 4).toFixed(1) + '">' + fmt(gv, mx > 1000 ? 0 : x.d > 1 ? 2 : x.d) + '</text>'; }
+  /* 눈금은 1·2·2.5·5 단위의 딱 떨어지는 값, 아래에는 실제 날짜 (2026-12-23) */
+  var grid = '', k, p10 = Math.pow(10, Math.floor(Math.log(mx - mn) / Math.LN10)), gs = [5, 2.5, 2, 1, 0.5, 0.25, 0.2, 0.1].map(function (m) { return m * p10; }).filter(function (v) { return Math.floor(mx / v + 1e-9) - Math.ceil(mn / v - 1e-9) >= 2; })[0], gd = 0;
+  while (gd < 4 && Math.abs(gs * Math.pow(10, gd) - Math.round(gs * Math.pow(10, gd))) > 1e-6) gd++;
+  if (x.u === '%' && gd < 1 && gs < 10) gd = 1;
+  var dts = x.live && HC[x.id] ? histSlice(x, yrs).d : null, ym = function (i) { return dts[i].slice(0, 7).replace('-', '.'); }, mid = Math.round((s.length - 1) / 2);
+  for (k = Math.ceil(mn / gs - 1e-9); k * gs <= mx + 1e-9; k++) { var gv = k * gs, gy = Y(gv); grid += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + gy.toFixed(1) + '" y2="' + gy.toFixed(1) + '"></line><text x="' + (W - pr + 8) + '" y="' + (gy + 4).toFixed(1) + '">' + fmt(Math.abs(gv) < 1e-9 ? 0 : gv, gd) + '</text>'; }
   var lx = X(s.length - 1), ly = Y(s[s.length - 1]), c = chg(x).cls;
   return '<div class="chart ' + c + '" data-yrs="' + yrs + '"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(x.n) + ' ' + yrs + '년 추이"><g class="gr">' + grid + '</g>' +
     '<path class="ar" d="' + d + 'L' + X(s.length - 1).toFixed(1) + ' ' + (H - pb) + 'L' + pl + ' ' + (H - pb) + 'Z"></path><path class="ln" d="' + d + '"></path>' +
-    '<circle cx="' + lx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="6"></circle><text class="xl" x="' + pl + '" y="' + (H - 8) + '">' + yrs + '년 전</text><text class="xl" x="' + (W - pr) + '" y="' + (H - 8) + '" text-anchor="end">최근</text>' +
+    '<circle cx="' + lx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="6"></circle><text class="xl" x="' + pl + '" y="' + (H - 8) + '">' + (dts ? ym(0) : yrs + '년 전') + '</text>' + (dts ? '<text class="xl" x="' + X(mid).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + ym(mid) + '</text>' : '') + '<text class="xl" x="' + (W - pr) + '" y="' + (H - 8) + '" text-anchor="end">' + (dts ? ym(s.length - 1) : '최근') + '</text>' +
     '<line class="hv" x1="0" x2="0" y1="' + pt + '" y2="' + (H - pb) + '" style="display:none"></line></svg><div class="tt" hidden></div></div>';
 }
 /* 큰 그래프 선·면이 왼쪽부터 그려지기 (2026-12-21, 운영자 요청). hold면 10년치 자료를 받는 중이라 그리지 않고 기다림 */
@@ -233,7 +237,7 @@ var BACKNAV = false; // 뒤로 온 화면에서는 숫자를 다시 움직이지
 function detail(id) {
   var x = ind(id); if (!x) return home();
   var c = chg(x), gr = grp(x.g);
-  var rel = (x.rel || []).map(function (r) { return r[1] === 'etf' ? '<a class="rl" href="' + ETF + '" target="_blank" rel="noopener"><img src="i/chart.png" alt=""><span><b>' + esc(r[0]) + '</b><small>ETF 쉽게 고르기</small></span>' + CHEV + '</a>' : '<span class="rl off"><img src="i/bank_won.png" alt=""><span><b>' + esc(r[0]) + '</b><small>은행 상품 쉽게 고르기 · 준비 중</small></span></span>'; }).join('');
+  var rel = (x.rel || []).map(function (r) { return r[1] === 'etf' ? '<a class="rl" href="' + ETF + '" target="_blank" rel="noopener"><img src="i/chart.png" alt=""><span><b>' + esc(r[0]) + '</b><small>ETF 쉽게 고르기</small></span>' + CHEV + '</a>' : '<a class="rl" href="' + ETF + 'bank/" target="_blank" rel="noopener"><img src="i/bank_won.png" alt=""><span><b>' + esc(r[0]) + '</b><small>예적금·대출 쉽게 고르기</small></span>' + CHEV + '</a>'; }).join('');
   var val = id === 'spread' ? (x.v > 0 ? '+' : x.v < 0 ? '-' : '') + fmt(Math.abs(x.v), 2) + '%p' : unitTxt(x, x.v);
   render('<div class="dhero"><div class="tags"><span class="tg" style="--c:var(--tkd)">' + esc(gr.name) + '</span><span class="tg">' + FREQ[x.f] + ' 발표</span></div><h2>' + esc(x.n) + '</h2>' +
     '<div class="cd">' + esc(x.note ? x.note + ' · ' : '') + '기준일 ' + esc(x.dt) + '</div>' +

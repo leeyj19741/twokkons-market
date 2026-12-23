@@ -98,6 +98,7 @@
 .chart .draw.go.ln,.chart .draw.go.ar{clip-path:inset(-8px);transition:clip-path 1.4s cubic-bezier(.4,0,.2,1)}
 .chart circle.draw{opacity:0}.chart circle.draw.go{opacity:1;transition:opacity .3s 1.2s}
 /* PC: 큰 그래프 글씨·선은 화면 기준 크기로, 목록은 2칸 (2026-12-22 디자인 점검) */
+@media(min-width:640px) and (max-width:959px){.chart .gr text,.chart .xl{font-size:11px}.chart .ln{stroke-width:2.2}.chart circle{r:4.5px}}
 @media(min-width:960px){.chart .gr text,.chart .xl{font-size:8.5px}.chart .ln{stroke-width:1.8}.chart circle{r:4px}#view>.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 @media (prefers-reduced-motion:reduce){.spk.draw,.chart .draw.ln,.chart .draw.ar{clip-path:none}.chart circle.draw{opacity:1}}
 /* 일정의 이전 값 → 결과 값 (2026-12-23) */
