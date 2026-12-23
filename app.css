@@ -574,6 +574,13 @@ html{overflow-x:hidden}
 #view[data-v=det]>.ptb,#view[data-v=det]>#dt-peer{grid-column:1/-1}
 }
 @media(min-width:960px) and (max-width:1119px){.ptb th,.ptb td{padding:12px 8px}.ptb table{font-size:13px}.ptb td.p small{max-width:200px}}
+
+/* 추천 카드 그림 (2026-12-23) */
+.gcards .gc{position:relative;min-height:164px;justify-content:flex-start}
+.gcards .gc svg{position:absolute;right:16px;bottom:16px;width:104px;height:68px}
+.gcards .gc span{margin-top:0}
+.gcards .gc>span:last-child{max-width:calc(100% - 116px);word-break:keep-all;line-height:1.5}
+@media(min-width:960px){.gcards .gc{min-height:136px}}
 /* 흐르는 지표 띠 (시장 전용) */
 .tick{position:relative;z-index:2;display:flex;align-items:stretch;margin:-52px 16px 0;height:60px;border-radius:16px;overflow:hidden;background:linear-gradient(90deg,#1e2f4f,#24406b 40%,#1a2a49);box-shadow:0 10px 30px rgba(0,30,60,.22);color:#fff}
 .tick .tl{flex:none;display:flex;align-items:center;gap:8px;padding:0 16px;background:rgba(0,0,0,.22);font-size:13px;font-weight:700;white-space:nowrap}
