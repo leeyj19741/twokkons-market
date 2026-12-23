@@ -13,7 +13,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
 function fmt(v, d) { return Number(v).toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d }); }
 function unitTxt(x, v) { return x.u === '%' ? fmt(v, x.d) + '%' : x.u === 'pt' ? fmt(v, x.d) : fmt(v, x.d) + x.u; }
 /* 오름·내림 색(빨강·파랑)은 주가지수에만. 금리·환율·VIX·물가 등은 그래프 선은 청록, 변화 숫자는 진한 회색 + ▲▼ (운영자 결정 2026-12-22: 오른다고 좋은 지표가 아님) */
-function isPx(x) { return x.g === 'mkt' || x.id === 'sox' || x.id === 'krsemi'; }
+function isPx(x) { return (x.g === 'mkt' && x.id !== 'vix') || x.id === 'sox' || x.id === 'krsemi'; }
 function updn(x) { var df = x.v - x.p; return Math.abs(df) < 1e-9 ? 'eq' : !isPx(x) ? 'nt' : df > 0 ? 'up' : 'dn'; }
 function chg(x) {
   var df = x.v - x.p, cls = updn(x), ar = df > 1e-9 ? '▲' : df < -1e-9 ? '▼' : '';
@@ -289,6 +289,8 @@ window.addEventListener('popstate', function () { var h = fromUrl(); if (h !== C
 window.addEventListener('hashchange', function () { var h = fromUrl(); if (h !== CUR) { CUR = h; history.replaceState({ d: depth() }, '', location.href); route(); } });
 fetch('buy.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).catch(function () { return null; }).then(function (b) { BUY = b; return fetch('data.json', { cache: 'no-cache' }); }).then(function (r) { return r.json(); }).then(function (d) {
   d.ind = d.ind.filter(function (x) { return x.live && !OFF_G[x.g]; });
+  /* 관심 지수가 VIX 하나뿐이면 주가지수에 합침 (운영자 요청 2026-12-23). 지표가 늘면 저절로 다시 나뉨 */
+  var wl = d.ind.filter(function (x) { return x.g === 'wld'; }); if (wl.length === 1) wl[0].g = 'mkt';
   d.groups = d.groups.filter(function (g) { return !OFF_G[g.id] && d.ind.some(function (x) { return x.g === g.id; }); });
   /* 금리는 모두 소수점 2자리 (국채 3자리 자료도 화면에서는 2자리, 2026-12-22) */
   d.ind.forEach(function (x) { if (x.u === '%' && x.d > 2) { x.d = 2; ['v', 'p'].forEach(function (k) { if (typeof x[k] === 'number') x[k] = +x[k].toFixed(2); }); } });
