@@ -270,7 +270,7 @@ function buy() {
   render(head('서학개미 미국 주식 순매수', '국내 투자자가 한 주 동안 많이 산 미국 주식과 ETF 순위예요.') +
     '<div class="seg cseg">' + [['all', '전체'], ['s', '주식'], ['e', 'ETF']].map(function (o) { return '<button data-b="' + o[0] + '" aria-pressed="' + (o[0] === BK) + '">' + o[1] + '</button>'; }).join('') + '</div>' +
     '<div class="card blist"><p class="bwk num">' + BUY.week + ' · 결제일 기준 · 순위 변화는 전주 대비</p>' + BUY.rows.filter(function (x) { return BK === 'all' || x.k === BK; }).map(brow).join('') + '</div>' +
-    '<p class="bsrc">출처: 환율_한국은행 주간 평균(' + BUY.src + ')</p>' + footer(), 'buy', 'buy');
+    '<p class="bsrc">환율: 한국은행 주간 평균(' + BUY.src + ')</p>' + footer(), 'buy', 'buy');
   V.querySelectorAll('[data-b]').forEach(function (b) { b.onclick = function () { BK = b.dataset.b; buy(); }; });
 }
 function route() {
