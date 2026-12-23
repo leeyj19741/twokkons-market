@@ -100,6 +100,12 @@
 /* PC: 큰 그래프 글씨·선은 화면 기준 크기로, 목록은 2칸 (2026-12-22 디자인 점검) */
 @media(min-width:960px){.chart .gr text,.chart .xl{font-size:8.5px}.chart .ln{stroke-width:1.8}.chart circle{r:4px}#view>.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 @media (prefers-reduced-motion:reduce){.spk.draw,.chart .draw.ln,.chart .draw.ar{clip-path:none}.chart circle.draw{opacity:1}}
+/* 일정의 이전 값 → 결과 값 (2026-12-23) */
+.cv{font-size:13px;font-weight:600;color:var(--mut);white-space:nowrap}.cv b{color:var(--tkd);font-weight:800}.cv i{font-style:normal;margin:0 4px}
+.cal .ct>.cv{white-space:normal}.cal .ct>.cv{display:block;margin-top:4px}.cal .cv .pv,.cal .cv .rs{white-space:nowrap}
+.lv{flex:none}.lv .cv b{font-size:15px}
+@media(max-width:959px){.wl:not(.done) .lv,.lv .pv,.wl.done .lt{display:none}}
+@media(min-width:960px){.lv{width:136px}}
 </style>
 </head>
 <body>

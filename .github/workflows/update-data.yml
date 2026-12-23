@@ -41,6 +41,14 @@ jobs:
           TZ: Asia/Seoul
         run: python3 tools/시장지표_가져오기.py
 
+      - name: 일정에 결과 값 채우기·날짜 확인
+        if: always()
+        env:
+          ECOS_API_KEY: ${{ secrets.ECOS_API_KEY }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          TZ: Asia/Seoul
+        run: python3 tools/일정_갱신.py
+
       - name: 바뀐 값 저장
         if: always()
         run: |

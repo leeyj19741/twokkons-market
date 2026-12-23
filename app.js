@@ -161,7 +161,7 @@ function mrow(x) {
 var CATN = { rate: '금리 결정', eco: '경제 지표', earn: '기업 실적' };
 /* 일정과 관련된 지표 화면이 있으면 '지표 보기' (data.json cal의 id) */
 function calGo(e) { var x = e.id && ind(e.id); return x && x.live ? '<button class="cgo" data-go="#/i?id=' + x.id + '" aria-label="' + esc(x.n) + ' 지표 보기">지표 보기 ' + CHEV + '</button>' : ''; }
-function calRow(e) { return '<li data-cat="' + e.k + '"' + (e.ymd < ymd(new Date()) ? ' class="past"' : '') + '><span class="cd num">' + esc(e.d) + (e.tm ? '<small class="ctm">' + esc(e.tm) + '</small>' : '') + '</span><span class="ct"><em class="ck ' + e.k + '">' + CATN[e.k] + '</em><span>' + (FLAG[e.c] || '') + ' ' + esc(e.t) + '</span>' + calGo(e) + '</span><span class="imp" aria-label="중요도 ' + e.imp + '">' + '●●●'.slice(0, e.imp) + '<i>' + '●●●'.slice(e.imp) + '</i></span></li>'; }
+function calRow(e) { return '<li data-cat="' + e.k + '"' + (e.ymd < ymd(new Date()) && !e.rs ? ' class="past"' : '') + '><span class="cd num">' + esc(e.d) + (e.tm ? '<small class="ctm">' + esc(e.tm) + '</small>' : '') + '</span><span class="ct"><em class="ck ' + e.k + '">' + CATN[e.k] + '</em><span>' + (FLAG[e.c] || '') + ' ' + esc(e.t) + '</span>' + calVal(e, true) + calGo(e) + '</span><span class="imp" aria-label="중요도 ' + e.imp + '">' + '●●●'.slice(0, e.imp) + '<i>' + '●●●'.slice(e.imp) + '</i></span></li>'; }
 
 /* ---------- 화면 ---------- */
 var WK = 0, DOW = ['일', '월', '화', '수', '목', '금', '토'];
@@ -173,19 +173,25 @@ window.addEventListener('scroll', function () { if (TOP.classList.contains('on-h
 function calShort(t) {
   return t.replace(/^(미국|한국) /, '').replace('개인소비지출 물가(PCE)', 'PCE 물가').replace('연준(FOMC)', 'FOMC').replace('유럽중앙은행(ECB)', 'ECB').replace('한국은행 금융통화위원회', '한국은행').replace(/\([^)]*\)/g, '').replace('12월·연간', '12월').replace('의사록 공개', '의사록').replace(/(제조업|서비스업)지수/, '$1').replace(' 발표', '');
 }
+/* 이전 값 → 결과 값 (tools/일정_갱신.py가 채움). 홈은 한 줄: 휴대폰은 발표 뒤 결과 값만, PC는 이전 값까지 (운영자 결정 2026-12-23) */
+function calVal(e, full) {
+  if (!e.pv && !e.rs) return '';
+  var pv = e.pv ? (full || !e.rs ? '이전 ' : '') + esc(e.pv) : '';
+  return '<span class="cv num">' + (full ? esc(e.vl) + ' ' : '') + (e.rs ? (pv ? '<span class="pv">' + pv + '<i>→</i></span>' : '') + '<span class="rs">' + (full ? '결과 ' : '') + '<b>' + esc(e.rs) + '</b></span>' : pv) + '</span>';
+}
 function calLine(e, i, k, today) {
   var x = e.id && ind(e.id), on = x && x.live, tag = on ? 'button' : 'div';
-  return '<' + tag + ' class="wl' + (i ? '' : ' f') + (k < today ? ' past' : '') + (k === today ? ' on' : '') + '"' + (on ? ' data-go="#/i?id=' + x.id + '"' : '') + '><span class="ld num">' + (i ? '' : '<b>' + DOW[new Date(k + 'T00:00').getDay()] + '</b> ' + md(new Date(k + 'T00:00'))) + '</span><span class="lt num">' + esc(e.tm || '') + '</span><span class="ln">' + (FLAG[e.c] || '') + ' <span class="ls">' + esc(calShort(e.t)) + '</span><span class="lf">' + esc(e.t) + '</span></span><em class="ck ' + e.k + '">' + CATN[e.k] + '</em><span class="imp" aria-label="중요도 ' + e.imp + '">' + '●●●'.slice(0, e.imp) + '<i>' + '●●●'.slice(e.imp) + '</i></span><span class="lc">' + (on ? CHEV : '') + '</span></' + tag + '>';
+  return '<' + tag + ' class="wl' + (i ? '' : ' f') + (e.rs ? ' done' : k < today ? ' past' : '') + (k === today ? ' on' : '') + '"' + (on ? ' data-go="#/i?id=' + x.id + '"' : '') + '><span class="ld num">' + (i ? '' : '<b>' + DOW[new Date(k + 'T00:00').getDay()] + '</b> ' + md(new Date(k + 'T00:00'))) + '</span><span class="lt num">' + esc(e.tm || '') + '</span><span class="ln">' + (FLAG[e.c] || '') + ' <span class="ls">' + esc(calShort(e.t)) + '</span><span class="lf">' + esc(e.t) + '</span></span><em class="ck ' + e.k + '">' + CATN[e.k] + '</em><span class="lv">' + calVal(e) + '</span><span class="imp" aria-label="중요도 ' + e.imp + '">' + '●●●'.slice(0, e.imp) + '<i>' + '●●●'.slice(e.imp) + '</i></span><span class="lc">' + (on ? CHEV : '') + '</span></' + tag + '>';
 }
 function week(delta) {
   var box = document.getElementById('wkv'); if (!box) return;
   var now = new Date(), base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   if (base.getDay() === 6) base.setDate(base.getDate() + 2); else if (base.getDay() === 0) base.setDate(base.getDate() + 1);
-  WK = Math.max(0, Math.min(5, WK + delta));
+  WK = Math.max(-1, Math.min(5, WK + delta)); /* 지난주 결과까지 볼 수 있게 */
   var mon = new Date(base); mon.setDate(base.getDate() - (base.getDay() + 6) % 7 + WK * 7);
   var days = [0, 1, 2, 3, 4].map(function (k) { var x = new Date(mon); x.setDate(mon.getDate() + k); return x; });
-  var today = ymd(now), n = WK + (now.getDay() === 6 || now.getDay() === 0 ? 1 : 0), lbl = n === 0 ? '이번 주' : n === 1 ? '다음 주' : n + '주 뒤';
-  box.innerHTML = '<div class="wnav"><button data-wk="-1" aria-label="이전 주"' + (WK ? '' : ' disabled') + '><svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg></button><span><b>' + lbl + '</b> ' + md(days[0]) + ' ~ ' + md(days[4]) + '</span><button data-wk="1" aria-label="다음 주"' + (WK < 5 ? '' : ' disabled') + '>' + CHEV + '</button></div>' +
+  var today = ymd(now), n = WK + (now.getDay() === 6 || now.getDay() === 0 ? 1 : 0), lbl = n < 0 ? '지난주' : n === 0 ? '이번 주' : n === 1 ? '다음 주' : n + '주 뒤';
+  box.innerHTML = '<div class="wnav"><button data-wk="-1" aria-label="이전 주"' + (WK > -1 ? '' : ' disabled') + '><svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg></button><span><b>' + lbl + '</b> ' + md(days[0]) + ' ~ ' + md(days[4]) + '</span><button data-wk="1" aria-label="다음 주"' + (WK < 5 ? '' : ' disabled') + '>' + CHEV + '</button></div>' +
     '<div class="wlist">' + (days.map(function (dt) { var k = ymd(dt); return D.cal.filter(function (e) { return e.ymd === k; }).map(function (e, i) { return calLine(e, i, k, today); }).join(''); }).join('') || '<p class="wn">이 주에는 주요 일정이 없어요</p>') + '</div>';
   box.querySelectorAll('[data-wk]').forEach(function (b) { b.onclick = function () { week(+b.dataset.wk); }; });
 }
