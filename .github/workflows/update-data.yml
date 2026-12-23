@@ -2,7 +2,7 @@
 # ECOS·FRED 인증키는 저장소 Settings → Secrets and variables → Actions 에
 #   ECOS_API_KEY, FRED_API_KEY 이름으로 넣어 둠 (코드에는 넣지 않음)
 # Actions 탭 → "시장 지표 갱신" → Run workflow 로 바로 실행해 볼 수도 있음
-# 화면 파일을 고쳐 main에 올려도(push) 같은 순서로 갱신·배포됨
+# 화면 파일을 고쳐 main에 올리면(push) 지표는 새로 받지 않고 바로 배포만 함 (2026-12-23, 전에는 지표를 다 받은 뒤에야 올라갔음)
 # 공개되는 것은 화면 파일만 (index.html, app.css, app.js, data.json, buy.json, hist/, i/)
 name: 시장 지표 갱신
 
@@ -19,12 +19,12 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: update-data
-  cancel-in-progress: false
-
 jobs:
   update:
+    if: github.event_name != 'push'
+    concurrency:
+      group: update-data
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -59,12 +59,16 @@ jobs:
             echo "바뀐 값 없음"
           else
             git commit -m "지표 갱신 $(TZ=Asia/Seoul date +%Y-%m-%d)"
+            git pull --rebase   # 받는 동안 화면 수정이 올라왔을 수 있음
             git push
           fi
 
   deploy:
     needs: update
     if: always()
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
