@@ -611,24 +611,6 @@ button.rrow:hover .nm>b{text-decoration:none}
 .sld>.thb{position:absolute;z-index:0;background:var(--card);border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 @media(prefers-reduced-motion:reduce){.tile,.gc,.plist button,.soon,.mc,.mr,.op,.tile img,.plist .ti img,.gc>svg,.soon .ti img,.more .ico,.rmore .ico{transition:none!important}}
 
-/* ===== 홈 소식 띠 (세 사이트 공용, 2026-12-23) ===== */
-.nws{display:flex;align-items:center;gap:8px;margin:12px 16px 0;height:80px;padding:0 16px;background:var(--card);border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
-.nws .nv{position:relative;flex:1;min-width:0;height:100%;overflow:hidden}
-.nws a{position:absolute;inset:0;display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;opacity:0;visibility:hidden;transform:translateY(60%)}
-.nws a.on{opacity:1;visibility:visible;transform:none}
-.nws.mv a{transition:transform .45s cubic-bezier(.3,.9,.3,1),opacity .3s,visibility 0s .45s}.nws.mv a.on{transition-delay:0s}
-.nws a.out{transform:translateY(-60%)}
-.nws a img{width:40px;height:40px;flex:none;object-fit:contain}
-.nws a span{min-width:0;display:grid;gap:4px}
-.nws a b{font-size:15px;font-weight:700;line-height:1.35;word-break:keep-all;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.nws a small{font-size:13px;color:var(--mut);white-space:nowrap}.nws a em{font-style:normal;font-weight:700;color:var(--tkd);margin-right:8px}
-.nws .nd{flex:none;display:flex}.nws .nd button{width:12px;height:32px;padding:0;display:grid;place-items:center}
-.nws .nd button::before{content:"";width:6px;height:6px;border-radius:999px;background:var(--line,#d1d6db);transition:width .3s,background .3s}
-.nws .nd button.on{width:20px}.nws .nd button.on::before{width:16px;background:var(--tkd)}
-@media(max-width:639px){.nws .nd{display:none}}
-@media(min-width:960px){.nws{margin:16px 32px 0;padding:0 24px}.nws a{gap:16px}.nws a b{font-size:17px}}
-@media(hover:hover){.nws a:hover b{color:var(--tkd)}}
-@media(prefers-reduced-motion:reduce){.nws.mv a{transition:none}.nws .nd{display:flex}}
 /* 흐르는 지표 띠 (시장 전용) */
 .tick{position:relative;z-index:2;display:flex;align-items:stretch;margin:-52px 16px 0;height:60px;border-radius:16px;overflow:hidden;background:linear-gradient(90deg,#1e2f4f,#24406b 40%,#1a2a49);box-shadow:0 10px 30px rgba(0,30,60,.22);color:#fff}
 .tick .tl{flex:none;display:flex;align-items:center;gap:8px;padding:0 16px;background:rgba(0,0,0,.22);font-size:13px;font-weight:700;white-space:nowrap}
