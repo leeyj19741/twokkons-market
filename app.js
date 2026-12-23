@@ -267,7 +267,7 @@ function brow(x) {
 }
 function buySec() { return !BUY ? '' : '<section class="blk bsec"><div class="bh"><h2><img src="/bank/i/moneybag.png" alt="">서학개미 미국 주식 순매수</h2><button class="more" data-go="#/buy">전체 보기 ' + CHEV + '</button></div><div class="blist"><p class="bwk num">' + BUY.week + '</p>' + BUY.rows.slice(0, 5).map(brow).join('') + '</div></section>'; }
 function buy() {
-  render(head('서학개미 미국 주식 순매수', '국내 투자자가 한 주 동안 많이 산 미국 주식과 ETF 50개예요.') +
+  render(head('서학개미 미국 주식 순매수', '국내 투자자가 한 주 동안 많이 산 미국 주식과 ETF 순위예요.') +
     '<div class="seg cseg">' + [['all', '전체'], ['s', '주식'], ['e', 'ETF']].map(function (o) { return '<button data-b="' + o[0] + '" aria-pressed="' + (o[0] === BK) + '">' + o[1] + '</button>'; }).join('') + '</div>' +
     '<div class="card blist"><p class="bwk num">' + BUY.week + ' · 결제일 기준 · 순위 변화는 전주 대비</p>' + BUY.rows.filter(function (x) { return BK === 'all' || x.k === BK; }).map(brow).join('') + '</div>' +
     '<p class="bsrc">원화는 그 주 평균 환율(1달러 ' + fmt(BUY.fx, 1) + '원, 한국은행)로 계산</p>' + footer(), 'buy', 'home');

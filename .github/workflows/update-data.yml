@@ -3,7 +3,7 @@
 #   ECOS_API_KEY, FRED_API_KEY 이름으로 넣어 둠 (코드에는 넣지 않음)
 # Actions 탭 → "시장 지표 갱신" → Run workflow 로 바로 실행해 볼 수도 있음
 # 화면 파일을 고쳐 main에 올려도(push) 같은 순서로 갱신·배포됨
-# 공개되는 것은 화면 파일만 (index.html, app.css, app.js, data.json, hist/, i/)
+# 공개되는 것은 화면 파일만 (index.html, app.css, app.js, data.json, buy.json, hist/, i/)
 name: 시장 지표 갱신
 
 on:
@@ -78,7 +78,7 @@ jobs:
       - name: 공개할 화면 파일만 모으기
         run: |
           mkdir _site
-          cp -R index.html app.css app.js data.json hist i manifest.webmanifest _site/
+          cp -R index.html app.css app.js data.json buy.json hist i manifest.webmanifest _site/
           # 배포마다 app.js·app.css 주소에 버전을 붙여, 예전 파일이 캐시에 남아 새 화면과 섞이지 않게 함
           V=$(git rev-parse --short HEAD)
           sed -i "s#src=\"app.js\"#src=\"app.js?v=$V\"#; s#href=\"app.css\"#href=\"app.css?v=$V\"#" _site/index.html
