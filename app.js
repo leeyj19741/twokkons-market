@@ -261,7 +261,7 @@ function krw(v) { return '약 ' + fmt(Math.round(v * BUY.fx / 1e8), 0) + '억 �
 function brow(x) {
   var mv = !x.pr ? '<em class="bn">신규</em>' : x.pr === x.r ? '<em>–</em>' : x.pr > x.r ? '<em class="up">▲' + (x.pr - x.r) + '</em>' : '<em class="dn">▼' + (x.r - x.pr) + '</em>';
   var tg = (x.k === 'e' ? '<i class="btg etf">' + (/ETN$/.test(x.en) ? 'ETN' : 'ETF') + '</i>' : '') + (x.tag ? '<i class="btg' + (/인버스/.test(x.tag) ? ' inv' : '') + '">' + esc(x.tag) + '</i>' : '');
-  var main = x.k === 'e' && x.t ? x.t : x.n, sub = x.en;
+  var main = x.k === 'e' && x.t ? x.t : x.n, sub = x.en + (x.k === 's' && x.t && x.t !== x.en ? ' · ' + x.t : '');
   var h = '<span class="brk num"><b>' + x.r + '</b>' + mv + '</span><span class="bnm"><b>' + esc(main) + tg + '</b><small>' + esc(sub) + '</small></span><span class="bam num"><b>' + usd(x.a) + '</b><small>' + krw(x.a) + '</small></span><span class="bgo">' + (x.on ? CHEV : '') + '</span>';
   return x.on ? '<a class="brw" href="/etf/' + x.t + '/">' + h + '</a>' : '<div class="brw">' + h + '</div>';
 }
