@@ -138,7 +138,7 @@ function head(t, s) { return '<div class="phead"><h2>' + esc(t) + '</h2>' + (s ?
 function depth() { return (history.state && history.state.d) || 0; }
 function nav(h, d) { if (h === CUR) return; CUR = h; history.pushState({ d: d }, '', h); route(); }
 function go(h) { nav(h, depth() + 1); }
-function fromUrl() { var h = location.hash; return /^#\/(i|g|cal)/.test(h) ? h : '#/'; }
+function fromUrl() { var h = location.hash; return /^#\/(i|g|cal|buy)/.test(h) ? h : '#/'; }
 function qs(h) { var o = {}; (h.split('?')[1] || '').split('&').forEach(function (kv) { if (!kv) return; var a = kv.split('='); o[a[0]] = decodeURIComponent(a[1] || ''); }); return o; }
 function ind(id) { return D.ind.filter(function (x) { return x.id === id; })[0]; }
 function grp(id) { return D.groups.filter(function (g) { return g.id === id; })[0]; }
@@ -219,7 +219,7 @@ function home() {
     '<h1>시장 한눈에 보기</h1><p class="s1">투자 전에 <span class="mt">꼭 확인하세요</span></p><p class="s2">주가·금리·환율과 주요 일정을 매일 정리해요</p></section>' +
     ticker() +
     '<p class="asof">기준일 ' + esc(D.asof) + ' · 하루 두 번 업데이트</p>' +
-    '<section class="blk wk"><div class="bh"><h2><img src="i/calendar.png" alt="">다가오는 주요 일정</h2><button class="more" data-go="#/cal">전체 보기 ' + CHEV + '</button></div><div id="wkv"></div></section>' +
+    '<section class="blk wk"><div class="bh"><h2><img src="i/calendar.png" alt="">다가오는 주요 일정</h2><button class="more" data-go="#/cal">전체 보기 ' + CHEV + '</button></div><div id="wkv"></div></section>' + buySec() +
     D.groups.map(function (gr) { return sec(gr); }).join('') +
     footer(), 'home', 'home', true);
   week(0);
@@ -254,9 +254,28 @@ function cal() {
     '<div class="card ex"><h3>일정은 이렇게 보세요</h3><p>●●● 발표는 결과가 예상과 다르면 주가·환율·금리가 크게 움직일 수 있어요. 날짜는 한국 시간 기준이며, 발표 기관 사정으로 바뀔 수 있어요.</p></div>' + footer(), 'cal', 'cal');
   V.querySelectorAll('[data-k]').forEach(function (b) { b.onclick = function () { var k = b.dataset.k; V.querySelectorAll('[data-k]').forEach(function (z) { z.setAttribute('aria-pressed', z === b); }); V.querySelectorAll('.cal li').forEach(function (li) { li.hidden = k !== 'all' && li.dataset.cat !== k; }); }; });
 }
+/* 서학개미 미국 주식 순매수 (buy.json, 주 1회) */
+var BUY = null, BK = 'all';
+function usd(v) { return v >= 1e8 ? fmt(v / 1e8, 2) + '억 달러' : fmt(Math.round(v / 1e4), 0) + '만 달러'; }
+function krw(v) { return '약 ' + fmt(Math.round(v * BUY.fx / 1e8), 0) + '억 원'; }
+function brow(x) {
+  var mv = !x.pr ? '<em class="bn">신규</em>' : x.pr === x.r ? '<em>–</em>' : x.pr > x.r ? '<em class="up">▲' + (x.pr - x.r) + '</em>' : '<em class="dn">▼' + (x.r - x.pr) + '</em>';
+  var tg = (x.k === 'e' ? '<i class="btg etf">' + (/ETN$/.test(x.en) ? 'ETN' : 'ETF') + '</i>' : '') + (x.tag ? '<i class="btg' + (/인버스/.test(x.tag) ? ' inv' : '') + '">' + esc(x.tag) + '</i>' : '');
+  var main = x.k === 'e' && x.t ? x.t : x.n, sub = x.en;
+  var h = '<span class="brk num"><b>' + x.r + '</b>' + mv + '</span><span class="bnm"><b>' + esc(main) + tg + '</b><small>' + esc(sub) + '</small></span><span class="bam num"><b>' + usd(x.a) + '</b><small>' + krw(x.a) + '</small></span><span class="bgo">' + (x.on ? CHEV : '') + '</span>';
+  return x.on ? '<a class="brw" href="/etf/' + x.t + '/">' + h + '</a>' : '<div class="brw">' + h + '</div>';
+}
+function buySec() { return !BUY ? '' : '<section class="blk bsec"><div class="bh"><h2><img src="/bank/i/moneybag.png" alt="">서학개미 미국 주식 순매수</h2><button class="more" data-go="#/buy">전체 보기 ' + CHEV + '</button></div><div class="blist"><p class="bwk num">' + BUY.week + '</p>' + BUY.rows.slice(0, 5).map(brow).join('') + '</div></section>'; }
+function buy() {
+  render(head('서학개미 미국 주식 순매수', '국내 투자자가 한 주 동안 많이 산 미국 주식과 ETF 50개예요.') +
+    '<div class="seg cseg">' + [['all', '전체'], ['s', '주식'], ['e', 'ETF']].map(function (o) { return '<button data-b="' + o[0] + '" aria-pressed="' + (o[0] === BK) + '">' + o[1] + '</button>'; }).join('') + '</div>' +
+    '<div class="card blist"><p class="bwk num">' + BUY.week + ' · 결제일 기준 · 순위 변화는 전주 대비</p>' + BUY.rows.filter(function (x) { return BK === 'all' || x.k === BK; }).map(brow).join('') + '</div>' +
+    '<p class="bsrc">원화는 그 주 평균 환율(1달러 ' + fmt(BUY.fx, 1) + '원, 한국은행)로 계산</p>' + footer(), 'buy', 'home');
+  V.querySelectorAll('[data-b]').forEach(function (b) { b.onclick = function () { BK = b.dataset.b; buy(); }; });
+}
 function route() {
   var h = CUR || '#/', p = h.split('?')[0], q = qs(h);
-  if (p === '#/g') group(q.id); else if (p === '#/i') detail(q.id); else if (p === '#/cal') cal(); else home();
+  if (p === '#/g') group(q.id); else if (p === '#/i') detail(q.id); else if (p === '#/cal') cal(); else if (p === '#/buy' && BUY) buy(); else home();
 }
 document.addEventListener('click', function (e) {
   var t = e.target.closest('[data-go],.tab button'); if (!t) return;
@@ -268,7 +287,7 @@ BACK.onclick = function () { if (depth() > 0) history.back(); else toHome(); };
 document.getElementById('ttl').onclick = function () { if (CUR !== '#/') nav('#/', 0); };
 window.addEventListener('popstate', function () { var h = fromUrl(); if (h !== CUR) { CUR = h; BACKNAV = true; route(); BACKNAV = false; } });
 window.addEventListener('hashchange', function () { var h = fromUrl(); if (h !== CUR) { CUR = h; history.replaceState({ d: depth() }, '', location.href); route(); } });
-fetch('data.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
+fetch('buy.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).catch(function () { return null; }).then(function (b) { BUY = b; return fetch('data.json', { cache: 'no-cache' }); }).then(function (r) { return r.json(); }).then(function (d) {
   d.ind = d.ind.filter(function (x) { return x.live && !OFF_G[x.g]; });
   d.groups = d.groups.filter(function (g) { return !OFF_G[g.id] && d.ind.some(function (x) { return x.g === g.id; }); });
   /* 금리는 모두 소수점 2자리 (국채 3자리 자료도 화면에서는 2자리, 2026-12-22) */
