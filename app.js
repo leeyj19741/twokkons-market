@@ -295,7 +295,7 @@ document.addEventListener('click', function (e) {
 });
 function toHome() { CUR = '#/'; history.replaceState({ d: 0 }, '', location.pathname + location.search); route(); }
 BACK.onclick = function () { if (depth() > 0) history.back(); else toHome(); };
-document.getElementById('ttl').onclick = function () { if (CUR !== '#/') nav('#/', 0); };
+document.getElementById('ttl').onclick = function () { if (CUR !== '#/') nav('#/', 0); else scrollTo(0, 0); };
 window.addEventListener('popstate', function () { var h = fromUrl(); if (h !== CUR) { CUR = h; BACKNAV = true; route(); BACKNAV = false; } });
 window.addEventListener('hashchange', function () { var h = fromUrl(); if (h !== CUR) { CUR = h; history.replaceState({ d: depth() }, '', location.href); route(); } });
 fetch('buy.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).catch(function () { return null; }).then(function (b) { BUY = b; return fetch('data.json', { cache: 'no-cache' }); }).then(function (r) { return r.json(); }).then(function (d) {
