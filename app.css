@@ -559,7 +559,7 @@ html{overflow-x:hidden}
 .ptb .av{display:inline-grid;width:64px;min-width:64px;height:36px;border-radius:8px;margin-right:12px}
 .ptb td.p button{display:inline-block;width:calc(100% - 80px);font-weight:500}
 .ptb td.p b{display:block;font-size:15px;font-weight:700;line-height:1.4}
-.ptb td.p small{display:block;margin-top:2px;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px}
+.ptb td.p small{display:block;margin-top:2px;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:0;min-width:100%}
 .ptb tbody tr{cursor:pointer}
 .ptb tbody tr:hover td{background:#f7f8fa}.ptb tbody tr:hover td:first-child{border-radius:12px 0 0 12px}.ptb tbody tr:hover td:last-child{border-radius:0 12px 12px 0}
 .ptb td.on{font-weight:800}
@@ -574,7 +574,7 @@ html{overflow-x:hidden}
 .srt:not(.fold)>.seg{flex:0 0 240px;margin:16px 0 0}
 #view[data-v=det]>.ptb,#view[data-v=det]>#dt-peer{grid-column:1/-1}
 }
-@media(min-width:960px) and (max-width:1119px){.ptb th,.ptb td{padding:12px 8px}.ptb table{font-size:13px}.ptb td.p small{max-width:200px}}
+@media(min-width:960px) and (max-width:1119px){.ptb th,.ptb td{padding:12px 8px}.ptb table{font-size:13px}}
 
 /* 추천 카드 그림 (2026-12-23) */
 .gcards .gc{position:relative;min-height:164px;justify-content:flex-start}
@@ -635,7 +635,15 @@ button.rrow:hover .nm>b{text-decoration:none}
 #view[data-v=home] .rkh{margin-top:-8px}
 }
 @media(hover:hover) and (min-width:960px){.tile:hover,.plist button:hover,.soon.on:hover{transform:none;box-shadow:none}}
-
+/* ===== 상품 목록 정돈 (2026-12-24 운영자 확정): 상자 하나에 얇은 선, 숫자 네 칸 ===== */
+.xl{margin:0 16px;background:var(--card);border-radius:16px;padding:4px 16px}
+.seg+.xl{margin-top:12px}
+.xl button{display:block;width:100%;text-align:left;color:inherit;padding:16px 0}.xl button+button{border-top:1px solid var(--line)}
+.xl .h{display:flex;align-items:center;gap:12px}.xl .n{flex:1;min-width:0}.xl .n b{display:block;font-size:17px;font-weight:700;line-height:1.4}.xl .n small{display:block;font-size:13px;color:var(--mut);line-height:1.4;margin-top:2px}
+.xl .me{font-style:normal;font-size:12px;font-weight:700;color:var(--mut);background:var(--bg);border-radius:8px;padding:4px 8px;white-space:nowrap;flex:none}
+.xl .g{display:grid;grid-template-columns:88fr 70fr 68fr 57fr;gap:8px;margin-top:12px}.xl .g>span{min-width:0}.xl .g small{display:block;font-size:12px;color:var(--mut);white-space:nowrap}.xl .g b{display:block;font-size:15px;font-weight:700;white-space:nowrap;margin-top:2px;letter-spacing:-.02em}.xl .g i{display:block;font-style:normal;font-size:12px;font-weight:700;color:var(--mut);margin-top:2px}
+@media(max-width:374px){.xl .g{gap:4px}}
+@media(max-width:351px){.xl .g{grid-template-columns:1fr 1fr;gap:8px}}
 /* ===== 상세 정돈 (2026-12-24 운영자 확정, 세 사이트): 숫자 상자·색 상자 없이, 제목 20px, PC는 왼쪽·오른쪽 칸(.dcol)을 따로 쌓아 빈 곳 줄임 ===== */
 #view[data-v=det] .tags{gap:0;margin-bottom:4px}#view[data-v=det] .tg{background:none;color:var(--mut);padding:0;font-size:13px;font-weight:500}#view[data-v=det] .tg+.tg::before{content:"·";margin:0 4px}
 #view[data-v=det] .kp{gap:0;margin-top:20px}#view[data-v=det] .kp div{background:none;border-radius:0;padding:12px 0}#view[data-v=det] .kp div:nth-child(n+3){border-top:1px solid var(--line)}#view[data-v=det] .kp div:nth-child(even){padding-left:16px}#view[data-v=det] .kp b{font-size:clamp(17px,5vw,20px)}
