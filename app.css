@@ -672,6 +672,17 @@ button.rrow:hover .nm>b{text-decoration:none}
 @media(min-width:960px){.dhero .qcmp{margin-top:16px}}
 .qcmp{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--bg);border-radius:12px;padding:12px 16px;margin-top:8px;color:inherit}.qcmp span{flex:1;min-width:0}.qcmp b{display:block;font-size:15px}.qcmp small{display:block;font-size:13px;color:var(--mut);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.qcmp .ico{width:20px;height:20px;color:var(--mut)}
 @media(max-width:374px){.soon.on{gap:8px!important}.soon.on .ti,.soon.on .ti img{width:36px;height:36px}.soon.on b{font-size:15px!important}.soon.on .go1{padding:0 8px}}
+/* ===== 오늘의 한 줄 ===== */
+.now{position:relative;margin:12px 16px 0;height:72px;border-radius:16px;background:var(--card);overflow:hidden}#view[data-v=home]>.now{order:-1}
+.now.on{animation:odlup .5s cubic-bezier(.2,.8,.3,1) both}@keyframes odlup{from{opacity:0;transform:translateY(16px)}}
+.odli{position:absolute;inset:0;width:100%;display:flex;align-items:center;gap:12px;padding:0 16px;text-align:left;color:inherit}.odli span{flex:1;min-width:0}.odli small{display:block;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.odli b{display:block;font-size:17px;font-weight:700;letter-spacing:-.02em;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.odli .ico{width:20px;height:20px;color:var(--mut);flex:none;animation:odlar 1s ease-in-out 1s 2}@keyframes odlar{50%{transform:translateX(4px)}}
+.odli.inn{animation:odlin .42s cubic-bezier(.2,.8,.3,1) both}.odli.out{animation:odlout .42s cubic-bezier(.4,0,.6,1) both;pointer-events:none}@keyframes odlin{from{opacity:0;transform:translateY(100%)}}@keyframes odlout{to{opacity:0;transform:translateY(-100%)}}
+.odld{position:absolute;right:16px;bottom:8px;display:flex;gap:4px}.odld i{width:4px;height:4px;border-radius:999px;background:var(--line);transition:background .3s,width .3s}.odld i.on{width:12px;background:var(--tkl)}
+@media(max-width:374px){.odli b{font-size:15px}}
+@media(min-width:960px){.now{margin:16px 32px 0;height:64px}.odli{padding:0 24px}.odli span{display:flex;align-items:center;gap:16px}.odli b{margin:0}.odld{right:64px;bottom:30px}}
+/* 목록 줄이 되풀이해 떠오르던 움직임은 멈추고, 바로 찾기 칸은 처음 한 번만 */
+.plist.go button,#hrank.go .rlist>.rrow,#hdist.go .rlist>.rrow{animation:none}.tiles .tile,.tiles~.soon.on{animation-iteration-count:1}
 /* ===== 상세 정돈 (2026-12-24 운영자 확정, 세 사이트): 숫자 상자·색 상자 없이, 제목 20px, PC는 왼쪽·오른쪽 칸(.dcol)을 따로 쌓아 빈 곳 줄임 ===== */
 #view[data-v=det] .tags{gap:0;margin-bottom:4px}#view[data-v=det] .tg{background:none;color:var(--mut);padding:0;font-size:13px;font-weight:500}#view[data-v=det] .tg+.tg::before{content:"·";margin:0 4px}
 #view[data-v=det] .kp{gap:0;margin-top:20px}#view[data-v=det] .kp div{background:none;border-radius:0;padding:12px 0}#view[data-v=det] .kp div:nth-child(n+3){border-top:1px solid var(--line)}#view[data-v=det] .kp div:nth-child(even){padding-left:16px}#view[data-v=det] .kp b{font-size:clamp(17px,5vw,20px)}
