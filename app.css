@@ -256,7 +256,7 @@ dl.inf>*:nth-last-child(-n+2){border:0}
 .pin{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:12px;padding:0 12px;height:46px}.pin .ico{width:18px;height:18px;color:var(--mut)}
 .pin input{flex:1;border:0;background:none;font:inherit;font-size:15px;color:var(--ink);outline:none;min-width:0}
 .pcl{display:grid;gap:4px;margin-top:8px}.pcl button{display:flex;align-items:center;gap:8px;text-align:left;padding:12px 8px;border-bottom:1px solid var(--line)}
-.pcl b{font-size:15px}.pcl small{flex:1;font-size:13px;color:var(--mut)}.pcl span{font-size:20px;color:var(--tkd);font-weight:700}
+.pcl b{font-size:15px}.pcl small{flex:1;font-size:13px;color:var(--mut)}.pcl button>span{font-size:20px;color:var(--tkd);font-weight:700}
 .pf{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.pf small{width:100%;font-size:13px;color:var(--mut)}
 .pf button{font-size:13px;font-weight:700;padding:8px 12px;border-radius:999px;background:var(--bg);color:var(--ink)}
 .ph{display:grid}.phr{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.phr:first-child{border-top:0}
