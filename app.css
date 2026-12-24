@@ -4,8 +4,9 @@
    PICTURE: 청록 배너와 유형 타일, 아이콘 카드, 비교 막대가 화면을 채운다.
    COLOUR/TYPE: 책 청록 #00abbf 기본, 책 그룹색(파랑·초록·주황·핑크), 형광 노랑은 사실 강조. Pretendard, tabular 숫자.
    LAYOUT: 모바일 앱 한 칼럼(최대 520px), 상단 바 + 하단 탭바. */
+/* 색 규칙 (2026-12-24 운영자 결정): 어두운 청록은 쓰지 않는다. 글씨·고른 것 = 검정(--tkd), 그래프·점·막대 = 밝은 민트(--tkl, 흰 바탕 글씨에는 쓰지 않음), 연한 바탕 = --tks, 홈 상자 = 회색 #f2f4f6 */
 /* 디자인 규칙 (2026-12-15): 글씨 12·13·15·17·20·24·32px(+맨 위 큰 제목 40·52), 둥글기 8·12·16px(+알약 999px), 간격(padding·margin·gap) 4·8·12·16·20·24·32px(+선 1·2px, 큰 값 40·48…). 새로 쓸 때도 이 값만 쓴다. 자세한 표: docs/design/디자인규칙_초안.md */
-:root{color-scheme:light;--bg:light-dark(#e8ebef,#0c0f11);--card:light-dark(#fff,#171b1e);--ink:light-dark(#191f28,#eef1f4);--sub:light-dark(#4e5968,#b6bfc8);--mut:light-dark(#4e5968,#7d8792);--line:light-dark(#eceef1,#262b30);--tk:#2fd8de;--mint:#5ce1e6;--ch:#18191b;--tkd:light-dark(#00939a,#5ce1e6);--tks:light-dark(#dff9fa,rgba(92,225,230,.14));--hl:light-dark(#fff27a,#5a5212);--up:light-dark(#f04452,#ff6b75);--dn:light-dark(#3182f6,#6aa6ff);--c1:#009ad7;--c2:#1ab07b;--c3:#da1d98;--c4:#f47216;--c5:#b0302a}
+:root{color-scheme:light;--bg:light-dark(#e8ebef,#0c0f11);--card:light-dark(#fff,#171b1e);--ink:light-dark(#191f28,#eef1f4);--sub:light-dark(#4e5968,#b6bfc8);--mut:light-dark(#4e5968,#7d8792);--line:light-dark(#eceef1,#262b30);--tk:#2fd8de;--mint:#5ce1e6;--ch:#18191b;--tkd:light-dark(#191f28,#5ce1e6);--tkl:light-dark(#1fc3ca,#5ce1e6);--tks:light-dark(#e3f9fa,rgba(92,225,230,.14));--hl:light-dark(#fff27a,#5a5212);--up:light-dark(#f04452,#ff6b75);--dn:light-dark(#3182f6,#6aa6ff);--c1:#009ad7;--c2:#1ab07b;--c3:#da1d98;--c4:#f47216;--c5:#b0302a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word}
@@ -84,9 +85,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--tk);outline-off
 .blk h2{font-size:20px;margin:0 0 4px;font-weight:750}
 .blk .lead{font-size:13px;color:var(--mut);margin:0 0 16px}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tile{border-radius:16px;padding:16px 16px 16px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;background:color-mix(in srgb,var(--c) 10%,var(--card));border:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+.tile{border-radius:16px;padding:16px 16px 16px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;background:light-dark(#f2f4f6,#20262b);border:1px solid transparent}
 .tile .ti{width:56px;height:56px;display:block}.tile .ti img{width:100%;height:100%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.12))}
-.tile b{font-size:17px;display:block;margin-top:12px}.tile span{font-size:13px;color:var(--sub)}
+.tile b{color:var(--ink);font-size:17px;display:block;margin-top:12px}.tile span{font-size:13px;color:var(--sub)}
 .soon{display:flex;align-items:center;gap:16px;width:100%;margin-top:12px;border-radius:16px;padding:16px;background:var(--bg)}
 .soon .ti{width:48px;height:48px;display:grid;place-items:center;flex:none}.soon .ti img{width:48px;height:48px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.12))}
 .soon b{display:block;font-size:15px}.soon span{font-size:13px;color:var(--mut)}
@@ -96,7 +97,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--tk);outline-off
 .gc .who{font-size:13px;font-weight:700;color:light-dark(#3182f6,#64a8ff)}
 .gc b{font-size:15px;line-height:1.35}
 .gc span{font-size:13px;color:var(--sub);margin-top:auto}
-.soon.on{background:color-mix(in srgb,#3182f6 8%,var(--card));border:1px solid color-mix(in srgb,#3182f6 22%,transparent);text-align:left}
+.soon.on{background:light-dark(#f2f4f6,#20262b);border:1px solid transparent;text-align:left}
 .soon.on .ti{opacity:1}.soon.on b{color:var(--ink);opacity:1}.soon.on .t{flex:1}.soon.on span span{color:var(--sub)}.soon .ar{width:20px;height:20px;color:var(--mut)}
 .qno{font-size:13px;font-weight:700;color:var(--tkd);margin-bottom:8px}
 .qh{display:flex;align-items:center;gap:12px}.qh .qi{width:40px;height:40px;display:grid;place-items:center;flex:none}.qh .qi img{width:40px;height:40px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.12))}
@@ -293,7 +294,7 @@ dl.inf>*:nth-last-child(-n+2){border:0}
 .sn{font-size:13px;color:var(--mut);margin:-2px 0 4px;line-height:1.5}
 .gxs{display:grid;gap:8px;min-width:0}.gx.nt{font-weight:700;font-size:13px;color:var(--ink)}
 .gs .bk{margin:0}
-.plist{display:grid;gap:8px}.plist button{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:var(--bg);text-align:left}
+.plist{display:grid;gap:8px}.plist button{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:light-dark(#f2f4f6,#20262b);text-align:left}
 .plist .ti{width:48px;height:48px;display:grid;place-items:center;flex:none}.plist .ti img{width:48px;height:48px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.12))}.plist .tx{flex:1;min-width:0}.plist b{display:block;font-size:15px}.plist small{display:block;font-size:13px;line-height:1.4;margin-top:2px;color:var(--mut)}
 .plist .ar,.plist .ch{width:20px;height:20px;flex:none;color:var(--mut)}.plist .ch svg{width:20px;height:20px}
 .gseg{margin:16px 16px 0}.gseg button{font-size:13px}
@@ -400,7 +401,7 @@ button.img{display:block;width:100%;margin-top:12px;padding:12px;border-radius:1
 .dbar .bc{display:flex;flex-direction:column;align-items:center;height:100%;min-width:0}
 .dbar .bv{font-size:12px;color:var(--sub);white-space:nowrap;line-height:1.2;margin-bottom:4px;letter-spacing:-.02em}
 .dbar .bb{flex:1;width:100%;max-width:24px;background:var(--bg);border-radius:8px 8px 0 0;display:flex;align-items:flex-end;overflow:hidden}
-.dbar .bb i{display:block;width:100%;background:var(--tkd);border-radius:8px 8px 0 0}
+.dbar .bb i{display:block;width:100%;background:var(--tkl);border-radius:8px 8px 0 0}
 .dbar .bm{font-size:12px;color:var(--mut);margin-top:4px;white-space:nowrap}
 .dsx .dsi{font-size:13px;color:var(--mut);margin:12px 0 0;line-height:1.6}
 .chips2.sub{margin-top:8px}.chips2.sub button{font-size:13px;padding:8px 12px;background:var(--bg);border:1px solid var(--line)}.chips2.sub button[aria-pressed=true]{background:var(--tks);color:var(--tkd);border-color:transparent}
@@ -476,7 +477,7 @@ button.img{display:block;width:100%;margin-top:12px;padding:12px;border-radius:1
 .dtabs .ul{position:absolute;left:0;top:0;height:2px;border-radius:999px;background:var(--ink);transition:transform .26s cubic-bezier(.2,.8,.2,1),width .26s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 .tab button{position:relative}
 .bdg{position:absolute;top:-2px;left:calc(50% + 8px);min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--tkd);color:#fff;font-size:12px;font-weight:800;line-height:16px;text-align:center;box-shadow:0 0 0 2px var(--card)}
-.flyd{position:fixed;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--tkd);z-index:60;pointer-events:none}
+.flyd{position:fixed;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--tkl);z-index:60;pointer-events:none}
 .fav{position:relative}
 .hring{position:absolute;width:28px;height:28px;box-sizing:border-box;border-radius:50%;border:2px solid #f0446a;opacity:0;pointer-events:none}
 .fxb i{clip-path:inset(0 100% 0 0)}.rb .fxb i[style*="right:50%"]{clip-path:inset(0 0 0 100%)}
