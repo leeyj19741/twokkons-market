@@ -712,3 +712,4 @@ button.rrow:hover .nm>b{text-decoration:none}
 @media (prefers-reduced-motion:reduce){.tick .tw{overflow-x:auto}.tick .tt .dup{display:none}}
 @media (min-width:960px){.tick{margin:-60px 48px 0;height:66px}.tick .tl{padding:0 20px;font-size:15px}.tick .ti{padding:0 24px}.tick .tvl{font-size:15px}}
 .tick .tn small{font-size:12px;font-weight:600;opacity:.6;margin-left:4px}
+/* 주요 일정 국기 그림 */.flg{display:inline-block;width:21px;height:14px;border-radius:2px;vertical-align:-1px;margin-right:4px;box-shadow:0 0 0 1px rgba(0,0,0,.1)}

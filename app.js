@@ -4,7 +4,8 @@ var D = null, V = document.getElementById('view'), TOP = document.getElementById
 var CUR = '#/', PER = 1, I = {};
 var CHEV = '<svg class="ico" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg>';
 var FREQ = { D: '매일', M: '매월', E: '결정할 때 (연 8회)' };
-var FLAG = { kr: '🇰🇷', us: '🇺🇸', jp: '🇯🇵', eu: '🇪🇺' };
+/* 국기는 이모지로 쓰지 않는다: 윈도우 PC에서는 국기 대신 'US'·'KR' 글자로 나온다 (2026-12-24) */
+var FLAG = {}; [['kr', '한국'], ['us', '미국'], ['jp', '일본'], ['eu', '유럽']].forEach(function (x) { FLAG[x[0]] = '<img class="flg" src="i/flag_' + x[0] + '.svg" alt="' + x[1] + '" width="21" height="14">'; });
 var ETF = 'https://twokkons.com/';
 /* 화면에 내보내지 않는 칸 (나중에 다시 넣을 때 여기서 빼면 됨). 실제 값(live)이 아닌 지표도 숨김 */
 var OFF_G = { cmd: 1 };
