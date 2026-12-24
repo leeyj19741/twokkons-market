@@ -73,11 +73,10 @@
 @media(min-width:960px){.mgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 /* 2026-12-21 디자인 맞춤 (ETF 화면과 같게): 하얀 카드 그림자·둥글기 16, 지표 상자 흰 상자+그림자(운영자 선택 1번) */
-.blk{border-radius:16px;padding:20px 16px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.blk{border-radius:16px;padding:20px 16px}
 .mgrid{gap:12px}
 .mc{background:var(--card);border-radius:12px;padding:12px 12px 8px;gap:4px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
 .mc:active{transform:scale(.97)}
-.mr{box-shadow:0 4px 16px rgba(0,0,0,.08)}
 /* 홈 일정: 한 줄씩 (2026-12-22) */
 .wl{display:flex;align-items:center;gap:8px;width:100%;height:40px;font-size:15px;text-align:left;color:var(--ink)}
 .wl.f{border-top:1px solid var(--line)}.wl:first-child{border-top:0}
@@ -125,11 +124,11 @@
 @media(max-width:480px){.btg{letter-spacing:-.05em}.bnm b{gap:2px}}
 @media(max-width:959px){.btg{padding:1px 4px}.bnm small{font-size:12px}.brw{gap:4px}.brk{margin-right:4px}}
 @media(min-width:960px){a.brw:hover .bnm b{color:var(--tkd)}}
-/* PC 홈 두 칸 (2026-12-23): 1120px부터 일정|서학개미, 그보다 좁으면 위아래 */
+@media(min-width:960px) and (max-width:1119px){.h2l .wl .lv{width:auto;font-size:13px}.h2l .wl .lv small,.h2l .wl .lt{display:none!important}}
+/* PC 홈 두 칸 (2026-12-23): 960px부터. 배치는 ETF 사이트 news.css가 정함 */
 .wnx{display:none}
 @media(min-width:960px){.mgrid{gap:16px}}
-@media(min-width:960px) and (max-width:1119px){#view[data-v=home]>.wk.h2l.h2l,#view[data-v=home]>.bsec.h2r.h2r{grid-column:1/-1!important;margin-left:32px!important;margin-right:32px!important}}
-@media(min-width:1120px){
+@media(min-width:960px){
 .wnx{display:block}.wnx p{margin:16px 0 4px;font-size:13px;font-weight:700;color:var(--mut)}
 .h2l .wl{gap:8px;height:48px}.h2l .wl .ck,.h2l .wl .lf{display:none}.h2l .wl .ls{display:inline;margin-left:4px}.h2l .ln{flex:1 1 0}.h2l .ld{width:64px;font-size:13px}.h2l .lt{width:36px}
 .bsec .blist{flex:1;display:flex;flex-direction:column;justify-content:space-between}

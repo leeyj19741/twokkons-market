@@ -6,7 +6,7 @@
    LAYOUT: 모바일 앱 한 칼럼(최대 520px), 상단 바 + 하단 탭바. */
 /* 색 규칙 (2026-12-24 운영자 결정): 어두운 청록은 쓰지 않는다. 글씨·고른 것 = 검정(--tkd), 그래프·점·막대 = 밝은 민트(--tkl, 흰 바탕 글씨에는 쓰지 않음), 연한 바탕 = --tks, 홈 상자 = 회색 #f2f4f6 */
 /* 디자인 규칙 (2026-12-15): 글씨 12·13·15·17·20·24·32px(+맨 위 큰 제목 40·52), 둥글기 8·12·16px(+알약 999px), 간격(padding·margin·gap) 4·8·12·16·20·24·32px(+선 1·2px, 큰 값 40·48…). 새로 쓸 때도 이 값만 쓴다. 자세한 표: docs/design/디자인규칙_초안.md */
-:root{color-scheme:light;--bg:light-dark(#e8ebef,#0c0f11);--card:light-dark(#fff,#171b1e);--ink:light-dark(#191f28,#eef1f4);--sub:light-dark(#4e5968,#b6bfc8);--mut:light-dark(#4e5968,#7d8792);--line:light-dark(#eceef1,#262b30);--tk:#2fd8de;--mint:#5ce1e6;--ch:#18191b;--tkd:light-dark(#191f28,#5ce1e6);--tkl:light-dark(#1fc3ca,#5ce1e6);--tks:light-dark(#e3f9fa,rgba(92,225,230,.14));--hl:light-dark(#fff27a,#5a5212);--up:light-dark(#f04452,#ff6b75);--dn:light-dark(#3182f6,#6aa6ff);--c1:#009ad7;--c2:#1ab07b;--c3:#da1d98;--c4:#f47216;--c5:#b0302a}
+:root{color-scheme:light;--bg:light-dark(#f2f4f6,#0c0f11);--card:light-dark(#fff,#171b1e);--ink:light-dark(#191f28,#eef1f4);--sub:light-dark(#4e5968,#b6bfc8);--mut:light-dark(#4e5968,#7d8792);--line:light-dark(#eceef1,#262b30);--tk:#2fd8de;--mint:#5ce1e6;--ch:#18191b;--tkd:light-dark(#191f28,#5ce1e6);--tkl:light-dark(#1fc3ca,#5ce1e6);--tks:light-dark(#e3f9fa,rgba(92,225,230,.14));--hl:light-dark(#fff27a,#5a5212);--up:light-dark(#f04452,#ff6b75);--dn:light-dark(#3182f6,#6aa6ff);--c1:#009ad7;--c2:#1ab07b;--c3:#da1d98;--c4:#f47216;--c5:#b0302a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word}
@@ -81,7 +81,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--tk);outline-off
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 16px 0;background:var(--card);border-radius:16px;padding:16px 4px}
 .stats div{text-align:center;border-left:1px solid var(--line)}.stats div:first-child{border:0}
 .stats b{display:block;font-size:20px;font-weight:800}.stats span{font-size:13px;color:var(--mut)}
-.blk{margin:12px 16px 0;background:var(--card);border-radius:16px;padding:20px 16px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.blk{margin:12px 16px 0;background:var(--card);border-radius:16px;padding:20px 16px}
 .blk h2{font-size:20px;margin:0 0 4px;font-weight:750}
 .blk .lead{font-size:13px;color:var(--mut);margin:0 0 16px}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -148,7 +148,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--tk);outline-off
 .intro{margin:12px 16px 0;padding:16px 16px;border-radius:16px;background:var(--card);font-size:15px;line-height:1.7;color:var(--sub)}
 .intro .bk{margin-bottom:8px}
 .list{margin:12px 16px 0;display:grid;gap:8px}
-.op{display:flex;align-items:center;gap:16px;width:100%;background:var(--card);border-radius:16px;padding:16px;min-height:72px;transition:transform .12s;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.op{display:flex;align-items:center;gap:16px;width:100%;background:var(--card);border-radius:16px;padding:16px;min-height:72px;transition:transform .12s}
 .op:active{transform:scale(.985)}
 .op .oi{width:48px;height:48px;display:grid;place-items:center;flex:none}
 .op .oi img{width:48px;height:48px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.12))}
@@ -198,7 +198,7 @@ td:first-child small{display:block;color:var(--mut);font-size:13px;font-weight:5
 .kp div{background:var(--bg);border-radius:12px;padding:16px}
 .kp small{display:block;font-size:13px;color:var(--mut);margin-bottom:2px}
 .kp b{font-size:clamp(17px,5vw,21px);font-weight:800;white-space:nowrap}
-.card{margin:12px 16px 0;background:var(--card);border-radius:16px;padding:16px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.card{margin:12px 16px 0;background:var(--card);border-radius:16px;padding:16px}
 .card h3{font-size:17px;margin:0 0 12px;font-weight:750;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .card h3 small{font-size:13px;color:var(--mut);font-weight:600}
 .say{background:var(--tks)}.say h3{color:var(--tkd)}
@@ -542,7 +542,7 @@ html{overflow-x:hidden}
 
 /* PC용 넓은 표 (2026-12-23) */
 @media(min-width:960px){
-.ptb{background:var(--card);border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,.08);margin-top:12px;padding:4px 16px 8px}
+.ptb{background:var(--card);border-radius:16px;margin-top:12px;padding:4px 16px 8px}
 .srt .ptb{box-shadow:none;padding:0;margin:0;border-radius:0}
 .ptb table{font-size:15px;table-layout:auto}
 .ptb th,.ptb td{padding:12px 12px;text-align:right;white-space:nowrap;vertical-align:middle}
@@ -611,6 +611,29 @@ button.rrow:hover .nm>b{text-decoration:none}
 .sld>button[aria-pressed=true]{background:none!important;box-shadow:none!important}
 .sld>.thb{position:absolute;z-index:0;background:var(--card);border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 @media(prefers-reduced-motion:reduce){.tile,.gc,.plist button,.soon,.mc,.mr,.op,.tile img,.plist .ti img,.gc>svg,.soon .ti img,.more .ico,.rmore .ico{transition:none!important}}
+
+/* ===== 홈 정돈 (2026-12-24 운영자 확정, 세 사이트): 카드 그림자 없음, 카드 속 상자 없음(휴대폰 '바로 찾기'만 상자), 작은 설명 위·굵은 이름 아래. PC는 바로 찾기도 상자 없이, 같은 너비 두 칸씩 ===== */
+.plist{gap:0}.plist button{background:none;border-radius:12px;padding:12px 0;gap:16px;animation:none!important}
+.plist .tx{display:flex;flex-direction:column-reverse;gap:2px}.plist b{font-size:17px;font-weight:700;line-height:1.4}.plist .ch{background:none;padding:0;border:0}.plist small{margin:0}
+.go1{flex:none;display:grid;place-items:center;height:36px;padding:0 12px;border-radius:12px;background:var(--ink)}.soon .go1{color:var(--card);font-size:13px;font-weight:700}
+#view[data-v=home]>.blk>h2{margin-bottom:12px}
+@media(max-width:639px){.soon.on{gap:12px;padding:16px 12px}.soon.on b{white-space:nowrap}}
+.rch{display:block;font-size:12px;font-weight:700;line-height:1.2;color:var(--mut);white-space:nowrap;text-align:center;margin-top:4px}.rch.u{color:var(--up)}.rch.d{color:var(--dn)}.rkn{flex:none;display:grid;justify-items:center;min-width:28px}
+@media(min-width:960px){
+.on-hero~main .hero,.hero{padding-top:12px!important;padding-bottom:72px!important}.hero h1{font-size:40px;margin:4px 0 8px}.hero .s1{font-size:20px}.hero .s2{display:none}
+.hero .art{transform:scale(1.1);top:-12px}
+.hjump{display:none}
+.stats{padding:12px 8px}.stats button{display:flex;align-items:center;justify-content:center;gap:8px}.stats b{font-size:20px;order:2}.stats button span::after{display:none}
+#view[data-v=home] .tiles{grid-template-columns:minmax(0,1fr);gap:0;flex:1}
+#view[data-v=home] .tile{flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;min-height:0;padding:8px 0;background:none;animation:none!important}
+.tile .ti{width:48px;height:48px;flex:none}.tile>span:last-child,#view[data-v=home] .soon .t{display:flex;flex-direction:column-reverse;gap:2px;flex:1}.tile b{margin:0}
+.tile::after{content:"";width:8px;height:8px;border:solid var(--mut);border-width:1.5px 1.5px 0 0;transform:rotate(45deg);margin-right:8px;flex:none}
+#view[data-v=home] .soon.on{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:16px 0 0;animation:none!important}.soon.on b{font-size:17px}
+#view[data-v=home]>.blk:not(.h2r)>.plist{gap:24px}#view[data-v=home]>.blk:not(.h2r)>.plist button{padding:12px 0;gap:16px}
+#view[data-v=home]>.h2r>.plist{flex:1}
+#view[data-v=home] .rkh{margin-top:-8px}
+}
+@media(hover:hover) and (min-width:960px){.tile:hover,.plist button:hover,.soon.on:hover{transform:none;box-shadow:none}}
 
 /* 흐르는 지표 띠 (시장 전용) */
 .tick{position:relative;z-index:2;display:flex;align-items:stretch;margin:-52px 16px 0;height:60px;border-radius:16px;overflow:hidden;background:linear-gradient(90deg,#1e2f4f,#24406b 40%,#1a2a49);box-shadow:0 10px 30px rgba(0,30,60,.22);color:#fff}

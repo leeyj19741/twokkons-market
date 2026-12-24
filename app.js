@@ -187,7 +187,7 @@ function calLine(e, i, k, today) {
   var x = e.id && ind(e.id), on = x && x.live, tag = on ? 'button' : 'div';
   return '<' + tag + ' class="wl' + (i ? '' : ' f') + (e.rs ? ' done' : k < today ? ' past' : '') + (k === today ? ' on' : '') + '"' + (on ? ' data-go="#/i?id=' + x.id + '"' : '') + '><span class="ld num">' + (i ? '' : '<b>' + DOW[new Date(k + 'T00:00').getDay()] + '</b> ' + md(new Date(k + 'T00:00'))) + '</span><span class="lt num">' + esc(e.tm || '') + '</span><span class="ln">' + (FLAG[e.c] || '') + ' <span class="ls">' + esc(calShort(e.t)) + '</span><span class="lf">' + esc(e.t) + '</span></span><em class="ck ' + e.k + '">' + CATN[e.k] + '</em><span class="lv">' + calVal(e) + '</span><span class="imp" aria-label="중요도 ' + e.imp + '">' + '●●●'.slice(0, e.imp) + '<i>' + '●●●'.slice(e.imp) + '</i></span><span class="lc">' + (on ? CHEV : '') + '</span></' + tag + '>';
 }
-/* PC 홈: 일정이 적은 주에는 그 뒤 일정을 이어서 모두 6줄까지 (화면 폭 1120px부터 보임, 2026-12-23) */
+/* PC 홈: 일정이 적은 주에는 그 뒤 일정을 이어서 모두 6줄까지 (화면 폭 960px부터 보임) */
 function calNext(fri, today) {
   var end = ymd(fri), mon = new Date(fri), prev = '', h = ''; mon.setDate(mon.getDate() - 4);
   var n = D.cal.filter(function (e) { return e.ymd >= ymd(mon) && e.ymd <= end; }).length; if (n > 4) return '';
@@ -223,15 +223,15 @@ function ticker() {
 function home() {
   WK = 0;
   var g = function (id) { return D.ind.filter(function (x) { return x.g === id; }); };
-  var sec = function (gr, extra) {
-    return '<section class="blk"><div class="bh"><h2>' + esc(gr.name) + '</h2><button class="more" data-go="#/g?id=' + gr.id + '">전체 보기 ' + (g(gr.id).length > 4 ? '<span class="num">' + g(gr.id).length + '</span> ' : '') + CHEV + '</button></div><div class="mgrid">' + g(gr.id).slice(0, 4).map(mcard).join('') + (extra || '') + '</div></section>';
+  var sec = function (gr, i, extra) {
+    return '<section class="blk gs' + i + '"><div class="bh"><h2>' + esc(gr.name) + '</h2><button class="more" data-go="#/g?id=' + gr.id + '">전체 보기 ' + (g(gr.id).length > 4 ? '<span class="num">' + g(gr.id).length + '</span> ' : '') + CHEV + '</button></div><div class="mgrid">' + g(gr.id).slice(0, 4).map(mcard).join('') + (extra || '') + '</div></section>';
   };
   render('<section class="hero"><div class="art" aria-hidden="true"><img class="a1" src="i/chart.png" alt=""><img class="a2" src="i/globe.png" alt=""><img class="a3" src="i/fx.png" alt=""><img class="a4" src="i/sparkles_big.png" alt=""></div>' +
     '<h1>시장 한눈에 보기</h1><p class="s1">투자 전에 <span class="mt">꼭 확인하세요</span></p><p class="s2">주가·금리·환율과 주요 일정을 매일 정리해요</p></section>' +
     ticker() +
     '<p class="asof">기준일 ' + esc(D.asof) + ' · 하루 두 번 업데이트</p>' +
     '<section class="blk wk h2l"><div class="bh"><h2>다가오는 주요 일정</h2><button class="more" data-go="#/cal">전체 보기 ' + CHEV + '</button></div><div id="wkv"></div></section>' + buySec() +
-    D.groups.map(function (gr) { return sec(gr); }).join('') +
+    D.groups.map(function (gr, i) { return sec(gr, i); }).join('') +
     footer(), 'home', 'home', true);
   week(0);
 }
