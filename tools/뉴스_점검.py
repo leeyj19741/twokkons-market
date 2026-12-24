@@ -19,4 +19,8 @@ for k in ('etf', 'bank', 'market'):
         if n > 9: e('%d일 전 소식(오래됨)' % n)
         if len(x['t']) > 40: e('제목이 40자를 넘음')
     if not any(re.search('정책|규제', x['c']) for x in D.get(k, [])): bad.append('%s: 정책·규제 소식이 없음' % k)
+for x in D.get('video', []):
+    if set(x) != set(('id', 't', 'o', 'd', 'k')) or not all(x.values()) or x['k'] not in D or not re.fullmatch(r'[\w-]{11}', x['id']): bad.append('영상 | %s: 빈 칸이나 틀린 값이 있음' % x.get('t'))
+    elif x['id'] in seen: bad.append('영상 | %s: 두 번 들어 있음' % x['t'])
+    seen[x.get('id')] = 'video'
 print('\n'.join(bad) or '이상 없음: ' + ', '.join('%s %d개' % (k, len(v)) for k, v in D.items())); sys.exit(bool(bad))
