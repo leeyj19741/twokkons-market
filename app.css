@@ -78,7 +78,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--tk);outline-off
 @media(max-width:520px){.hero .art{opacity:.55;right:-30px}.hero h1,.hero p{max-width:100%}}
 .hsrch{position:relative;margin:-52px 16px 0;z-index:2;display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:0 16px;height:56px;box-shadow:0 10px 30px rgba(0,60,70,.14);width:calc(100% - 32px);color:var(--mut);font-size:17px}
 .hsrch .ico{color:var(--tkd)}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 16px 0;background:var(--card);border-radius:16px;padding:16px 4px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 16px 0;background:var(--card);border-radius:16px;padding:16px 4px}
 .stats div{text-align:center;border-left:1px solid var(--line)}.stats div:first-child{border:0}
 .stats b{display:block;font-size:20px;font-weight:800}.stats span{font-size:13px;color:var(--mut)}
 .blk{margin:12px 16px 0;background:var(--card);border-radius:16px;padding:20px 16px}
@@ -623,7 +623,8 @@ button.rrow:hover .nm>b{text-decoration:none}
 .on-hero~main .hero,.hero{padding-top:12px!important;padding-bottom:72px!important}.hero h1{font-size:40px;margin:4px 0 8px}.hero .s1{font-size:20px}.hero .s2{display:none}
 .hero .art{transform:scale(1.1);top:-12px}
 .hjump{display:none}
-.stats{padding:12px 8px}.stats button{display:flex;align-items:center;justify-content:center;gap:8px}.stats b{font-size:20px;order:2}.stats button span::after{display:none}
+/* 숫자 줄: 휴대폰은 바로 찾기 아래, PC는 검색 바로 아래 */#view[data-v=home]>:is(.hero,.hsrch,.hjump,.stats){order:-1}
+.stats{margin-top:16px;padding:12px 8px}.stats button{display:flex;align-items:center;justify-content:center;gap:8px}.stats b{font-size:20px;order:2}.stats button span::after{display:none}
 #view[data-v=home] .tiles{grid-template-columns:minmax(0,1fr);gap:0;flex:1}
 #view[data-v=home] .tile{flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;min-height:0;padding:8px 0;background:none;animation:none!important}
 .tile .ti{width:48px;height:48px;flex:none}.tile>span:last-child,#view[data-v=home] .soon .t{display:flex;flex-direction:column-reverse;gap:2px;flex:1}.tile b{margin:0}
