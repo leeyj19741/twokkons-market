@@ -732,15 +732,18 @@ button.rrow:hover .nm>b{text-decoration:none}
 @media(min-width:640px){.obk,.omk{isolation:isolate}.obk .b,.omk .b,.obk .b~svg,.omk .b~svg,.obk .m,.omk .m{z-index:1}}
 @media(min-width:960px){.omk{transform:scale(.94);transform-origin:top right;top:-1px}}
 @media(min-width:640px) and (max-width:719px){.obk,.omk{transform:scale(.8);right:12px}}
+/* 궤도선 가운데 = 그림 묶음(앞 그림+큰 그림)의 가운데. 선과 동전만 함께 옮긴다 */
+.ob svg{transform:translateX(-12px)}.ob .c2{left:10px}.ob .c3{left:394px}
+.obk svg,.omk svg{transform:translateX(-22px)}.obk .c1{left:323px}.omk .c1{left:324px}.obk .c2,.omk .c2{left:62px}
 /* 휴대폰: 세 탭이 같은 틀 (제목 두 줄 왼쪽, 그림은 오른쪽 같은 자리·같은 크기, 작은 설명 줄은 숨김) */
 .hbr{display:none}
 @media(max-width:639px){
 .hbr{display:inline}
 .hero h1{font-size:clamp(32px,9vw,38px)!important;margin:16px 0 12px;white-space:nowrap}.hero .s2{display:none}
 .ob{top:70px;right:-52px;transform:scale(.7);transform-origin:top right}.obk,.omk{top:76px}
-.ob svg{transform:translateX(-5px) scaleX(.56);transform-origin:230px 66px}.obk svg,.omk svg{transform:translateX(-13px) scaleX(.62);transform-origin:240px 62px}
+.ob svg{transform:translateX(-5px) scaleX(.56);transform-origin:230px 66px}.obk svg,.omk svg{transform:translateX(-20px) scaleX(.62);transform-origin:240px 62px}
 .ob .m{width:98px;left:121px;top:38px}.obk .m{width:84px;left:128px;top:38px}.omk .m{width:70px;left:128px;top:51px}
-.ob .c1{width:44px;left:314px;top:8px}.obk .c1{width:42px;left:310px;top:6px}.omk .c1{width:48px;left:308px;top:3px}
+.ob .c1{width:44px;left:314px;top:8px}.obk .c1{width:42px;left:305px;top:6px}.omk .c1{width:44px;left:306px;top:3px}
 .ob .c2,.ob .c3{display:none}.ob .s{left:126px;top:-4px}}
 @media(max-width:374px){.ob{transform:scale(.66);right:-50px}}
 @media(min-width:480px) and (max-width:639px){.ob,.obk,.omk{transform:scale(.8);right:-30px;top:66px}}
