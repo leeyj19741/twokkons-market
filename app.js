@@ -15,12 +15,13 @@ function fmt(v, d) { return Number(v).toLocaleString('ko-KR', { minimumFractionD
 function unitTxt(x, v) { return x.u === '%' ? fmt(v, x.d) + '%' : x.u === 'pt' ? fmt(v, x.d) : fmt(v, x.d) + x.u; }
 /* 오름·내림 색(빨강·파랑)은 주가지수에만. 금리·환율·VIX·물가 등은 그래프 선은 청록, 변화 숫자는 진한 회색 + ▲▼ (운영자 결정 2026-12-22: 오른다고 좋은 지표가 아님) */
 function isPx(x) { return (x.g === 'mkt' && x.id !== 'vix') || x.id === 'sox' || x.id === 'krsemi'; }
-function updn(x) { var df = x.v - x.p; return Math.abs(df) < 1e-9 ? 'eq' : !isPx(x) ? 'nt' : df > 0 ? 'up' : 'dn'; }
+/* 변화 없음은 'nochg'. 'eq'는 공용 app.css의 ETF 비교 상자(.eq) 이름이라 쓰지 않는다. 변화가 없으면 글자도 띄우지 않는다 (운영자 결정 2026-12-24) */
+function updn(x) { var df = x.v - x.p; return Math.abs(df) < 1e-9 ? 'nochg' : !isPx(x) ? 'nt' : df > 0 ? 'up' : 'dn'; }
 function chg(x) {
   var df = x.v - x.p, cls = updn(x), ar = df > 1e-9 ? '▲' : df < -1e-9 ? '▼' : '';
-  var t = x.u === '%' ? (Math.abs(df) < 1e-9 ? '변동 없음' : ar + ' ' + fmt(Math.abs(df), x.d) + '%p')
+  var t = x.u === '%' ? ar + ' ' + fmt(Math.abs(df), x.d) + '%p'
     : ar + ' ' + fmt(Math.abs(df), x.d) + (x.u === 'pt' ? '' : x.u) + ' (' + (df >= 0 ? '+' : '-') + fmt(Math.abs(df / x.p * 100), 2) + '%)';
-  if (x.u !== '%' && Math.abs(df) < 1e-9) t = '변동 없음';
+  if (Math.abs(df) < 1e-9) t = '';
   return { cls: cls, t: t };
 }
 function prevLbl(x) { return x.f === 'D' ? '전일 대비' : x.f === 'M' ? '전월 대비' : '직전 대비'; }
@@ -157,11 +158,11 @@ function footer() {
 }
 function mcard(x) {
   var c = chg(x);
-  return '<button class="mc" data-go="#/i?id=' + x.id + '"><span class="mn">' + esc(x.n) + '</span><b class="mv num">' + unitTxt(x, x.v) + '</b><span class="mch num ' + c.cls + '">' + c.t + '</span>' + spark(x) + '</button>';
+  return '<button class="mc" data-go="#/i?id=' + x.id + '"><span class="mn">' + esc(x.n) + '</span><b class="mv num">' + unitTxt(x, x.v) + '</b><span class="mch num ' + c.cls + '">' + (c.t || '&nbsp;') + '</span>' + spark(x) + '</button>';
 }
 function mrow(x) {
   var c = chg(x);
-  return '<button class="mr" data-go="#/i?id=' + x.id + '"><span class="t"><b>' + esc(x.n) + '</b>' + (x.intro ? '<small>' + esc(x.intro) + '</small>' : '') + '</span>' + spark(x) + '<span class="r num"><b>' + (x.id === 'spread' ? (x.v > 0 ? '+' : x.v < 0 ? '-' : '') + fmt(Math.abs(x.v), 2) + '%p' : unitTxt(x, x.v)) + '</b><small class="' + c.cls + '">' + c.t + '</small></span></button>';
+  return '<button class="mr" data-go="#/i?id=' + x.id + '"><span class="t"><b>' + esc(x.n) + '</b>' + (x.intro ? '<small>' + esc(x.intro) + '</small>' : '') + '</span>' + spark(x) + '<span class="r num"><b>' + (x.id === 'spread' ? (x.v > 0 ? '+' : x.v < 0 ? '-' : '') + fmt(Math.abs(x.v), 2) + '%p' : unitTxt(x, x.v)) + '</b>' + (c.t ? '<small class="' + c.cls + '">' + c.t + '</small>' : '') + '</span></button>';
 }
 var CATN = { rate: '금리 결정', eco: '경제 지표', earn: '기업 실적' };
 /* 일정과 관련된 지표 화면이 있으면 '지표 보기' (data.json cal의 id) */
@@ -214,8 +215,8 @@ function ticker() {
   if (!xs.length) return '';
   var it = xs.map(function (x) {
     var df = x.v - x.p, cls = updn(x), ar = df > 1e-9 ? '▲ ' : df < -1e-9 ? '▼ ' : '';
-    var t = Math.abs(df) < 1e-9 ? '변동 없음' : x.u === '%' ? ar + fmt(Math.abs(df), x.d) + '%p' : ar + fmt(Math.abs(df / x.p * 100), 2) + '%';
-    return '<button class="ti" data-go="#/i?id=' + x.id + '"><span class="tn">' + esc(x.n) + (/\d{2}\.\d{2}$/.test(x.dt || '') ? ' <small>' + x.dt.slice(-5) + '</small>' : '') + '</span><span class="tvl num">' + unitTxt(x, x.v) + ' <em class="' + cls + '">' + t + '</em></span></button>';
+    var t = Math.abs(df) < 1e-9 ? '' : x.u === '%' ? ar + fmt(Math.abs(df), x.d) + '%p' : ar + fmt(Math.abs(df / x.p * 100), 2) + '%';
+    return '<button class="ti" data-go="#/i?id=' + x.id + '"><span class="tn">' + esc(x.n) + (/\d{2}\.\d{2}$/.test(x.dt || '') ? ' <small>' + x.dt.slice(-5) + '</small>' : '') + '</span><span class="tvl num">' + unitTxt(x, x.v) + (t ? ' <em class="' + cls + '">' + t + '</em>' : '') + '</span></button>';
   }).join('');
   /* 지표마다 기준일이 달라서(미국은 하루 늦음, 기준금리는 바뀐 날) 날짜는 칸마다 따로 표시 */
   return '<div class="tick" role="region" aria-label="주요 지표"><div class="tl"><i aria-hidden="true"></i>주요 지표</div>' +
@@ -249,7 +250,7 @@ function detail(id) {
   var val = id === 'spread' ? (x.v > 0 ? '+' : x.v < 0 ? '-' : '') + fmt(Math.abs(x.v), 2) + '%p' : unitTxt(x, x.v);
   render('<div class="dhero"><div class="tags"><span class="tg" style="--c:var(--tkd)">' + esc(gr.name) + '</span><span class="tg">' + FREQ[x.f] + ' 발표</span></div><h2>' + esc(x.n) + '</h2>' +
     '<div class="cd">' + esc(x.note ? x.note + ' · ' : '') + '기준일 ' + esc(x.dt) + '</div>' +
-    '<div class="big"><b class="num">' + val + '</b><span class="num ' + c.cls + '">' + prevLbl(x) + ' ' + c.t + '</span></div>' +
+    '<div class="big"><b class="num">' + val + '</b>' + (c.t ? '<span class="num ' + c.cls + '">' + prevLbl(x) + ' ' + c.t + '</span>' : '') + '</div>' +
     '<div class="seg pseg">' + [1, 5, 10].map(function (y) { return '<button data-per="' + y + '" aria-pressed="' + (y === PER) + '">' + y + '년</button>'; }).join('') + '</div>' + chart(x, PER) + '</div>' +
     '<div class="card"><h3>기본 정보</h3><dl class="dl num"><dt>최근 값</dt><dd>' + val + '</dd><dt>이전 값</dt><dd>' + (id === 'spread' ? (x.p > 0 ? '+' : x.p < 0 ? '-' : '') + fmt(Math.abs(x.p), 2) + '%p' : unitTxt(x, x.p)) + '</dd><dt>기준일</dt><dd>' + esc(x.dt) + '</dd><dt>발표 주기</dt><dd>' + FREQ[x.f] + '</dd></dl></div>' +
     (rel ? '<div class="card"><h3>함께 보면 좋아요</h3><div class="rls">' + rel + '</div></div>' : '') + footer(), 'det', x.g);
