@@ -717,15 +717,14 @@ button.rrow:hover .nm>b{text-decoration:none}
    모든 크기가 em이라 .ob의 font-size만 바꾸면 궤도·그림·동전이 함께 커지고 작아진다. 층: 빛 → 뒤쪽 궤도+작은 행성 → 별 → 큰 그림 → 앞쪽 궤도 → 앞 그림 → 동전 */
 .ob{position:absolute;pointer-events:none;isolation:isolate;width:3.84em;height:1.74em;font-size:min(84px,calc((100vw - 424px)/3.84));right:max(24px,calc(50vw - var(--mw)/2 + 24px));top:calc(85px - .9em);animation:obf 8s ease-in-out infinite}
 .ob img,.ob svg{position:absolute}.ob svg{inset:0;width:100%;height:100%;overflow:visible}.ob path{fill:none;stroke-linecap:round}
-.ob .obg{position:absolute;left:.6em;top:-.35em;width:2.9em;height:2.4em;border-radius:50%;background:radial-gradient(closest-side,rgba(92,225,230,.42),transparent)}
+.ob .obg{position:absolute;left:.6em;top:-.35em;width:2.9em;height:2.4em;border-radius:50%;background:radial-gradient(closest-side,rgba(92,225,230,.3),transparent)}
 .ob .b{filter:drop-shadow(0 .08em .1em rgba(0,0,0,.45))}.ob .m{filter:drop-shadow(0 .04em .06em rgba(0,0,0,.4))}
-.ob .c1{width:0.54em;left:2.910em;top:0.120em;filter:drop-shadow(0 .05em .07em rgba(0,0,0,.45))}.ob .s{width:0.36em;left:0.820em;top:0.148em;animation:obs 5s ease-in-out infinite}
-.obe .b{width:1.53em;left:1.323em;top:0.080em}.obe .m{width:1.08em;left:0.840em;top:0.454em}.obk .b{width:1.50em;left:1.346em;top:0.070em}.obk .m{width:0.84em;left:0.840em;top:0.702em}.omk .b{width:1.53em;left:1.323em;top:0.080em}.omk .m{width:0.82em;left:0.840em;top:0.782em}
-.ob .obc{stroke:#eaffff;stroke-width:3;stroke-dasharray:26 700;stroke-dashoffset:30;opacity:0}
-@keyframes obf{50%{transform:translateY(-3px)}}@keyframes obs{50%{opacity:.55}}@keyframes obc{0%{stroke-dashoffset:26;opacity:0}6%{opacity:.95}30%{opacity:.95}38%,100%{stroke-dashoffset:-400;opacity:0}}
-@media(min-width:960px){.on-hero~main .hero,.hero{padding-top:26px!important;padding-bottom:88px!important}.ob{top:4px}.omk{top:1px}.ob .obc{animation:obc 9s 1.5s ease-in-out infinite}}
+.ob .c1{width:0.54em;left:2.910em;top:0.131em;filter:drop-shadow(0 .05em .07em rgba(0,0,0,.45))}.ob .s{width:0.30em;left:0.870em;top:0.198em}
+.obe .b{width:1.52em;left:1.326em;top:0.080em}.obe .m{width:1.08em;left:0.840em;top:0.503em}.obk .b{width:1.49em;left:1.363em;top:0.070em}.obk .m{width:0.80em;left:0.840em;top:0.644em}.omk .b{width:1.52em;left:1.326em;top:0.080em}.omk .m{width:0.82em;left:0.840em;top:0.780em}
+@keyframes obf{50%{transform:translateY(-3px)}}
+@media(min-width:960px){.on-hero~main .hero,.hero{padding-top:26px!important;padding-bottom:88px!important}.ob{top:4px}.omk{top:1px}}
 /* 휴대폰: 제목 두 줄 왼쪽, 그림은 오른쪽 (세 탭 같은 자리·같은 크기, 궤도 끝까지 화면 안에). 작은 설명 줄은 숨김 */
 .hbr{display:none}
 @media(max-width:639px){.hbr{display:inline}.hero h1{font-size:clamp(28px,9vw,38px)!important;margin:16px 0 12px;white-space:nowrap}.hero .s2{display:none}
 .ob{font-size:min(13.9vw,66px);right:max(0px,calc((100vw - 460px)*.3));top:76px}}
-@media(prefers-reduced-motion:reduce){.ob,.ob .s,.ob .obc{animation:none}}
+@media(prefers-reduced-motion:reduce){.ob{animation:none}}
