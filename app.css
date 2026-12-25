@@ -713,39 +713,21 @@ button.rrow:hover .nm>b{text-decoration:none}
 @media (min-width:960px){.tick{margin:-60px 48px 0;height:66px}.tick .tl{padding:0 20px;font-size:15px}.tick .ti{padding:0 24px}.tick .tvl{font-size:15px}}
 .tick .tn small{font-size:12px;font-weight:600;opacity:.6;margin-left:4px}
 /* 주요 일정 국기 그림 */.flg{display:inline-block;width:21px;height:14px;border-radius:2px;vertical-align:-1px;margin-right:4px;box-shadow:0 0 0 1px rgba(0,0,0,.1)}
-/* ===== 세 탭 홈 배너 그림: 궤도 + 큰 그림 하나 (ETF .ob, 예적금·대출 .ob.obk, 시장 .ob.omk). 시장 app.css에도 똑같이 둔다 ===== */
-.ob{position:absolute;pointer-events:none;width:440px;height:200px;right:max(16px,calc(50vw - var(--mw)/2 + 24px));top:0}
-.ob img{position:absolute}.ob svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.ob .gl{position:absolute;left:130px;top:-20px;width:240px;height:200px;border-radius:50%;background:radial-gradient(closest-side,rgba(92,225,230,.42),transparent)}
-.ob .b{width:148px;left:176px;top:-4px;transform:rotate(-7deg);filter:drop-shadow(0 0 22px rgba(92,225,230,.35)) drop-shadow(0 14px 16px rgba(0,0,0,.5))}
-.ob .m{width:112px;left:107px;top:32px;transform:scaleX(-1);filter:drop-shadow(0 4px 5px rgba(0,0,0,.28));animation:obf 4s ease-in-out infinite}
-.ob .c1{width:60px;left:334px;top:10px;transform:rotate(14deg);filter:drop-shadow(0 8px 10px rgba(0,0,0,.5));animation:obf 5s ease-in-out infinite}
-.ob .c2{width:24px;left:22px;top:78px;transform:rotate(-22deg);filter:blur(1px) brightness(.8)}.ob .c3{width:17px;left:406px;top:44px;filter:blur(1.4px) brightness(.65)}.ob .s{width:34px;left:98px;top:0}
-@keyframes obf{50%{translate:0 -6px}}
-@media(max-width:959px){.ob .b{top:-7px}}
-@media(min-width:640px) and (max-width:959px){.ob{top:16px;transform:scale(.88);transform-origin:top right}}
-@media(min-width:640px) and (max-width:719px){.ob{right:-8px;transform:scale(.76);top:24px}.ob .c2{display:none}}
-.obk .b{width:142px;left:175.0px;top:-13.2px;transform:rotate(-5deg)}.omk .b{width:132px;left:180.0px;top:-6.0px;transform:rotate(-7deg)}
-.obk .m{width:86px;left:113.8px;top:37.0px;transform:rotate(-6deg)}.omk .m{width:70px;left:125.0px;top:51.0px;transform:none}
-.obk .c1{width:44px;left:344.7px;top:-1.7px}.omk .c1{width:42px;left:345.7px;top:-0.7px;transform:rotate(8deg)}
-.obk .c2{width:20px;left:84.3px;top:60.8px}.omk .c2{width:20px;left:84.3px;top:60.8px}.obk .c3,.omk .c3{display:none}.obk .s,.omk .s{left:132px;top:-2px}
-@media(min-width:640px){.obk,.omk{isolation:isolate}.obk .b,.omk .b,.obk .b~svg,.omk .b~svg,.obk .m,.omk .m{z-index:1}}
-@media(min-width:960px){.omk{transform:scale(.94);transform-origin:top right;top:-1px}}
-@media(min-width:640px) and (max-width:719px){.obk,.omk{transform:scale(.8);right:12px}}
-/* 궤도선 가운데 = 그림 묶음(앞 그림+큰 그림)의 가운데. 동전 자리는 타원 위 점을 계산한 값이라 선과 함께 고친다 */
-.ob svg{transform:translateX(-12px)}.ob .c1{width:56px;left:335.9px;top:-1.9px;animation-name:obc}.ob .c2{width:28px;left:19.1px;top:65.6px}.ob .c3{width:18px;left:403.4px;top:38.8px}
-.obk svg,.omk svg{transform:translateX(-22px)}.obk .c1,.omk .c1{width:54px;left:319.1px;top:-2.2px}.obk .c2,.omk .c2{width:26px;left:59.1px;top:52.8px}
-@keyframes obc{50%{translate:0 3px}}
-/* 휴대폰: 세 탭이 같은 틀 (제목 두 줄 왼쪽, 그림은 오른쪽 같은 자리·같은 크기, 작은 설명 줄은 숨김) */
+/* ===== 세 탭 홈 배너 그림 (2026-12-25, 받은 시안의 구도). 만드는 도구 docs/design/배너_다른탭_시험/scene.py, 시장 app.css에도 똑같이 둔다 =====
+   모든 크기가 em이라 .ob의 font-size만 바꾸면 궤도·그림·동전이 함께 커지고 작아진다. 층: 빛 → 뒤쪽 궤도+작은 행성 → 별 → 큰 그림 → 앞쪽 궤도 → 앞 그림 → 동전 */
+.ob{position:absolute;pointer-events:none;isolation:isolate;width:3.8em;height:1.74em;font-size:min(84px,calc((100vw - 424px)/3.8));right:max(24px,calc(50vw - var(--mw)/2 + 24px));top:calc(85px - .9em);animation:obf 8s ease-in-out infinite}
+.ob img,.ob svg{position:absolute}.ob svg{inset:0;width:100%;height:100%;overflow:visible}.ob path{fill:none;stroke:#5ce1e6;stroke-width:2;vector-effect:non-scaling-stroke}
+.ob .obl1 path{stroke-opacity:.4}.ob .obl2 path{stroke-opacity:.9}
+.ob .obg{position:absolute;left:.75em;top:-.3em;width:2.7em;height:2.3em;border-radius:50%;background:radial-gradient(closest-side,rgba(92,225,230,.4),transparent)}
+.ob .b{filter:drop-shadow(0 .1em .12em rgba(0,0,0,.45))}.ob .m{filter:drop-shadow(0 .04em .05em rgba(0,0,0,.3))}
+.ob .c1{width:0.60em;left:2.823em;top:0.121em;transform:rotate(10deg);filter:drop-shadow(0 .05em .07em rgba(0,0,0,.45))}.ob .s{width:0.36em;left:0.690em;top:0.120em;animation:obs 5s ease-in-out infinite}
+.obe .b{width:1.56em;left:1.310em;top:0.060em;transform:rotate(-7deg)}.obe .m{width:1.18em;left:0.550em;top:0.490em;transform:scaleX(-1)}
+.obk .b{width:1.72em;left:1.230em;top:-0.078em;transform:rotate(-2deg)}.obk .m{width:1.02em;left:0.690em;top:0.660em;transform:rotate(-4deg)}
+.omk .b{width:1.50em;left:1.370em;top:0.110em;transform:rotate(-7deg)}.omk .m{width:0.90em;left:0.670em;top:0.690em}
+@keyframes obf{50%{transform:translateY(-3px)}}@keyframes obs{50%{opacity:.55}}
+@media(min-width:960px){.on-hero~main .hero,.hero{padding-top:26px!important;padding-bottom:88px!important}.ob{top:4px}.omk{top:1px}}
+/* 휴대폰: 제목 두 줄 왼쪽, 그림은 오른쪽 (세 탭 같은 자리·같은 크기, 궤도 끝까지 화면 안에). 작은 설명 줄은 숨김 */
 .hbr{display:none}
-@media(max-width:639px){
-.hbr{display:inline}
-.hero h1{font-size:clamp(32px,9vw,38px)!important;margin:16px 0 12px;white-space:nowrap}.hero .s2{display:none}
-.ob{top:70px;right:-52px;transform:scale(.7);transform-origin:top right}.obk,.omk{top:76px}
-.ob svg{transform:translateX(2px) scaleX(.66);transform-origin:230px 66px}.obk svg,.omk svg{transform:translateX(-8px) scaleX(.755);transform-origin:240px 62px}
-.ob .m{width:98px;left:121px;top:38px}.obk .m{width:84px;left:128px;top:38px}.omk .m{width:70px;left:128px;top:51px}
-.ob .c1{width:52px;left:309.0px;top:0.3px}.obk .c1,.omk .c1{width:52px;left:308.8px;top:-0.9px}
-.ob .c2,.ob .c3{display:none}.ob .s{left:126px;top:-4px}}
-@media(max-width:374px){.ob{transform:scale(.66);right:-50px}}
-@media(min-width:480px) and (max-width:639px){.ob,.obk,.omk{transform:scale(.8);right:-30px;top:66px}}
-@media(prefers-reduced-motion:reduce){.ob img{animation:none}}
+@media(max-width:639px){.hbr{display:inline}.hero h1{font-size:clamp(28px,9vw,38px)!important;margin:16px 0 12px;white-space:nowrap}.hero .s2{display:none}
+.ob{font-size:min(13.9vw,66px);right:max(0px,calc((100vw - 460px)*.3));top:76px}}
+@media(prefers-reduced-motion:reduce){.ob,.ob .s{animation:none}}
