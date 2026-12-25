@@ -713,3 +713,15 @@ button.rrow:hover .nm>b{text-decoration:none}
 @media (min-width:960px){.tick{margin:-60px 48px 0;height:66px}.tick .tl{padding:0 20px;font-size:15px}.tick .ti{padding:0 24px}.tick .tvl{font-size:15px}}
 .tick .tn small{font-size:12px;font-weight:600;opacity:.6;margin-left:4px}
 /* 주요 일정 국기 그림 */.flg{display:inline-block;width:21px;height:14px;border-radius:2px;vertical-align:-1px;margin-right:4px;box-shadow:0 0 0 1px rgba(0,0,0,.1)}
+
+/* ===== 첫 화면 배너 (2026-12-25 운영자 확정): 짙은 남색 우주 배경, 그림 네 조각이 따로 움직임. ETF app.css와 시장 app.css에 똑같이 둔다. 별은 fx.js ===== */
+.hero{background:linear-gradient(var(--ch),rgba(24,25,27,0) 42%),radial-gradient(46% 90% at 80% 36%,rgba(52,104,190,.34),transparent 72%),radial-gradient(60% 95% at 40% 112%,rgba(36,78,150,.26),transparent 70%),linear-gradient(var(--ch),#0b1322 46%,#070c17)}
+.hero .art::before{border:0;box-shadow:none;background:radial-gradient(closest-side,rgba(120,170,255,.2),transparent);transform:scale(1.5)}
+.hero .art img{filter:none}
+@media(min-width:960px){.on-hero~main .hero,.hero{padding-top:26px!important;padding-bottom:88px!important}.hero .art{transform:scale(.88);top:-8px}}
+/* 그림 네 조각이 저마다 움직임: 큰 그림·앞 그림은 위아래로, 동전은 살짝 까딱이며, 별은 반짝 */
+.hero .art .a1{left:32px;top:16px;width:156px}.hero .art .a2{left:-4px;top:68px;width:124px;transform:none}.hero .art .a2.usd{left:-3px;top:78px;width:104px}.hero .art .a3{left:134px;top:4px;width:66px;transform:none}.hero .art .a4{left:2px;top:14px;width:56px}
+.hero .art img{right:auto;max-width:none}
+@keyframes fl2{50%{transform:translateY(-8px) rotate(-3deg)}}@keyframes cn{0%,100%{transform:rotate(-8deg)}50%{transform:translateY(-5px) rotate(10deg)}}
+.hero .art .a1{animation:fl1 5s ease-in-out infinite}.hero .art .a2{animation:fl2 4s ease-in-out infinite}.hero .art .a3{animation:cn 3.4s ease-in-out infinite}
+@media(min-width:640px){.hero .art{right:max(32px,calc(50vw - var(--mw)/2 + 60px))}}

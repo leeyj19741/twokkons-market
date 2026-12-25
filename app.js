@@ -228,7 +228,7 @@ function home() {
   var sec = function (gr, i, extra) {
     return '<section class="blk gs' + i + '"><div class="bh"><h2>' + esc(gr.name) + '</h2><button class="more" data-go="#/g?id=' + gr.id + '">전체 보기 ' + (g(gr.id).length > 4 ? '<span class="num">' + g(gr.id).length + '</span> ' : '') + CHEV + '</button></div><div class="mgrid">' + g(gr.id).slice(0, 4).map(mcard).join('') + (extra || '') + '</div></section>';
   };
-  render('<section class="hero"><div class="art" aria-hidden="true"><img class="a1" src="i/chart.png" alt=""><img class="a2" src="i/globe.png" alt=""><img class="a3" src="i/fx.png" alt=""><img class="a4" src="i/sparkles_big.png" alt=""></div>' +
+  render('<section class="hero"><div class="art" aria-hidden="true"><img class="a1" src="i/h4_candle.webp" alt=""><img class="a2 usd" src="i/h4_coin_usd.webp" alt=""><img class="a3" src="i/h4_coin_won.webp" alt=""><img class="a4" src="i/h4_star.webp" alt=""></div>' +
     '<h1>시장 한눈에 보기</h1><p class="s1">투자 전에 <span class="mt">꼭 확인하세요</span></p><p class="s2">주가·금리·환율과 주요 일정을 매일 정리해요</p></section>' +
     ticker() +
     '<p class="asof">기준일 ' + esc(D.asof) + ' · 하루 두 번 업데이트</p>' +
