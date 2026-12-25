@@ -6,7 +6,7 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = json.load(open(R + '/news.json', encoding='utf-8')); bad, seen = [], {}
 today = dt.date.today()
 for k in ('etf', 'bank', 'market'):
-    if not 3 <= len(D.get(k, [])) <= 6: bad.append('%s: 뉴스는 3~6개여야 함' % k)
+    if not 3 <= len(D.get(k, [])) <= 12: bad.append('%s: 뉴스는 3~12개여야 함' % k)
     for x in D.get(k, []):
         e = lambda m: bad.append('%s | %s: %s' % (k, x.get('t'), m))
         if set(x) != set('toducsp') or not all(x.values()): e('빠지거나 빈 칸이 있음'); continue
