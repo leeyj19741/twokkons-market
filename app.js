@@ -156,9 +156,8 @@ function srcLine(L, one) {
 }
 function footer() {
   return '<div class="notice"><b>이용 유의사항</b><ul>' +
-    '<li>본 서비스에서 제공하는 정보는 시장 상황을 이해하기 위한 참고 자료이며, 투자 권유나 시장 전망이 아닙니다.</li>' +
-    '<li>지표는 발표 기관의 자료를 하루 두 번(아침·저녁) 반영하며, 실시간 시세와 다를 수 있습니다.</li>' +
-    '<li>정보의 정확성이나 완전성을 보장하지 않으며, 투자에 대한 최종 판단과 책임은 투자자 본인에게 있습니다.</li></ul></div>' +
+    '<li>본 서비스에서 제공하는 정보는 시장 상황을 이해하기 위한 참고 자료로 투자 권유나 시장 전망이 아니며, 투자에 대한 최종 판단과 책임은 투자자 본인에게 있습니다.</li>' +
+    '<li>지표는 발표 기관의 자료를 하루 두 번(아침·저녁) 반영하여 실시간 시세와 다를 수 있으며, 정보의 정확성이나 완전성을 보장하지 않습니다.</li></ul></div>' +
     '<div class="contact"><b>문의</b><a href="mailto:twokkons@gmail.com?subject=%5Btwokkons.com%20%EB%AC%B8%EC%9D%98%5D">✉️ twokkons@gmail.com</a><a href="https://www.instagram.com/twokkons/" target="_blank" rel="noopener">📷 인스타그램 @twokkons</a></div>' +
     '<p class="legal">문의 시 제공하신 개인정보(이메일 주소)는 문의 답변 목적으로만 이용됩니다.<br><a href="https://twokkons.com/privacy/" style="color:inherit;text-decoration:underline">개인정보처리방침</a><br>© 2026 투꼰. All rights reserved.</p>';
 }
@@ -270,7 +269,7 @@ function cal() {
   render(head('주요 일정', '금리 결정, 주요 경제 지표, 기업 실적 발표 일정이에요. ●이 많을수록 시장이 주목하는 발표예요.') +
     '<div class="seg cseg">' + [['all', '전체'], ['rate', '금리 결정'], ['eco', '경제 지표'], ['earn', '기업 실적']].map(function (o, i) { return '<button data-k="' + o[0] + '" aria-pressed="' + (i === 0) + '">' + o[1] + '</button>'; }).join('') + '</div>' +
     '<div class="card"><ul class="cal">' + D.cal.map(calRow).join('') + '</ul></div>' +
-    '<div class="card ex"><h3>일정은 이렇게 보세요</h3><p>●●● 발표는 결과가 예상과 다르면 주가·환율·금리가 크게 움직일 수 있습니다. 날짜는 한국 시간 기준이며, 발표 기관 사정으로 변경될 수 있습니다.</p></div>' + footer(), 'cal', 'cal');
+    '<div class="card ex"><h3>일정은 이렇게 보세요</h3><p>●●● 발표는 결과가 예상과 다르면 주가·환율·금리가 크게 움직일 수 있으며, 날짜는 한국 시간 기준으로 발표 기관 사정에 따라 변경될 수 있습니다.</p></div>' + footer(), 'cal', 'cal');
   V.querySelectorAll('[data-k]').forEach(function (b) { b.onclick = function () { var k = b.dataset.k; V.querySelectorAll('[data-k]').forEach(function (z) { z.setAttribute('aria-pressed', z === b); }); V.querySelectorAll('.cal li').forEach(function (li) { li.hidden = k !== 'all' && li.dataset.cat !== k; }); }; });
 }
 /* 서학개미 미국 주식 순매수 (buy.json, 주 1회) */
