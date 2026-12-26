@@ -148,12 +148,18 @@ function fromUrl() { var h = location.hash; return /^#\/(i|g|cal|buy)/.test(h) ?
 function qs(h) { var o = {}; (h.split('?')[1] || '').split('&').forEach(function (kv) { if (!kv) return; var a = kv.split('='); o[a[0]] = decodeURIComponent(a[1] || ''); }); return o; }
 function ind(id) { return D.ind.filter(function (x) { return x.id === id; })[0]; }
 function grp(id) { return D.groups.filter(function (g) { return g.id === id; })[0]; }
+/* 지표 출처(운영자 결정 2026-12-26: 다시 표시). 목록은 자료를 받은 곳, 지표 하나는 만든 기관까지 */
+function srcLine(L, one) {
+  if (one) { var m = /^(.*?)\s*\((.+)\)$/.exec(one.src || ''), nm = function (t) { return t.replace(/^FRED$/, '미국 세인트루이스 연준 FRED'); }; return one.src ? '<p class="bsrc">출처: ' + esc(one.n) + '_' + esc(m ? m[1] + '·' + nm(m[2]) : one.src) + '(' + esc(one.dt) + ')</p>' : ''; }
+  var o = []; if (L.some(function (x) { return /ECOS/.test(x.src); })) o.push('국내 지표_한국은행 ECOS'); if (L.some(function (x) { return /FRED/.test(x.src); })) o.push('해외 지표_미국 세인트루이스 연준 FRED');
+  return o.length ? '<p class="bsrc">출처: ' + o.join(', ') + '</p>' : '';
+}
 function footer() {
   return '<div class="notice"><b>이용 유의사항</b><ul>' +
     '<li>본 서비스에서 제공하는 정보는 시장 상황을 이해하기 위한 참고 자료이며, 투자 권유나 시장 전망이 아닙니다.</li>' +
     '<li>지표는 발표 기관의 자료를 하루 두 번(아침·저녁) 반영하며, 실시간 시세와 다를 수 있습니다.</li>' +
     '<li>정보의 정확성이나 완전성을 보장하지 않으며, 투자에 대한 최종 판단과 책임은 투자자 본인에게 있습니다.</li></ul></div>' +
-    '<div class="contact"><b>문의</b><a href="mailto:twokkons@gmail.com">✉️ twokkons@gmail.com</a><a href="https://www.instagram.com/twokkons/" target="_blank" rel="noopener">📷 인스타그램 @twokkons</a></div>' +
+    '<div class="contact"><b>문의</b><a href="mailto:twokkons@gmail.com?subject=%5Btwokkons.com%20%EB%AC%B8%EC%9D%98%5D">✉️ twokkons@gmail.com</a><a href="https://www.instagram.com/twokkons/" target="_blank" rel="noopener">📷 인스타그램 @twokkons</a></div>' +
     '<p class="legal">문의 시 제공하신 개인정보(이메일 주소)는 문의 답변 목적으로만 이용됩니다.<br><a href="https://twokkons.com/privacy/" style="color:inherit;text-decoration:underline">개인정보처리방침</a><br>© 2026 투꼰. All rights reserved.</p>';
 }
 function mcard(x) {
@@ -233,14 +239,14 @@ function home() {
     ticker() +
     '<p class="asof">기준일 ' + esc(D.asof) + ' · 하루 두 번 업데이트</p>' +
     '<section class="blk wk h2l"><div class="bh"><h2>다가오는 주요 일정</h2><button class="more" data-go="#/cal">전체 보기 ' + CHEV + '</button></div><div id="wkv"></div></section>' + buySec() +
-    D.groups.map(function (gr, i) { return sec(gr, i); }).join('') +
+    D.groups.map(function (gr, i) { return sec(gr, i); }).join('') + srcLine(D.ind) +
     footer(), 'home', 'home', true);
   week(0);
 }
 function group(id) {
   var gr = grp(id); if (!gr) return home();
   var list = D.ind.filter(function (x) { return x.g === id; });
-  render(head(gr.name) + '<div class="list">' + list.map(mrow).join('') + '</div>' + footer(), 'g', id);
+  render(head(gr.name) + '<div class="list">' + list.map(mrow).join('') + '</div>' + srcLine(list) + footer(), 'g', id);
 }
 var BACKNAV = false; // 뒤로 온 화면에서는 숫자를 다시 움직이지 않는다
 function detail(id) {
@@ -253,7 +259,7 @@ function detail(id) {
     '<div class="big"><b class="num">' + val + '</b>' + (c.t ? '<span class="num ' + c.cls + '">' + prevLbl(x) + ' ' + c.t + '</span>' : '') + '</div>' +
     '<div class="seg pseg">' + [1, 5, 10].map(function (y) { return '<button data-per="' + y + '" aria-pressed="' + (y === PER) + '">' + y + '년</button>'; }).join('') + '</div>' + chart(x, PER) + '</div>' +
     '<div class="card"><h3>기본 정보</h3><dl class="dl num"><dt>최근 값</dt><dd>' + val + '</dd><dt>이전 값</dt><dd>' + (id === 'spread' ? (x.p > 0 ? '+' : x.p < 0 ? '-' : '') + fmt(Math.abs(x.p), 2) + '%p' : unitTxt(x, x.p)) + '</dd><dt>기준일</dt><dd>' + esc(x.dt) + '</dd><dt>발표 주기</dt><dd>' + FREQ[x.f] + '</dd></dl></div>' +
-    (rel ? '<div class="card"><h3>함께 보면 좋아요</h3><div class="rls">' + rel + '</div></div>' : '') + footer(), 'det', x.g);
+    (rel ? '<div class="card"><h3>함께 보면 좋아요</h3><div class="rls">' + rel + '</div></div>' : '') + srcLine(null, x) + footer(), 'det', x.g);
   if (window.FX && !BACKNAV) FX.count(V.querySelector('.dhero .big b'));
   V.querySelectorAll('[data-per]').forEach(function (b) { b.onclick = function () { PER = +b.dataset.per; V.querySelector('.chart').outerHTML = chart(x, PER); V.querySelectorAll('[data-per]').forEach(function (z) { z.setAttribute('aria-pressed', z === b); }); bindChart(x); }; });
   var wait = x.live && !HC[x.id];
@@ -264,7 +270,7 @@ function cal() {
   render(head('주요 일정', '금리 결정, 주요 경제 지표, 기업 실적 발표 일정이에요. ●이 많을수록 시장이 주목하는 발표예요.') +
     '<div class="seg cseg">' + [['all', '전체'], ['rate', '금리 결정'], ['eco', '경제 지표'], ['earn', '기업 실적']].map(function (o, i) { return '<button data-k="' + o[0] + '" aria-pressed="' + (i === 0) + '">' + o[1] + '</button>'; }).join('') + '</div>' +
     '<div class="card"><ul class="cal">' + D.cal.map(calRow).join('') + '</ul></div>' +
-    '<div class="card ex"><h3>일정은 이렇게 보세요</h3><p>●●● 발표는 결과가 예상과 다르면 주가·환율·금리가 크게 움직일 수 있어요. 날짜는 한국 시간 기준이며, 발표 기관 사정으로 바뀔 수 있어요.</p></div>' + footer(), 'cal', 'cal');
+    '<div class="card ex"><h3>일정은 이렇게 보세요</h3><p>●●● 발표는 결과가 예상과 다르면 주가·환율·금리가 크게 움직일 수 있습니다. 날짜는 한국 시간 기준이며, 발표 기관 사정으로 변경될 수 있습니다.</p></div>' + footer(), 'cal', 'cal');
   V.querySelectorAll('[data-k]').forEach(function (b) { b.onclick = function () { var k = b.dataset.k; V.querySelectorAll('[data-k]').forEach(function (z) { z.setAttribute('aria-pressed', z === b); }); V.querySelectorAll('.cal li').forEach(function (li) { li.hidden = k !== 'all' && li.dataset.cat !== k; }); }; });
 }
 /* 서학개미 미국 주식 순매수 (buy.json, 주 1회) */
