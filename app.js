@@ -156,8 +156,9 @@ function srcLine(L, one) {
 }
 function footer() {
   return '<div class="notice"><b>이용 유의사항</b><ul>' +
-    '<li>본 서비스는 시장 상황을 이해하기 위한 참고 자료로 투자 권유나 시장 전망이 아니며, 투자에 대한 최종 판단과 책임은 투자자 본인에게 있습니다.</li>' +
-    '<li>지표는 발표 기관의 자료를 하루 두 번(아침·저녁) 반영하여 실시간 시세와 다를 수 있으며, 정보의 정확성이나 완전성을 보장하지 않습니다.</li></ul></div>' +
+    '<li>본 서비스에서 제공하는 정보는 시장 상황을 이해하기 위한 참고 자료이며, 투자 권유나 시장 전망이 아닙니다.</li>' +
+    '<li>지표는 발표 기관의 자료를 하루 두 번(아침·저녁) 반영하며, 실시간 시세와 다를 수 있습니다.</li>' +
+    '<li>정보의 정확성이나 완전성을 보장하지 않으며, 투자에 대한 최종 판단과 책임은 투자자 본인에게 있습니다.</li></ul></div>' +
     '<div class="contact"><b>문의</b><a href="mailto:twokkons@gmail.com?subject=%5Btwokkons.com%20%EB%AC%B8%EC%9D%98%5D">✉️ twokkons@gmail.com</a><a href="https://www.instagram.com/twokkons/" target="_blank" rel="noopener">📷 인스타그램 @twokkons</a></div>' +
     '<p class="legal">문의 시 제공하신 개인정보(이메일 주소)는 문의 답변 목적으로만 이용됩니다.<br><a href="https://twokkons.com/privacy/" style="color:inherit;text-decoration:underline">개인정보처리방침</a><br>© 2026 투꼰. All rights reserved.</p>';
 }
