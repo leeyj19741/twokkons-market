@@ -270,7 +270,7 @@ function cal() {
   render(head('주요 일정', '금리 결정, 주요 경제 지표, 기업 실적 발표 일정이에요. ●이 많을수록 시장이 주목하는 발표예요.') +
     '<div class="seg cseg">' + [['all', '전체'], ['rate', '금리 결정'], ['eco', '경제 지표'], ['earn', '기업 실적']].map(function (o, i) { return '<button data-k="' + o[0] + '" aria-pressed="' + (i === 0) + '">' + o[1] + '</button>'; }).join('') + '</div>' +
     '<div class="card"><ul class="cal">' + D.cal.map(calRow).join('') + '</ul></div>' +
-    '<div class="card ex"><h3>일정은 이렇게 보세요</h3><p>●●● 발표는 결과가 예상과 다르면 주가·환율·금리가 크게 움직일 수 있습니다. 날짜는 한국 시간 기준이며, 발표 기관 사정으로 변경될 수 있습니다.</p></div>' + footer(), 'cal', 'cal');
+    '<div class="card ex"><h3>일정 유의사항</h3><p>●●● 발표는 결과가 예상과 다르면 주가·환율·금리가 크게 움직일 수 있습니다. 날짜는 한국 시간 기준이며, 발표 기관 사정으로 변경될 수 있습니다.</p></div>' + footer(), 'cal', 'cal');
   V.querySelectorAll('[data-k]').forEach(function (b) { b.onclick = function () { var k = b.dataset.k; V.querySelectorAll('[data-k]').forEach(function (z) { z.setAttribute('aria-pressed', z === b); }); V.querySelectorAll('.cal li').forEach(function (li) { li.hidden = k !== 'all' && li.dataset.cat !== k; }); }; });
 }
 /* 서학개미 미국 주식 순매수 (buy.json, 주 1회) */
