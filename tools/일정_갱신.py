@@ -111,6 +111,13 @@ class Source:
         d = base.get_json("https://api.stlouisfed.org/fred/series?" + urllib.parse.urlencode({"series_id": sid, "api_key": self.k["FRED_API_KEY"], "file_type": "json"}))
         return dt.datetime.strptime(d["seriess"][0]["last_updated"] + "00", "%Y-%m-%d %H:%M:%S%z")
 
+    def gdp_out(self, ref, v, t):
+        """잠정·확정치가 나왔는지. 성장률이 앞 발표와 같으면 FRED가 성장률 자료의 고친 시각을 그대로 두므로(2026.12.23 확정치),
+        발표 때마다 바뀌는 실질 GDP 금액(GDPC1)의 고친 시각을 보고, 그 금액으로 계산한 연율이 성장률과 맞는지도 확인한다"""
+        by = {(int(d[:4]), int(d[5:7])): x for d, x in self.rows(("fred", "GDPC1"))}
+        a, b = by.get(ref), by.get(add(ref, -3))
+        return bool(a and b) and self.updated("GDPC1") >= t and abs(((a / b) ** 4 - 1) * 100 - v) < 0.1
+
     def dates(self, where, hhmm):
         """앞으로의 공식 발표 시각 목록 (한국 시간)"""
         if where[0] == "bea":
@@ -165,7 +172,7 @@ def fill(cal, src, now, log):
                     return (by[r] / b - 1) * 100 if r in by and b else None
                 if kind == "gdp" and "속보" not in e["t"]:
                     pv = val(ref)    # 잠정·확정치의 이전 값은 같은 분기의 앞 발표
-                    rs = pv if out and pv is not None and src.updated(s[4][1]) >= t else None
+                    rs = pv if out and pv is not None and src.gdp_out(ref, pv, t) else None
                     if out:
                         pv = None    # 발표 뒤에는 앞 발표 값을 알 수 없으므로 저장해 둔 값만 쓴다
                 else:
