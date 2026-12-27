@@ -243,7 +243,7 @@ function home() {
   render('<section class="hero"><div class="art" aria-hidden="true"><img class="a1" src="i/h4_candle.webp" alt=""><img class="a2 usd" src="i/h4_coin_usd.webp" alt=""><img class="a3" src="i/h4_coin_won.webp" alt=""><img class="a4" src="i/h4_star.webp" alt=""></div>' +
     '<h1>시장 한눈에 보기</h1><p class="s1">투자 전에 <span class="mt">꼭 확인하세요</span></p><p class="s2">주가·금리·환율과 주요 일정을 매일 정리해요.</p></section>' +
     ticker() +
-    '<p class="asof">기준일 ' + esc(D.asof) + ' · 하루 두 번 업데이트</p>' +
+    '<p class="asof">기준일 ' + esc(D.asof) + '</p>' +
     buyAd() +
     '<section class="blk wk h2l"><div class="bh"><h2>다가오는 주요 일정</h2><a class="more" href="/market/calendar/">전체 보기 ' + CHEV + '</a></div><div id="wkv"></div></section>' + buySec() +
     D.groups.map(function (gr, i) { return sec(gr, i); }).join('') + srcLine(D.ind) +
