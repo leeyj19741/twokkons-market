@@ -26,7 +26,7 @@ def rows(a):
     return f'<ul>{li}</ul>' if L else '<p>해당하는 주요 일정이 없어요.</p>'
 
 
-body = (f'<article class="blk"><h1>{esc(T)}</h1><p>{esc(S)}</p><h2>이번 주</h2>{rows(mon)}<h2>다음 주</h2>{rows(mon + timedelta(days=7))}'
+body = (f'<article class="blk calp"><h1>{esc(T)}</h1><p>{esc(S)}</p><h2>이번 주</h2>{rows(mon)}<h2>다음 주</h2>{rows(mon + timedelta(days=7))}'
         f'<nav><a href="/market/">시장 한눈에 보기</a> · <a href="/rank/">ETF 순위</a></nav></article>{note}')
 url = 'https://twokkons.com/market/calendar/'
 s = (OUT / 'index.html').read_text(encoding='utf-8')
@@ -39,6 +39,7 @@ for pat, new in [(r'<title>.*?</title>', f'<title>{esc(T)} | 투꼰</title>'),
                  (r'<main id="view" aria-live="polite">.*?</main>', f'<main id="view" aria-live="polite">{body}</main>')]:
     s, n = re.subn(pat, lambda m: new, s, count=1, flags=re.S)
     assert n == 1, f'index.html에서 찾을 수 없음: {pat}'
+s = s.replace('class="top on-hero"', 'class="top solid"')
 (OUT / 'calendar').mkdir(exist_ok=True)
 (OUT / 'calendar' / 'index.html').write_text(s, encoding='utf-8')
 print('일정 페이지:', body.count('<li>'), '개')
