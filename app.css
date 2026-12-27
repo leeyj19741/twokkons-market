@@ -740,3 +740,8 @@ button.rrow:hover .nm>b{text-decoration:none}
 .kkp{background:#f2f4f6;border-radius:12px;padding:16px;overflow:auto;min-height:0}
 .kkc{max-width:296px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;padding-bottom:12px}.kkc img{display:block;width:100%}.kkc b{display:block;margin:12px 12px 4px;font-size:15px}.kkc p{margin:0 12px 12px;font-size:13px;line-height:1.5;color:#4e5968;word-break:keep-all}.kkc span{display:block;margin:8px 12px 0;padding:8px;border-radius:8px;background:#f2f4f6;font-size:13px;font-weight:600;text-align:center}
 .kkb .kk{flex:none;margin-top:16px;min-height:52px;border-radius:12px;background:#fee500;color:#191919;font-weight:800;font-size:15px;text-align:center}.kkb .kk:disabled{opacity:.6}.kkb .mo{flex:none;margin-top:8px;min-height:44px;border-radius:12px;background:#f2f4f6;color:#191f28;font-weight:700;font-size:15px;text-align:center}
+/* 주요 지표 띠: 반투명. 띠가 흰 바탕에 걸치면 그 부분만 뿌옇게 떠서 우주 배경 안에 16px 띄워 둔다 */
+.tick{background:rgba(62,104,170,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);margin-top:-76px;margin-bottom:28px}
+.on-hero~main .hero,.hero{padding-bottom:104px!important}
+@media(min-width:640px){.on-hero~main .hero,.hero{padding-bottom:116px!important}}
+@media(min-width:960px){.tick{margin-top:-82px;margin-bottom:16px}.on-hero~main .hero,.hero{padding-bottom:110px!important}}
