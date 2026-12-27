@@ -245,7 +245,7 @@ function home() {
     ticker() +
     '<p class="asof">기준일 ' + esc(D.asof) + ' · 하루 두 번 업데이트</p>' +
     buyAd() +
-    '<section class="blk wk h2l"><div class="bh"><h2>다가오는 주요 일정</h2><button class="more" data-go="#/cal">전체 보기 ' + CHEV + '</button></div><div id="wkv"></div></section>' + buySec() +
+    '<section class="blk wk h2l"><div class="bh"><h2>다가오는 주요 일정</h2><a class="more" href="/market/calendar/">전체 보기 ' + CHEV + '</a></div><div id="wkv"></div></section>' + buySec() +
     D.groups.map(function (gr, i) { return sec(gr, i); }).join('') + srcLine(D.ind) +
     footer(), 'home', 'home', true);
   week(0);
