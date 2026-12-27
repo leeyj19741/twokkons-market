@@ -733,3 +733,10 @@ button.rrow:hover .nm>b{text-decoration:none}
 .gbad img{position:absolute;right:12px;bottom:-6px;height:148px;width:auto;filter:drop-shadow(0 6px 10px rgba(92,67,0,.2))}
 @media(max-width:374px){.gbad{padding:16px 16px 16px 20px}.gbad img{height:132px;right:4px}}
 @media(min-width:960px){.gbad{width:auto;margin:16px 32px 0;padding:16px 48px;min-height:200px}#view[data-v=home]>.gbad{grid-column:1/-1}.gbad b{font-size:35px}.gbad b br{display:none}.gp{display:block}.gbad img{height:192px;right:88px}.gbad i{font-size:15px;padding:12px 24px}}
+/* 카카오톡으로 보내기: 받는 사람이 볼 메시지 모양 그대로 */
+.kkm{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+.kkb{display:flex;flex-direction:column;width:100%;max-width:400px;max-height:100%;background:#fff;color:#191f28;border-radius:16px;padding:20px;box-shadow:0 8px 32px rgba(0,0,0,.3)}
+.kkh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.kkh h3{margin:0;font-size:20px}.kkh .cl{width:40px;height:40px;margin:-8px -8px -8px 0;padding:8px}.kkh svg{width:24px;height:24px;fill:none;stroke:#4e5968;stroke-width:2;stroke-linecap:round}
+.kkp{background:#f2f4f6;border-radius:12px;padding:16px;overflow:auto;min-height:0}
+.kkc{max-width:296px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;padding-bottom:12px}.kkc img{display:block;width:100%}.kkc b{display:block;margin:12px 12px 4px;font-size:15px}.kkc p{margin:0 12px 12px;font-size:13px;line-height:1.5;color:#4e5968;word-break:keep-all}.kkc span{display:block;margin:8px 12px 0;padding:8px;border-radius:8px;background:#f2f4f6;font-size:13px;font-weight:600;text-align:center}
+.kkb .kk{flex:none;margin-top:16px;min-height:52px;border-radius:12px;background:#fee500;color:#191919;font-weight:800;font-size:15px;text-align:center}.kkb .kk:disabled{opacity:.6}.kkb .mo{flex:none;margin-top:8px;min-height:44px;border-radius:12px;background:#f2f4f6;color:#191f28;font-weight:700;font-size:15px;text-align:center}

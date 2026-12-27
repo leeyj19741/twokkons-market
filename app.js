@@ -303,17 +303,31 @@ function buyAd() {
   return '<button class="gbad" data-go="#/buy"><span class="gt"><small class="num">' + esc(BUY.week) + ' 미국 주식 순매수</small><b>서학개미는<br> ' + (last ? '지난주 ' : '') + '뭘 샀을까?</b><span class="gp">국내 투자자가 많이 산 미국 주식과 ETF 순위예요.</span><i>순위 보기 ›</i></span><img src="i/ant_bag.webp" width="385" height="549" alt=""></button>';
 }
 function buySec() { return !BUY ? '' : '<section class="blk bsec h2r"><div class="bh"><h2>서학개미 미국 주식 순매수</h2><button class="more" data-go="#/buy">전체 보기 ' + CHEV + '</button></div><div class="blist"><p class="bwk num">' + BUY.week + '</p>' + BUY.rows.slice(0, 5).map(brow).join('') + '</div></section>'; }
+/* 카톡으로 보내기: ETF 사이트의 /kko.js·/card.js를 함께 씀 */
+var SHI = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:17px;height:17px"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
+function toast(m) { var t = document.getElementById('toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); } t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('on'); }, 1800); }
+function buyShare() {
+  var path = '/market/#/buy' + (BK === 'all' ? '' : '?k=' + BK), title = '서학개미 미국 주식 순매수 | 투꼰', url = location.origin + path;
+  var more = function () { if (navigator.share) { navigator.share({ title: title, text: title, url: url }).catch(function () {}); return; } var no = function () { toast('링크를 복사하지 못했어요'); }; if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast('링크를 복사했어요'); }, no); else no(); };
+  var rows = BUY.rows.filter(function (x) { return BK === 'all' || x.k === BK; });
+  FX.kko().then(function (S) {
+    S.open({ label: '카카오톡으로 보낼 이미지', toast: toast, more: more, title: title, desc: '국내 투자자가 한 주 동안 많이 산 순위를 확인해 보세요. 투자 권유가 아닌 정보 제공 목적입니다.', btn: '전체 순위 보기', path: path,
+      make: function () { return FX.card().then(function (K) { return K.item({ art: [['/market/i/h4_candle.webp', 760, 212, 264], ['/market/i/h4_coin_usd.webp', 712, 356, 150], ['/market/i/h4_coin_won.webp', 952, 200, 96]], kick: '미국 주식 순매수', title: '서학개미 순위', sub: BUY.week, rh: 108, listT: { all: '주식·ETF', s: '주식', e: 'ETF' }[BK] + ' TOP3', date: '결제일 기준',
+        rows: rows.slice(0, 3).map(function (x, i) { return { r: i + 1, nm: (x.k === 'e' && x.t ? x.t : x.n) + (x.tag ? ' (' + x.tag + ')' : ''), v: usd(x.a) }; }), cap: '투자 권유가 아닌 정보 제공 목적입니다.' }); }); } });
+  }, more);
+}
 function buy() {
-  render(head('서학개미 미국 주식 순매수', '국내 투자자가 한 주 동안 많이 산 미국 주식과 ETF 순위예요.') +
+  render('<div class="phead"><div class="phr2"><h2>서학개미 미국 주식 순매수</h2><button class="fav" id="bsh" aria-label="공유하기">' + SHI + '<span>공유</span></button></div><p>국내 투자자가 한 주 동안 많이 산 미국 주식과 ETF 순위예요.</p></div>' +
     '<div class="seg cseg">' + [['all', '전체'], ['s', '주식'], ['e', 'ETF']].map(function (o) { return '<button data-b="' + o[0] + '" aria-pressed="' + (o[0] === BK) + '">' + o[1] + '</button>'; }).join('') + '</div>' +
     '<div class="card blist"><p class="bwk num">' + BUY.week + ' · 결제일 기준 · 순위 변화는 전주 대비</p>' + BUY.rows.filter(function (x) { return BK === 'all' || x.k === BK; }).map(brow).join('') + '</div>' +
     '<p class="bsrc">환율: 한국은행 주간 평균(' + BUY.src + ')</p>' + footer(), 'buy', 'buy');
+  document.getElementById('bsh').onclick = buyShare;
   V.querySelectorAll('[data-b]').forEach(function (b) { b.onclick = function () { BK = b.dataset.b; buy(); }; });
 }
 function route() {
   var h = CUR || '#/', p = h.split('?')[0], q = qs(h);
   document.title = p === '#/cal' ? CALT[2] + ' | 투꼰' : '시장 한눈에 보기 | 투꼰';
-  if (p === '#/g') group(q.id); else if (p === '#/i') detail(q.id); else if (p === '#/cal') cal(); else if (p === '#/buy' && BUY) buy(); else home();
+  if (p === '#/g') group(q.id); else if (p === '#/i') detail(q.id); else if (p === '#/cal') cal(); else if (p === '#/buy' && BUY) { if (/^[se]$/.test(q.k)) BK = q.k; buy(); } else home();
 }
 document.addEventListener('click', function (e) {
   /* ☰ 전체 메뉴의 시장 링크: 새 탭으로 열기는 브라우저에 맡기고, 그냥 누르면 화면만 바꾼다 */
