@@ -1,0 +1,26 @@
+# twokkons.com 매일 점검 (읽기만 함, 2026-12-27). 문제가 있으면 실패로 끝나고 GitHub가 메일을 보냄
+# 한국 시간 새벽 3시 17분 예약이지만 GitHub 사정으로 몇 시간 늦을 수 있음. 점검 내용은 tools/사이트_점검.py
+name: twokkons.com 점검
+
+on:
+  schedule:
+    - cron: "17 18 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["tools/사이트_점검.py", ".github/workflows/site-check.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 사이트 점검
+        run: python3 tools/사이트_점검.py
