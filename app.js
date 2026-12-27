@@ -238,6 +238,7 @@ function home() {
     '<h1>시장 한눈에 보기</h1><p class="s1">투자 전에 <span class="mt">꼭 확인하세요</span></p><p class="s2">주가·금리·환율과 주요 일정을 매일 정리해요.</p></section>' +
     ticker() +
     '<p class="asof">기준일 ' + esc(D.asof) + ' · 하루 두 번 업데이트</p>' +
+    buyAd() +
     '<section class="blk wk h2l"><div class="bh"><h2>다가오는 주요 일정</h2><button class="more" data-go="#/cal">전체 보기 ' + CHEV + '</button></div><div id="wkv"></div></section>' + buySec() +
     D.groups.map(function (gr, i) { return sec(gr, i); }).join('') + srcLine(D.ind) +
     footer(), 'home', 'home', true);
@@ -283,6 +284,13 @@ function brow(x) {
   var main = x.k === 'e' && x.t ? x.t : x.n, sub = x.en + (x.k === 's' && x.t && x.t !== x.en ? ' · ' + x.t : '');
   var h = '<span class="brk num"><b>' + x.r + '</b>' + mv + '</span><span class="bnm"><b>' + esc(main) + tg + '</b><small>' + esc(sub) + '</small></span><span class="bam num"><b>' + usd(x.a) + '</b><small>' + krw(x.a) + '</small></span><span class="bgo">' + (x.on ? CHEV : '') + '</span>';
   return x.on ? '<a class="brw" href="/etf/' + x.t + '/">' + h + '</a>' : '<div class="brw">' + h + '</div>';
+}
+/* 홈 서학개미 배너. '지난주'는 자료가 정말 지난주(월~일) 것일 때만 쓰고, 아니면 날짜만 보여 준다. 사라고 권하는 말은 쓰지 않는다 */
+function buyAd() {
+  if (!BUY) return '';
+  var m = /^(\d{4})\.(\d{1,2})\.(\d{1,2})/.exec(BUY.src || ''), n = new Date(), mon = new Date(n.getFullYear(), n.getMonth(), n.getDate() - (n.getDay() + 6) % 7 - 7);
+  var last = m && Math.abs(new Date(+m[1], m[2] - 1, +m[3]) - mon) < 5 * 864e5 && new Date(+m[1], m[2] - 1, +m[3]) >= mon;
+  return '<button class="gbad" data-go="#/buy"><span class="gt"><small class="num">' + esc(BUY.week) + ' 미국 주식 순매수</small><b>서학개미는<br> ' + (last ? '지난주 ' : '') + '뭘 샀을까?</b><span class="gp">국내 투자자가 많이 산 미국 주식과 ETF 순위예요.</span><i>순위 보기 ›</i></span><img src="i/shop_usa.webp" alt=""></button>';
 }
 function buySec() { return !BUY ? '' : '<section class="blk bsec h2r"><div class="bh"><h2>서학개미 미국 주식 순매수</h2><button class="more" data-go="#/buy">전체 보기 ' + CHEV + '</button></div><div class="blist"><p class="bwk num">' + BUY.week + '</p>' + BUY.rows.slice(0, 5).map(brow).join('') + '</div></section>'; }
 function buy() {
