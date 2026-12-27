@@ -61,7 +61,7 @@ function spark(x) {
   return '<svg class="spk ' + chg(x).cls + '" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"></polyline></svg>';
 }
 function chart(x, yrs) {
-  if (x.live && !HC[x.id]) return '<div class="chart ' + chg(x).cls + '" data-yrs="' + yrs + '"><p class="cload">그래프를 불러오는 중이에요</p></div>';
+  if (x.live && !HC[x.id]) return '<div class="chart ' + chg(x).cls + '" data-yrs="' + yrs + '"><p class="cload">그래프를 불러오는 중이에요.</p></div>';
   var s = series(x, yrs), W = 640, H = 300, pl = 8, pr = 96, pt = 18, pb = 40, mn = Math.min.apply(null, s), mx = Math.max.apply(null, s);
   if (mx - mn < 1e-9) { mn -= 0.5; mx += 0.5; }
   var pad = (mx - mn) * 0.08; mn -= pad; mx += pad;
@@ -211,7 +211,7 @@ function week(delta) {
   var days = [0, 1, 2, 3, 4].map(function (k) { var x = new Date(mon); x.setDate(mon.getDate() + k); return x; });
   var today = ymd(now), n = WK + (now.getDay() === 6 || now.getDay() === 0 ? 1 : 0), lbl = n < 0 ? '지난주' : n === 0 ? '이번 주' : n === 1 ? '다음 주' : n + '주 뒤';
   box.innerHTML = '<div class="wnav"><button data-wk="-1" aria-label="이전 주"' + (WK > -1 ? '' : ' disabled') + '><svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg></button><span><b>' + lbl + '</b> ' + md(days[0]) + ' ~ ' + md(days[4]) + '</span><button data-wk="1" aria-label="다음 주"' + (WK < 5 ? '' : ' disabled') + '>' + CHEV + '</button></div>' +
-    '<div class="wlist">' + (days.map(function (dt) { var k = ymd(dt); return D.cal.filter(function (e) { return e.ymd === k; }).map(function (e, i) { return calLine(e, i, k, today); }).join(''); }).join('') || '<p class="wn">이 주에는 주요 일정이 없어요</p>') + calNext(days[4], today) + '</div>';
+    '<div class="wlist">' + (days.map(function (dt) { var k = ymd(dt); return D.cal.filter(function (e) { return e.ymd === k; }).map(function (e, i) { return calLine(e, i, k, today); }).join(''); }).join('') || '<p class="wn">이 주에는 주요 일정이 없어요.</p>') + calNext(days[4], today) + '</div>';
   box.querySelectorAll('[data-wk]').forEach(function (b) { b.onclick = function () { week(+b.dataset.wk); }; });
 }
 /* 흐르는 주요 지표 띠 (홈 맨 위, 증권사 화면처럼) */
@@ -235,7 +235,7 @@ function home() {
     return '<section class="blk gs' + i + '"><div class="bh"><h2>' + esc(gr.name) + '</h2><button class="more" data-go="#/g?id=' + gr.id + '">전체 보기 ' + (g(gr.id).length > 4 ? '<span class="num">' + g(gr.id).length + '</span> ' : '') + CHEV + '</button></div><div class="mgrid">' + g(gr.id).slice(0, 4).map(mcard).join('') + (extra || '') + '</div></section>';
   };
   render('<section class="hero"><div class="art" aria-hidden="true"><img class="a1" src="i/h4_candle.webp" alt=""><img class="a2 usd" src="i/h4_coin_usd.webp" alt=""><img class="a3" src="i/h4_coin_won.webp" alt=""><img class="a4" src="i/h4_star.webp" alt=""></div>' +
-    '<h1>시장 한눈에 보기</h1><p class="s1">투자 전에 <span class="mt">꼭 확인하세요</span></p><p class="s2">주가·금리·환율과 주요 일정을 매일 정리해요</p></section>' +
+    '<h1>시장 한눈에 보기</h1><p class="s1">투자 전에 <span class="mt">꼭 확인하세요</span></p><p class="s2">주가·금리·환율과 주요 일정을 매일 정리해요.</p></section>' +
     ticker() +
     '<p class="asof">기준일 ' + esc(D.asof) + ' · 하루 두 번 업데이트</p>' +
     '<section class="blk wk h2l"><div class="bh"><h2>다가오는 주요 일정</h2><button class="more" data-go="#/cal">전체 보기 ' + CHEV + '</button></div><div id="wkv"></div></section>' + buySec() +
