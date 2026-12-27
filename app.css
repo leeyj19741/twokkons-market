@@ -696,8 +696,8 @@ button.rrow:hover .nm>b{text-decoration:none}
 #view[data-v=det] .dcol{min-width:0}#view[data-v=det] .dcol>.card{margin:16px 0 0}}
 
 /* 흐르는 지표 띠 (시장 전용) */
-.tick{position:relative;z-index:2;display:flex;align-items:stretch;margin:-52px 16px 0;height:60px;border-radius:16px;overflow:hidden;background:linear-gradient(90deg,#1e2f4f,#24406b 40%,#1a2a49);box-shadow:0 10px 30px rgba(0,30,60,.22);color:#fff}
-.tick .tl{flex:none;display:flex;align-items:center;gap:8px;padding:0 16px;background:rgba(0,0,0,.22);font-size:13px;font-weight:700;white-space:nowrap}
+.tick{position:relative;z-index:2;display:flex;align-items:stretch;margin:-52px 16px 0;height:60px;border-radius:16px;overflow:hidden;background:#203a63;box-shadow:0 10px 30px rgba(0,30,60,.22);color:#fff}
+.tick .tl{flex:none;display:flex;align-items:center;gap:8px;padding:0 4px 0 16px;font-size:13px;font-weight:700;white-space:nowrap}
 .tick .tl i{width:8px;height:8px;border-radius:50%;background:#ff5a6e;box-shadow:0 0 0 3px rgba(255,90,110,.25)}
 .tick .tw{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent)}
 .tick .tt{display:flex;width:max-content;height:100%;animation:tk calc(var(--n) * 3.2s) linear infinite}
