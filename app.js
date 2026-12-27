@@ -142,9 +142,14 @@ function spkWatch() {
 function head(t, s) { return '<div class="phead"><h2>' + esc(t) + '</h2>' + (s ? '<p>' + esc(s) + '</p>' : '') + '</div>'; }
 /* 주소(해시)와 브라우저 기록을 함께 씀: 휴대폰 뒤로가기·주소 공유가 사이트 안에서 동작 */
 function depth() { return (history.state && history.state.d) || 0; }
-function nav(h, d) { if (h === CUR) return; CUR = h; history.pushState({ d: d }, '', h); route(); }
+function nav(h, d) { if (h === CUR) return; CUR = h; history.pushState({ d: d }, '', urlOf(h)); route(); }
 function go(h) { nav(h, depth() + 1); }
-function fromUrl() { var h = location.hash; return /^#\/(i|g|cal|buy)/.test(h) ? h : '#/'; }
+/* 주요 일정만 진짜 주소 /market/calendar/ (검색용, 2026-12-27). 예전 #/cal 주소로 와도 열리고 주소만 바꿔 둔다. 틀은 tools/일정_페이지.py가 만듦 */
+var CALT = ['이번 주 경제지표 발표 일정', '주요 경제지표와 금리 결정, 기업 실적 발표를 한국 시간으로 정리했어요. 결과가 나오면 이전 값과 나란히 보여 드려요.'];
+function urlOf(h) { return h === '#/cal' ? '/market/calendar/' : '/market/' + (h === '#/' ? '' : h); }
+function fromUrl(l) { l = l || location; var h = l.hash; return /^#\/(i|g|cal|buy)/.test(h) ? h : /\/calendar\/?$/.test(l.pathname) && !/^#\//.test(h) ? '#/cal' : '#/'; }
+function norm() { if (fromUrl() === '#/cal' && location.pathname + location.hash !== urlOf('#/cal')) history.replaceState(history.state, '', urlOf('#/cal') + location.search); }
+norm();
 function qs(h) { var o = {}; (h.split('?')[1] || '').split('&').forEach(function (kv) { if (!kv) return; var a = kv.split('='); o[a[0]] = decodeURIComponent(a[1] || ''); }); return o; }
 function ind(id) { return D.ind.filter(function (x) { return x.id === id; })[0]; }
 function grp(id) { return D.groups.filter(function (g) { return g.id === id; })[0]; }
@@ -268,11 +273,15 @@ function detail(id) {
   if (wait) loadHist(x).then(function () { var c = V.querySelector('.chart'); if (c && CUR === '#/i?id=' + x.id) { c.outerHTML = chart(x, PER); bindChart(x); } }, function () { var c = V.querySelector('.chart'); if (c) drawChart(c); });
 }
 function cal() {
-  render(head('주요 일정', '금리 결정, 주요 경제 지표, 기업 실적 발표 일정이에요. ●이 많을수록 시장이 주목하는 발표예요.') +
+  /* 이번 주(월~일)·다음 주·그 뒤·지난 일정으로 나눔. 날짜는 여는 순간 기준 */
+  var n = new Date(), day = function (k) { return ymd(new Date(n.getFullYear(), n.getMonth(), n.getDate() - (n.getDay() + 6) % 7 + k)); }, a = day(0), b = day(7), c = day(14);
+  var sp = function (f, t) { var x = new Date(f + 'T00:00'), y = new Date(t + 'T00:00'); y.setDate(y.getDate() - 1); return md(x) + ' ~ ' + md(y); };
+  var G = [['이번 주', sp(a, b), function (e) { return e.ymd >= a && e.ymd < b; }], ['다음 주', sp(b, c), function (e) { return e.ymd >= b && e.ymd < c; }], ['그 뒤 일정', '', function (e) { return e.ymd >= c; }], ['지난 일정', '', function (e) { return e.ymd < a; }]];
+  render(head(CALT[0], CALT[1]) +
     '<div class="seg cseg">' + [['all', '전체'], ['rate', '금리 결정'], ['eco', '경제 지표'], ['earn', '기업 실적']].map(function (o, i) { return '<button data-k="' + o[0] + '" aria-pressed="' + (i === 0) + '">' + o[1] + '</button>'; }).join('') + '</div>' +
-    '<div class="card"><ul class="cal">' + D.cal.map(calRow).join('') + '</ul></div>' +
-    '<div class="card ex"><h3>일정 유의사항</h3><p>●●● 발표는 결과가 예상과 다르면 주가·환율·금리가 크게 움직일 수 있습니다. 날짜는 한국 시간 기준이며, 발표 기관 사정으로 변경될 수 있습니다.</p></div>' + footer(), 'cal', 'cal');
-  V.querySelectorAll('[data-k]').forEach(function (b) { b.onclick = function () { var k = b.dataset.k; V.querySelectorAll('[data-k]').forEach(function (z) { z.setAttribute('aria-pressed', z === b); }); V.querySelectorAll('.cal li').forEach(function (li) { li.hidden = k !== 'all' && li.dataset.cat !== k; }); }; });
+    G.map(function (g, i) { var L = D.cal.filter(g[2]); return !L.length && i > 1 ? '' : '<div class="card calg"><h3>' + g[0] + (g[1] ? '<small class="num">' + g[1] + '</small>' : '') + '</h3><ul class="cal">' + L.map(calRow).join('') + '</ul><p class="wn"' + (L.length ? ' hidden' : '') + '>해당하는 주요 일정이 없어요.</p></div>'; }).join('') +
+    '<div class="card ex"><h3>일정 유의사항</h3><p>●이 많을수록 시장이 주목하는 발표입니다. ●●● 발표는 결과가 예상과 다르면 주가·환율·금리가 크게 움직일 수 있습니다. 날짜는 한국 시간 기준이며, 발표 기관 사정으로 변경될 수 있습니다.</p></div>' + footer(), 'cal', 'cal');
+  V.querySelectorAll('[data-k]').forEach(function (b) { b.onclick = function () { var k = b.dataset.k; V.querySelectorAll('[data-k]').forEach(function (z) { z.setAttribute('aria-pressed', z === b); }); V.querySelectorAll('.calg').forEach(function (g) { var m = 0; g.querySelectorAll('li').forEach(function (li) { li.hidden = k !== 'all' && li.dataset.cat !== k; if (!li.hidden) m++; }); g.querySelector('.wn').hidden = !!m; }); }; });
 }
 /* 서학개미 미국 주식 순매수 (buy.json, 주 1회) */
 var BUY = null, BK = 'all';
@@ -302,18 +311,22 @@ function buy() {
 }
 function route() {
   var h = CUR || '#/', p = h.split('?')[0], q = qs(h);
+  document.title = p === '#/cal' ? CALT[0] + ' | 투꼰' : '시장 한눈에 보기 | 투꼰';
   if (p === '#/g') group(q.id); else if (p === '#/i') detail(q.id); else if (p === '#/cal') cal(); else if (p === '#/buy' && BUY) buy(); else home();
 }
 document.addEventListener('click', function (e) {
+  /* ☰ 전체 메뉴의 시장 링크: 새 탭으로 열기는 브라우저에 맡기고, 그냥 누르면 화면만 바꾼다 */
+  var a = e.target.closest('a[href^="/market/"]');
+  if (a && D && !a.target && fromUrl(a) !== '#/') { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); go(fromUrl(a)); return; }
   var t = e.target.closest('[data-go],.tab button'); if (!t) return;
   if (t.dataset.go) { go(t.dataset.go); return; }
   var tb = t.dataset.t; nav(tb === 'home' ? '#/' : tb === 'cal' || tb === 'buy' ? '#/' + tb : '#/g?id=' + tb, 0);
 });
-function toHome() { CUR = '#/'; history.replaceState({ d: 0 }, '', location.pathname + location.search); route(); }
+function toHome() { CUR = '#/'; history.replaceState({ d: 0 }, '', '/market/'); route(); }
 BACK.onclick = function () { if (depth() > 0) history.back(); else toHome(); };
 document.getElementById('ttl').onclick = function () { if (CUR !== '#/') nav('#/', 0); else scrollTo(0, 0); };
-window.addEventListener('popstate', function () { var h = fromUrl(); if (h !== CUR) { CUR = h; BACKNAV = true; route(); BACKNAV = false; } });
-window.addEventListener('hashchange', function () { var h = fromUrl(); if (h !== CUR) { CUR = h; history.replaceState({ d: depth() }, '', location.href); route(); } });
+window.addEventListener('popstate', function () { norm(); var h = fromUrl(); if (h !== CUR) { CUR = h; BACKNAV = true; route(); BACKNAV = false; } });
+window.addEventListener('hashchange', function () { norm(); var h = fromUrl(); if (h !== CUR) { CUR = h; history.replaceState({ d: depth() }, '', location.href); route(); } });
 fetch('buy.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).catch(function () { return null; }).then(function (b) { BUY = b; return fetch('data.json', { cache: 'no-cache' }); }).then(function (r) { return r.json(); }).then(function (d) {
   d.ind = d.ind.filter(function (x) { return x.live && !OFF_G[x.g]; });
   /* 관심 지수가 VIX 하나뿐이면 주가지수에 합침 (운영자 요청 2026-12-23). 지표가 늘면 저절로 다시 나뉨 */

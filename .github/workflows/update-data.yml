@@ -91,6 +91,8 @@ jobs:
           V=$(git rev-parse --short HEAD)
           sed -i "s#src=\"app.js\"#src=\"app.js?v=$V\"#; s#href=\"app.css\"#href=\"app.css?v=$V\"#" _site/index.html
           grep -c "?v=$V" _site/index.html
+          # 주요 일정의 검색용 페이지 /market/calendar/ (이번 주·다음 주 목록을 HTML에 넣음). 실패해도 나머지는 배포
+          python3 tools/일정_페이지.py _site || echo "::warning::일정 페이지를 만들지 못함"
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
