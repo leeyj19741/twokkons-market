@@ -145,7 +145,8 @@ function depth() { return (history.state && history.state.d) || 0; }
 function nav(h, d) { if (h === CUR) return; CUR = h; history.pushState({ d: d }, '', urlOf(h)); route(); }
 function go(h) { nav(h, depth() + 1); }
 /* 주요 일정만 진짜 주소 /market/calendar/ (검색용, 2026-12-27). 예전 #/cal 주소로 와도 열리고 주소만 바꿔 둔다. 틀은 tools/일정_페이지.py가 만듦 */
-var CALT = ['이번 주 경제지표 발표 일정', '주요 경제지표와 금리 결정, 기업 실적 발표를 한국 시간으로 정리했어요. 결과가 나오면 이전 값과 나란히 보여 드려요.'];
+/* 화면 제목, 제목 아래 설명, 검색 제목 */
+var CALT = ['이번 주 경제 일정', '주요 경제지표와 금리 결정, 기업 실적 발표를 한국 시간으로 정리했어요. 결과가 나오면 이전 값과 나란히 보여 드려요.', '이번 주 경제지표 발표 일정, 한국 시간'];
 function urlOf(h) { return h === '#/cal' ? '/market/calendar/' : '/market/' + (h === '#/' ? '' : h); }
 function fromUrl(l) { l = l || location; var h = l.hash; return /^#\/(i|g|cal|buy)/.test(h) ? h : /\/calendar\/?$/.test(l.pathname) && !/^#\//.test(h) ? '#/cal' : '#/'; }
 function norm() { if (fromUrl() === '#/cal' && location.pathname + location.hash !== urlOf('#/cal')) history.replaceState(history.state, '', urlOf('#/cal') + location.search); }
@@ -311,7 +312,7 @@ function buy() {
 }
 function route() {
   var h = CUR || '#/', p = h.split('?')[0], q = qs(h);
-  document.title = p === '#/cal' ? CALT[0] + ' | 투꼰' : '시장 한눈에 보기 | 투꼰';
+  document.title = p === '#/cal' ? CALT[2] + ' | 투꼰' : '시장 한눈에 보기 | 투꼰';
   if (p === '#/g') group(q.id); else if (p === '#/i') detail(q.id); else if (p === '#/cal') cal(); else if (p === '#/buy' && BUY) buy(); else home();
 }
 document.addEventListener('click', function (e) {

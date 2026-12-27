@@ -8,7 +8,7 @@ from pathlib import Path
 OUT = Path(sys.argv[1])
 esc = lambda s: html.escape(str(s or ''), quote=True)
 js = (OUT / 'app.js').read_text(encoding='utf-8')
-T, S = re.search(r"var CALT = \['([^']+)', '([^']+)'\];", js).groups()
+T, S, W = re.search(r"var CALT = \['([^']+)', '([^']+)', '([^']+)'\];", js).groups()
 cal = json.loads((OUT / 'data.json').read_text(encoding='utf-8'))['cal']
 note = '<div class="notice"><b>이용 유의사항</b><ul>' + ''.join(re.findall(r'<li>.*?</li>', js.split('<b>이용 유의사항</b>')[1].split('</ul></div>')[0])) + '</ul></div>'
 assert note.count('<li>') >= 3, '이용 유의사항을 읽지 못함'
@@ -30,9 +30,9 @@ body = (f'<article class="blk calp"><h1>{esc(T)}</h1><p>{esc(S)}</p><h2>이번 �
         f'<nav><a href="/market/">시장 한눈에 보기</a> · <a href="/rank/">ETF 순위</a></nav></article>{note}')
 url = 'https://twokkons.com/market/calendar/'
 s = (OUT / 'index.html').read_text(encoding='utf-8')
-for pat, new in [(r'<title>.*?</title>', f'<title>{esc(T)} | 투꼰</title>'),
+for pat, new in [(r'<title>.*?</title>', f'<title>{esc(W)} | 투꼰</title>'),
                  (r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{esc(S)}">'),
-                 (r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{esc(T)} | 투꼰">'),
+                 (r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{esc(W)} | 투꼰">'),
                  (r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{esc(S)}">'),
                  (r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">'),
                  (r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">'),
