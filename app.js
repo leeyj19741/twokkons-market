@@ -326,7 +326,7 @@ function buy() {
 }
 function route() {
   var h = CUR || '#/', p = h.split('?')[0], q = qs(h);
-  document.title = p === '#/cal' ? CALT[2] + ' | 투꼰' : '시장 한눈에 보기 | 투꼰';
+  document.title = p === '#/cal' ? CALT[2] + ' | 투꼰' : '시장 한눈에 보기, 증시·금리·환율·주요 일정 | 투꼰';
   if (p === '#/g') group(q.id); else if (p === '#/i') detail(q.id); else if (p === '#/cal') cal(); else if (p === '#/buy' && BUY) { if (/^[se]$/.test(q.k)) BK = q.k; buy(); } else home();
 }
 document.addEventListener('click', function (e) {
